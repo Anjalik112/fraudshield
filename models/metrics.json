@@ -1,0 +1,29 @@
+{
+  "simple_rule": {
+    "pr_auc": 0.0332,
+    "precision": 0.0499,
+    "recall": 0.3084,
+    "flagged": 13334,
+    "frauds_caught": 665,
+    "frauds_total": 2156
+  },
+  "logistic_regression": {
+    "pr_auc": 0.9374,
+    "precision": 0.3295,
+    "recall": 0.9814,
+    "flagged": 6421,
+    "frauds_caught": 2116,
+    "frauds_total": 2156
+  },
+  "xgboost": {
+    "pr_auc": 0.9996,
+    "precision": 0.9995,
+    "recall": 0.9977,
+    "flagged": 2152,
+    "frauds_caught": 2151,
+    "frauds_total": 2156,
+    "threshold": 0.51,
+    "best_iteration": 1,
+    "test_fraud_rate": 0.0257
+  }
+}

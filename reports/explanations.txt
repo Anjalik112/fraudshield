@@ -1,0 +1,26 @@
+2. Why did the model decide this? (one example of each case)
+
+
+--- Caught fraud (most confident)
+    fraud probability 100.0% | actually FRAUD | amount Rs 3,332,748 | TRANSFER
+    towards FRAUD   share of the balance moved = 100%  (+5.46)
+    towards FRAUD   sender's balance before = Rs 3,332,748  (+1.57)
+    towards FRAUD   hour of day = 5  (+1.34)
+    towards FRAUD   amount = Rs 3,332,748  (+0.65)
+
+--- False alarm (normal payment flagged)
+    fraud probability 100.0% | actually normal | amount Rs 178,602 | TRANSFER
+    towards FRAUD   share of the balance moved = 101%  (+5.33)
+    towards FRAUD   hour of day = 8  (+1.68)
+    towards FRAUD   transaction type is TRANSFER = yes  (+0.73)
+    towards FRAUD   sender's balance before = Rs 176,171  (+0.56)
+
+--- Missed fraud (model was most wrong)
+    fraud probability 1.1% | actually FRAUD | amount Rs 399,045 | TRANSFER
+    towards normal  share of the balance moved = 4%  (-5.24)
+    towards normal  amount = Rs 399,045  (-1.29)
+    towards FRAUD   sender's balance before = Rs 10,399,045  (+0.54)
+    towards FRAUD   moves the whole balance = no  (+0.33)
+
+
+counts at threshold 0.5: caught 2,154 | false alarms 190 | missed 2

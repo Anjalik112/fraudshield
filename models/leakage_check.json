@@ -1,0 +1,30 @@
+{
+  "leaky": {
+    "pr_auc": 1.0,
+    "precision": 1.0,
+    "recall": 0.998,
+    "precision_at_500": 1.0,
+    "threshold": 0.51
+  },
+  "realistic": {
+    "pr_auc": 0.994,
+    "precision": 0.927,
+    "recall": 0.992,
+    "precision_at_500": 1.0,
+    "threshold": 0.94
+  },
+  "realistic_features": [
+    "is_transfer",
+    "log_amount",
+    "hour_of_day",
+    "sender_balance_before",
+    "share_of_balance",
+    "drains_balance",
+    "sender_balance_zero",
+    "amount_at_cap",
+    "receiver_prior_txns",
+    "receiver_prior_amount",
+    "receiver_hours_since_last"
+  ],
+  "test_fraud_rate": 0.0257
+}
