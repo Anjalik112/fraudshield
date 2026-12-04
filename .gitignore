@@ -6,3 +6,4 @@ __pycache__/
 .env
 mlruns/
 .ipynb_checkpoi
+models/muril-scam-sms/
