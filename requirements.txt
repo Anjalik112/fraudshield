@@ -6,3 +6,7 @@ shap==0.47.2
 matplotlib==3.10.0
 jupyter==1.1.1
 pyarrow==21.0.0
+# Phase 2 (scam SMS). Install the CPU build of torch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers==5.26.0
+requests==2.34.2
