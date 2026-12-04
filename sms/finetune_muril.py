@@ -18,7 +18,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification, get_
 MODEL_NAME = os.getenv("MODEL_NAME", "google/muril-base-cased")
 DATA_DIR = os.getenv("DATA_DIR", "/kaggle/input")   # searched for the 2 CSVs
 OUT_DIR = os.getenv("OUT_DIR", "/kaggle/working/muril-scam-sms")
-EPOCHS, BATCH, LR, MAX_LEN = int(os.getenv("EPOCHS", 4)), 32, 3e-5, 128
+EPOCHS, BATCH, LR, MAX_LEN = int(os.getenv("EPOCHS", 10)), 32, float(os.getenv("LR", 5e-5)), 128
 SEED = 42
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
 device = "cuda" if torch.cuda.is_available() else "cpu"
