@@ -1,0 +1,6 @@
+{
+  "label_macro_f1": 0.827,
+  "scam_recall": 0.935,
+  "normal_flagged_as_scam": 1,
+  "scam_type_macro_f1": 0.931
+}

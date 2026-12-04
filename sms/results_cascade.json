@@ -1,0 +1,106 @@
+{
+  "muril_cpu_ms_per_message": 39.5,
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_usd_per_message": 0.00013140508196721312,
+  "sweep": [
+    {
+      "threshold": "MuRIL only",
+      "sent_to_llm": "0%",
+      "label_macro_f1": 0.941,
+      "scam_recall": 0.968,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.805,
+      "usd_per_1000_messages": 0.0005
+    },
+    {
+      "threshold": "0.9",
+      "sent_to_llm": "0%",
+      "label_macro_f1": 0.941,
+      "scam_recall": 0.968,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.805,
+      "usd_per_1000_messages": 0.0005
+    },
+    {
+      "threshold": "0.95",
+      "sent_to_llm": "0%",
+      "label_macro_f1": 0.941,
+      "scam_recall": 0.968,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.805,
+      "usd_per_1000_messages": 0.0005
+    },
+    {
+      "threshold": "0.97",
+      "sent_to_llm": "2%",
+      "label_macro_f1": 0.941,
+      "scam_recall": 0.968,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.805,
+      "usd_per_1000_messages": 0.0027
+    },
+    {
+      "threshold": "0.98",
+      "sent_to_llm": "18%",
+      "label_macro_f1": 0.941,
+      "scam_recall": 0.968,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.868,
+      "usd_per_1000_messages": 0.0242
+    },
+    {
+      "threshold": "0.99",
+      "sent_to_llm": "64%",
+      "label_macro_f1": 1.0,
+      "scam_recall": 1.0,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.868,
+      "usd_per_1000_messages": 0.0846
+    },
+    {
+      "threshold": "0.995",
+      "sent_to_llm": "80%",
+      "label_macro_f1": 1.0,
+      "scam_recall": 1.0,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.882,
+      "usd_per_1000_messages": 0.1061
+    },
+    {
+      "threshold": "LLM only",
+      "sent_to_llm": "100%",
+      "label_macro_f1": 1.0,
+      "scam_recall": 1.0,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.882,
+      "usd_per_1000_messages": 0.132
+    },
+    {
+      "threshold": "MuRIL only + risk rule",
+      "sent_to_llm": "2%",
+      "label_macro_f1": 0.955,
+      "scam_recall": 1.0,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.829,
+      "usd_per_1000_messages": 0.0027
+    },
+    {
+      "threshold": "0.95 + risk rule",
+      "sent_to_llm": "2%",
+      "label_macro_f1": 0.955,
+      "scam_recall": 1.0,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.829,
+      "usd_per_1000_messages": 0.0027
+    },
+    {
+      "threshold": "0.98 + risk rule",
+      "sent_to_llm": "20%",
+      "label_macro_f1": 0.955,
+      "scam_recall": 1.0,
+      "normal_flagged_as_scam": 0,
+      "scam_type_macro_f1": 0.894,
+      "usd_per_1000_messages": 0.0264
+    }
+  ]
+}

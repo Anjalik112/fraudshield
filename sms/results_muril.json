@@ -1,0 +1,13 @@
+{
+  "model": "google/muril-base-cased",
+  "label_macro_f1": 0.941,
+  "scam_recall": 0.968,
+  "normal_flagged_as_scam": 0,
+  "scam_type_macro_f1": 0.805,
+  "valid_macro_f1_11_classes": 0.913,
+  "ms_per_message": 8.3,
+  "device": "cuda",
+  "training_data": "train_sms.csv after clean_training_data.py",
+  "epochs": 10,
+  "learning_rate": 5e-05
+}

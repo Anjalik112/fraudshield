@@ -1,0 +1,429 @@
+{
+ "Dear Customer, your bank KYC has expired today. Your account will be blocked in 24 hrs. Update KYC now: bit.ly/kyc-upd8": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Urgent KYC update link, threatens account block",
+  "tokens_in": 279,
+  "tokens_out": 51
+ },
+ "ALERT: Your PAN is not linked with your account. Debit card will be suspended. Click hxxp://pan-link-verify.in to update": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens suspension, asks to click link",
+  "tokens_in": 274,
+  "tokens_out": 67
+ },
+ "Congratulations! Your number has won Rs 25,00,000 in the Lucky Draw 2026. To claim, send your bank details to [NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "asks for bank details to claim prize",
+  "tokens_in": 277,
+  "tokens_out": 46
+ },
+ "You have won an iPhone 17 in our anniversary contest! Pay delivery charge of Rs 199 at tinyurl.com/win-ip17 to receive": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize, asks payment",
+  "tokens_in": 275,
+  "tokens_out": 46
+ },
+ "Part time job! Earn Rs 3000-8000 daily from home by liking YouTube videos. No experience needed. WhatsApp: wa.me/[NUMBER]": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "offers unrealistic work for money",
+  "tokens_in": 278,
+  "tokens_out": 42
+ },
+ "HR from Amazon here. You are selected for work from home data entry. Registration fee Rs 499 refundable. Pay now at bit.ly/hr-join": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "fee for work-from-home job",
+  "tokens_in": 275,
+  "tokens_out": 53
+ },
+ "Pre-approved instant loan of Rs 5,00,000 at 0% interest! No documents needed. Get money in 5 minutes: loanfast-app.co/apply": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": "promises instant loan, no docs, suspicious link",
+  "tokens_in": 280,
+  "tokens_out": 47
+ },
+ "Your loan of Rs 2,00,000 is approved. Pay processing fee Rs 1,499 to release funds today. Link: bit.ly/ln-rel": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": "asks fee to release loan",
+  "tokens_in": 278,
+  "tokens_out": 44
+ },
+ "Your parcel could not be delivered due to incomplete address. Update details within 12 hrs: indiapost-track.xyz/upd": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "phishing link for parcel update",
+  "tokens_in": 270,
+  "tokens_out": 56
+ },
+ "Courier ALERT: Your package is held at customs. Pay Rs 49 clearance fee to avoid return: bit.ly/cust-pay": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "asks payment for customs clearance",
+  "tokens_in": 270,
+  "tokens_out": 65
+ },
+ "Dear consumer, your electricity power will be disconnected tonight at 9:30 pm as your last month bill was not updated. Call electricity officer [NUMBER]": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of power cut, asks to call number",
+  "tokens_in": 276,
+  "tokens_out": 61
+ },
+ "Your gas connection will be cut today due to pending KYC. Contact [NUMBER] immediately.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "threat of service cut to force KYC",
+  "tokens_in": 264,
+  "tokens_out": 50
+ },
+ "Join our VIP stock tips group. Guaranteed 300% returns in 1 month. Limited seats! t.me/vip-profit-calls": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": "promises unrealistic returns, likely fraudulent",
+  "tokens_in": 272,
+  "tokens_out": 71
+ },
+ "Invest Rs 10,000 in crypto today and get Rs 50,000 in 7 days. 100% safe. Register: cryptogrow-in.top": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": "promises high crypto returns, asks to register",
+  "tokens_in": 278,
+  "tokens_out": 49
+ },
+ "Your account has been temporarily blocked due to suspicious activity. Verify your identity now to restore access: bit.ly/acc-verify": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link claiming account block",
+  "tokens_in": 270,
+  "tokens_out": 54
+ },
+ "Your UPI ID will be deactivated today. To keep using UPI, share the OTP you receive with our executive at [NUMBER]": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "asks OTP to prevent deactivation",
+  "tokens_in": 273,
+  "tokens_out": 73
+ },
+ "This is from the Cyber Crime department. A case is registered against your Aadhaar number. Call [NUMBER] immediately to avoid arrest.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake authority threat",
+  "tokens_in": 272,
+  "tokens_out": 63
+ },
+ "Your FASTag balance is low and will be blacklisted. Recharge now via this link for 20% cashback: fastag-recharge.click": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens block, urges link recharge",
+  "tokens_in": 273,
+  "tokens_out": 90
+ },
+ "Aapka KYC expire ho gaya hai, aaj raat tak update nahi kiya to account band ho jayega. Abhi click karein: bit.ly/kyc-now": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Threatens account block, asks to click link",
+  "tokens_in": 283,
+  "tokens_out": 61
+ },
+ "Badhai ho! Aapne Rs 10 lakh ka lucky draw jeeta hai. Prize lene ke liye Rs 2500 tax pay karein: bit.ly/inaam": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize, asks for payment",
+  "tokens_in": 283,
+  "tokens_out": 48
+ },
+ "Ghar baithe kamaye Rs 5000 roz. Sirf mobile chahiye. Abhi WhatsApp karein: [NUMBER]": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "unsolicited work‑for‑money offer",
+  "tokens_in": 274,
+  "tokens_out": 55
+ },
+ "Bina documents ke Rs 50,000 ka loan sirf 10 minute mein. Abhi apply karein: quickpaisa.app/l": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": " unsolicited quick loan offer",
+  "tokens_in": 274,
+  "tokens_out": 53
+ },
+ "Aapka bijli connection aaj raat 9 baje kaat diya jayega kyunki pichla bill update nahi hua. Turant call karein [NUMBER]": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threatens electricity cut, asks to call",
+  "tokens_in": 282,
+  "tokens_out": 72
+ },
+ "Aapka parcel address galat hone ki wajah se ruka hai. Rs 25 pay karke address update karein: bit.ly/parcel-up": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "asks payment to update parcel address",
+  "tokens_in": 276,
+  "tokens_out": 65
+ },
+ "Aapka bank account suspicious activity ki wajah se block kar diya gaya hai. Unblock ke liye link par click karein: bit.ly/unblk": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block link",
+  "tokens_in": 532,
+  "tokens_out": 46
+ },
+ "Sirf 7 din mein paisa double! Hamare trading group mein judiye, guaranteed profit: t.me/double-paisa": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": "promises guaranteed profit, investment scam",
+  "tokens_in": 528,
+  "tokens_out": 67
+ },
+ "Beta main papa ka dost hoon, unka phone kharab hai. Urgent Rs 15000 is number pe Gpay kar do [NUMBER], shaam ko lauta dunga": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "Urgent money request via Gpay",
+  "tokens_in": 283,
+  "tokens_out": 93
+ },
+ "Aapke naam se ek parcel mein drugs mile hain. Police verification ke liye turant video call karein [NUMBER] warna arrest hoga": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "threatening fake police verification",
+  "tokens_in": 275,
+  "tokens_out": 91
+ },
+ "प्रिय ग्राहक, आपका KYC अपडेट नहीं है। 24 घंटे में खाता बंद हो जाएगा। अभी अपडेट करें: bit.ly/kyc-hn": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Threatens account closure, asks to click link",
+  "tokens_in": 276,
+  "tokens_out": 49
+ },
+ "बधाई हो! आपने 25 लाख रुपये की लॉटरी जीती है। इनाम पाने के लिए [NUMBER] पर संपर्क करें।": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "Lottery claim asking to contact number",
+  "tokens_in": 275,
+  "tokens_out": 47
+ },
+ "आपका बिजली कनेक्शन आज रात काट दिया जाएगा। तुरंत बिजली अधिकारी को [NUMBER] पर कॉल करें।": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat to cut electricity, asks to call number",
+  "tokens_in": 267,
+  "tokens_out": 81
+ },
+ "Flat 50% OFF on all footwear this weekend only! Shop now at the nearest store. T&C apply.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising discount offer",
+  "tokens_in": 268,
+  "tokens_out": 39
+ },
+ "Recharge with Rs 299 and get 2GB/day + unlimited calls for 28 days. Recharge now on the app.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising recharge offer",
+  "tokens_in": 270,
+  "tokens_out": 49
+ },
+ "Big Billion Sale starts tomorrow! Up to 80% off on electronics. Download the app for early access.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising sale promotion",
+  "tokens_in": 267,
+  "tokens_out": 39
+ },
+ "Get 20% cashback on your first order above Rs 500. Use code NEW20. Valid till Sunday.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising discount offer",
+  "tokens_in": 268,
+  "tokens_out": 39
+ },
+ "Your favourite restaurant now delivers in 20 mins! Order today and get free dessert.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising restaurant delivery offer",
+  "tokens_in": 262,
+  "tokens_out": 40
+ },
+ "New arrivals are here! Winter collection starting at Rs 799. Visit our store or shop online.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising new collection",
+  "tokens_in": 265,
+  "tokens_out": 42
+ },
+ "Upgrade to our Gold plan and enjoy free deliveries for a year. Offer valid for 3 days.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising a subscription upgrade offer",
+  "tokens_in": 265,
+  "tokens_out": 41
+ },
+ "Book your movie tickets now and get Rs 100 off on 2 tickets. Code: MOVIE100": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising movie ticket discount",
+  "tokens_in": 266,
+  "tokens_out": 40
+ },
+ "Is weekend sab kuch 40% off! Aaj hi store aayein aur offers ka fayda uthayein.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising discount offers",
+  "tokens_in": 269,
+  "tokens_out": 47
+ },
+ "Naya data pack: Rs 199 mein 1.5GB roz, 28 din. Abhi recharge karein app par.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising data pack offer",
+  "tokens_in": 273,
+  "tokens_out": 50
+ },
+ "Diwali dhamaka sale! Kapdon par 60% tak chhoot. Jaldi karein, stock seemit hai.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising sale discount",
+  "tokens_in": 271,
+  "tokens_out": 50
+ },
+ "सर्दियों का नया कलेक्शन आ गया है! 30% की छूट, केवल इस हफ्ते।": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising seasonal collection discount",
+  "tokens_in": 270,
+  "tokens_out": 42
+ },
+ "[OTP] is your OTP for login. Valid for 10 minutes. Do not share it with anyone. - Bank": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "OTP from bank, legitimate",
+  "tokens_in": 269,
+  "tokens_out": 42
+ },
+ "Rs 1,250.00 debited from A/c XX1234 on 04-12-26 to UPI/[NAME]. Not you? Call the number on the back of your card.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Standard debit alert",
+  "tokens_in": 286,
+  "tokens_out": 59
+ },
+ "Rs 25,000.00 credited to your A/c XX1234 on 01-12-26 by NEFT. Avl bal Rs 48,320.50": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Bank transaction notification",
+  "tokens_in": 281,
+  "tokens_out": 47
+ },
+ "Your order #A1928374 has been shipped and will be delivered by Friday. Track it in the app.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Delivery update from retailer",
+  "tokens_in": 268,
+  "tokens_out": 39
+ },
+ "Your order has been delivered. Hope you like it! Rate your experience in the app.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Delivery confirmation, no scam indicators",
+  "tokens_in": 263,
+  "tokens_out": 45
+ },
+ "Reminder: Your appointment with Dr. [NAME] is tomorrow at 11:00 AM. Reply C to cancel.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Appointment reminder, no scam indicators",
+  "tokens_in": 269,
+  "tokens_out": 41
+ },
+ "Your electricity bill of Rs 1,340 for Nov is generated. Due date 15-12-2026. Pay via the official app or website.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "legitimate electricity bill notification",
+  "tokens_in": 533,
+  "tokens_out": 52
+ },
+ "Your flight 6E 234 to Bengaluru is on time. Web check-in is open. Boarding gate closes 25 min before departure.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "flight status update",
+  "tokens_in": 273,
+  "tokens_out": 38
+ },
+ "Your credit card statement is ready. Total due Rs 8,450, minimum due Rs 425, due date 22-Dec.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Bank statement reminder",
+  "tokens_in": 272,
+  "tokens_out": 47
+ },
+ "Hi, I'll reach the office by 10. Can you share the meeting link? - [NAME]": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Personal meeting coordination",
+  "tokens_in": 266,
+  "tokens_out": 43
+ },
+ "Your cab driver [NAME] has arrived. Vehicle MH 01 XX 1234, white sedan.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "cab arrival notification",
+  "tokens_in": 266,
+  "tokens_out": 48
+ },
+ "Your recharge of Rs 299 is successful. Validity till 01-01-2027.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Recharge confirmation message",
+  "tokens_in": 265,
+  "tokens_out": 51
+ },
+ "[OTP] aapka verification code hai. Ise kisi ke saath share na karein.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "OTP verification message",
+  "tokens_in": 266,
+  "tokens_out": 43
+ },
+ "Mummy ghar pe hai, shaam ko aate waqt doodh le aana.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Personal family request",
+  "tokens_in": 263,
+  "tokens_out": 45
+ },
+ "Kal subah 9 baje class hai, notes le aana please.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Personal reminder about class",
+  "tokens_in": 261,
+  "tokens_out": 34
+ },
+ "Aapka order kal tak deliver ho jayega. Track karne ke liye app kholein.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Delivery update, not promotional",
+  "tokens_in": 267,
+  "tokens_out": 53
+ },
+ "आपके खाते XX1234 में 5,000 रुपये जमा किए गए हैं। उपलब्ध शेष 12,400 रुपये।": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Bank balance notification",
+  "tokens_in": 270,
+  "tokens_out": 73
+ },
+ "आपका अपॉइंटमेंट कल सुबह 10 बजे है। कृपया समय पर पहुँचें।": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "appointment reminder",
+  "tokens_in": 266,
+  "tokens_out": 47
+ }
+}

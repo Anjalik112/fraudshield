@@ -1,0 +1,20 @@
+{
+  "openai/gpt-oss-120b": {
+    "label_macro_f1": 1.0,
+    "scam_recall": 1.0,
+    "normal_flagged_as_scam": 0,
+    "scam_type_macro_f1": 0.882,
+    "median_ms_per_message": 708.0,
+    "avg_tokens_per_message": 325,
+    "usd_per_1000_messages": 0.1275
+  },
+  "openai/gpt-oss-20b": {
+    "label_macro_f1": 0.981,
+    "scam_recall": 0.968,
+    "normal_flagged_as_scam": 0,
+    "scam_type_macro_f1": 0.87,
+    "median_ms_per_message": 676.0,
+    "avg_tokens_per_message": 334,
+    "usd_per_1000_messages": 0.0686
+  }
+}

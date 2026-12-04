@@ -1,0 +1,14 @@
+rows: 2,920 -> 2,918
+links rewritten: 898
+[OTP] removed from scam: 562
+scam-like 'normal' dropped: 2
+
+Shortcut check (share of messages):
+               before scam  after scam  after normal
+https://              0.79        0.14          0.01
+[OTP]                 0.67        0.03          0.04
+short link            0.05        0.38          0.02
+
+Dropped 'normal' messages (2): threat + phone/link, too close to a scam to call normal
+  - Hi, this is from CityBank. Your account has been temporarily locked due to multiple failed OTP attempts. Call [NUMBER] to resolve.
+  - Alert: A withdrawal of INR 10,000 was attempted at ATM XYZ. If unauthorized, block your card by calling [NUMBER].
