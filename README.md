@@ -2,7 +2,7 @@
 
 AI system against payment fraud and scam messages: a fraud model for transactions, a scam detector for SMS (English + Hinglish), fraud-ring detection, and an AI investigator agent.
 
-**Status:** Phases 1–4 are done (transaction fraud model, scam SMS detector, laundering rings, AI investigator agent). Phase 5 (API and live demo) is next; see the [roadmap](#roadmap).
+**Status:** all 5 phases are done. **Live demo:** [anjalik112.github.io/#lab-fraud](https://anjalik112.github.io/#lab-fraud) · API: [askulkarni/fraudshield-api](https://huggingface.co/spaces/askulkarni/fraudshield-api) · model: [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms).
 
 ## Phase 1: transaction fraud model
 
@@ -228,6 +228,31 @@ python agent/eval_agent.py --n 8       # rule vs one-prompt baseline vs agent (r
 # LLM_MODEL=openai/gpt-oss-20b selects the smaller model
 ```
 
+## Phase 5: API and live demo
+
+A FastAPI service on a free Hugging Face Space ([`space/`](space)), and a lab on my portfolio that calls it.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /sms` | MuRIL scores the message (~25 ms on CPU); if it says normal or promo but the message has a link or phone number, `gpt-oss-120b` checks it (the Phase 2 risk rule) |
+| `GET /cases`, `GET /case/{id}` | a laundering case from the Phase 3 model: transfers, past hit rate, money-flow shapes, a saved agent report and the dataset's label, all without an LLM |
+| `POST /investigate`, `GET /job/{id}` | runs the Phase 4 agent (`gpt-oss-20b`) in a background thread; the page polls every 2 s and shows each tool call as it happens |
+| `GET /health` | what is loaded, and how much of today's LLM budget is used |
+
+Design choices for a free tier:
+- **Budget caps:** 25 live investigations and 200 SMS LLM checks a day; a case investigated once is replayed for the rest of the day; 9 saved reports still work when the cap is reached.
+- **One DuckDB connection, one lock:** request threads and agent threads share the 39 MB case database read-only.
+- **The model is loaded in the background**, so the API answers `/health` and the cases while MuRIL (950 MB, [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms)) downloads.
+- **Same code as the repo:** `space/agent/` and `space/sms/` are copies of `agent/` and `sms/`; the Space only adds `fraud_api.py` and `app.py`.
+
+Run locally:
+```bash
+cd space
+pip install -r requirements.txt fastapi uvicorn
+# copy data/aml/cases.duckdb into space/data/aml/ and set GROQ_API_KEY
+uvicorn fraud_api:app --port 7860      # docs at http://localhost:7860/docs
+```
+
 ## Run Phase 1
 
 ```bash
@@ -246,4 +271,4 @@ python explain.py           # 5. SHAP -> reports/
 2. ✅ Scam SMS detector: fine-tuned MuRIL (English, Hinglish, Hindi), LLM cascade with calibration and a risk rule. Next: a test set of real SMS
 3. ✅ Money-laundering rings: graph features (PR-AUC 0.05 → 0.47) and alerts grouped into cases (91% precision inside cases). Next: a GNN
 4. ✅ AI fraud investigator: LangGraph agent with 6 tools, a citation verifier and analyst approval; evaluated against a rule and a one-prompt baseline. Next: a calibrated decision model on top of the agent's findings
-5. FastAPI scoring service, monitoring, and a live demo on [anjalik112.github.io](https://anjalik112.github.io)
+5. ✅ FastAPI service on Hugging Face and a live demo on [anjalik112.github.io](https://anjalik112.github.io/#lab-fraud)
