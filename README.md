@@ -134,7 +134,7 @@ PaySim has almost no network: only 1,776 of 2.77M senders ever send twice, and n
 - Every graph feature for a transfer is computed only from **earlier** transfers, in one time-ordered pass, so the model could run live.
 
 ### Features (`graph/build_aml_features.py`)
-- 21 transaction features: amount, currency mismatch, payment format, hour, same-bank, …
+- 21 transaction features: amount, round amount, hour, weekday, self-transfer, cross-bank, currency change, payment format, currency.
 - 26 graph features: degree and distinct neighbours of sender and receiver, activity and distinct counterparties in the last 24h, pass-through ratio (this amount vs money received in the last 24h), minutes since the account last sent/received, repeat pair, reverse edge, a 3-cycle check, how often the account uses ACH, and whether this amount is unusual for the sender.
 
 ### Results on the test days (`graph/train_aml_model.py`), 862,792 transfers, 956 laundering
@@ -142,23 +142,26 @@ PaySim has almost no network: only 1,776 of 2.77M senders ever send twice, and n
 | Model | PR-AUC | F1 | Precision | Recall | Precision@500 |
 |---|---|---|---|---|---|
 | XGBoost, transaction features only | 0.051 | 0.109 | 0.076 | 0.188 | 0.158 |
-| **XGBoost + graph features** | **0.267** | **0.335** | **0.311** | **0.362** | **0.434** |
+| XGBoost + 18 graph features (first version) | 0.267 | 0.335 | 0.311 | 0.362 | 0.434 |
+| **XGBoost + 26 graph features** | **0.468** | **0.472** | **0.544** | **0.417** | **0.694** |
 
-Graph features raise PR-AUC 5×. Recall improves for every pattern, most for scatter-gather (0.33 → 0.65) and gather-scatter (0.20 → 0.61). For context, published graph neural networks reach F1 ≈ 0.6–0.7 on this dataset; a GNN is a natural next step.
+Graph features raise PR-AUC 9× (0.051 → 0.468). The second round added who the money goes to in the last 24h (distinct counterparties), time since the account last sent, and how unusual the amount and payment format are for that account. Of the top 500 alerts, 347 are real laundering.
+
+Recall by pattern, transaction-only → with graph: fan-out 0.31 → 0.85, scatter-gather 0.33 → 0.78, gather-scatter 0.20 → 0.73, fan-in 0.35 → 0.67, cycle 0.31 → 0.64, bipartite 0.23 → 0.55. Laundering transfers that the dataset doesn't assign to any pattern stay hard (0.04): they look like normal payments. For context, published graph neural networks reach F1 ≈ 0.6–0.7 on this dataset; a GNN is the natural next step.
 
 ### From alerts to cases (`graph/find_rings.py`)
-An analyst can't work 1,112 separate alerts. The flagged transfers are joined into a graph and each connected group of accounts becomes one case.
-- 69 cases of 2+ transfers, 62 of them mostly laundering.
-- **Flagged transfers inside a case are 91% laundering; lone alerts only 13%.** Being part of a group is itself strong evidence, so cases should be reviewed first.
-- 100 of the 174 laundering attempts active on the test days (57%) had at least half of their transfers flagged.
-- The biggest case: 24 accounts, 24 transfers over 39 hours, all laundering, a cycle.
+An analyst can't work hundreds of separate alerts. The flagged transfers are joined into a graph and each connected group of accounts becomes one case.
+- The 733 flagged transfers form 90 cases of 2+ transfers (351 transfers) plus 382 lone alerts; 81 of the 90 cases are mostly laundering.
+- **Flagged transfers inside a case are 91% laundering; lone alerts only 21%.** Being part of a group is itself strong evidence, so cases should be reviewed first.
+- 129 of the 174 laundering attempts active on the test days (74%) had at least half of their transfers flagged, including 19 of 20 fan-outs and 18 of 22 cycles.
+- The biggest case: 20 accounts, 22 transfers over 39 hours, all laundering, a cycle (`reports/aml_rings_top.txt`).
 
 ### Run Phase 3
 ```bash
 pip install networkx pyarrow
 # download HI-Small_Trans.csv and HI-Small_Patterns.txt from Kaggle (IBM AML) into data/aml/
 python graph/paysim_graph_check.py   # why PaySim has no network
-python graph/build_aml_features.py   # ~15 min, ~4–6 GB RAM -> data/aml/features.parquet
+python graph/build_aml_features.py   # ~13 min, needs ~6 GB free RAM -> data/aml/features.parquet
 python graph/train_aml_model.py      # txn-only vs txn+graph -> reports/aml_results.json
 python graph/find_rings.py           # cases -> reports/aml_rings.json, reports/aml_rings_top.txt
 ```
@@ -179,6 +182,6 @@ python explain.py           # 5. SHAP -> reports/
 ## Roadmap
 1. ✅ Transaction fraud model with leakage check and SHAP
 2. ✅ Scam SMS detector: fine-tuned MuRIL (English, Hinglish, Hindi), LLM cascade with calibration and a risk rule. Next: a test set of real SMS
-3. ✅ Money-laundering rings: graph features (PR-AUC 0.05 → 0.27) and alerts grouped into cases (91% precision inside cases). Next: a GNN
+3. ✅ Money-laundering rings: graph features (PR-AUC 0.05 → 0.47) and alerts grouped into cases (91% precision inside cases). Next: a GNN
 4. AI fraud investigator: LangGraph agent with SQL, model and graph tools that writes case reports
 5. FastAPI scoring service, monitoring, and a live demo on [anjalik112.github.io](https://anjalik112.github.io)
