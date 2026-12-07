@@ -1,0 +1,18 @@
+case_id,group,laundering,method,decision,risk,typology,correct,missed_laundering_closed,citations,draft_problems,final_problems,tools,seconds,llm_calls,tokens_in,tokens_out,llm_seconds,usd
+C042,"ring, laundering",True,baseline,monitor,medium,none,False,False,7,0,0,7,5.1,1,2637,1849,4.7,0.00218
+C042,"ring, laundering",True,agent,monitor,medium,none,False,False,7,1,0,6,103.0,8,12683,4202,14.4,0.00717
+C020,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,11,0,0,7,29.7,1,2268,1448,3.6,0.00178
+C020,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,16,0,0,6,88.3,7,11996,2204,9.8,0.00552
+C052,"ring, laundering",True,baseline,monitor,medium,none,False,False,5,0,0,6,28.4,1,2095,1818,5.4,0.00198
+C052,"ring, laundering",True,agent,monitor,medium,none,False,False,5,0,0,6,85.0,7,10865,2420,12.4,0.0053
+C047,"ring, not laundering",False,baseline,file_SAR,high,pass-through,False,False,7,0,0,7,32.9,1,2697,1911,4.7,0.00225
+C047,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,7,0,0,6,101.2,7,11646,2302,12.3,0.00548
+C053,"ring, not laundering",False,baseline,monitor,medium,cycle,True,False,4,0,0,5,27.8,1,1875,1492,4.8,0.00168
+C053,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,7,0,0,6,73.2,7,11402,1757,13.4,0.00501
+C074,"ring, not laundering",False,baseline,monitor,medium,none,True,False,5,0,0,6,27.8,1,2283,1692,5.8,0.00195
+C074,"ring, not laundering",False,agent,monitor,medium,none,True,False,11,0,0,6,79.7,7,11497,2278,9.8,0.00541
+C396,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,5,0,0,5,25.1,1,1624,1694,5.2,0.00174
+C396,"lone alert, laundering",True,agent,monitor,medium,none,False,False,3,0,0,6,82.7,7,10051,2117,10.7,0.00482
+C129,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,3,0,0,5,22.1,1,1803,1610,4.1,0.00174
+C129,"lone alert, laundering",True,agent,monitor,medium,none,False,False,3,0,0,6,80.7,7,9540,2390,11.5,0.00485
+C298,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,11,0,0,5,25.6,1,1697,1652,5.6,0.00173

@@ -1,0 +1,25 @@
+case_id,group,laundering,method,decision,risk,typology,correct,missed_laundering_closed,citations,draft_problems,final_problems,tools,seconds,usd,tokens_in,tokens_out,llm_calls,llm_seconds
+C042,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C042,"ring, laundering",True,baseline,monitor,medium,none,False,False,7,0,0,7,3.3,0.00121,2385,2231,1.0,3.0
+C020,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C020,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,11,0,0,7,18.4,0.00095,2249,1564,1.0,2.4
+C020,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,11,0,0,5,62.5,0.00204,8464,1660,6.0,6.0
+C074,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C074,"ring, not laundering",False,baseline,file_SAR,high,none,False,False,5,0,0,7,33.3,0.00097,2494,1522,1.0,2.3
+C074,"ring, not laundering",False,agent,file_SAR,high,none,False,False,9,0,0,5,98.0,0.00212,7569,2310,6.0,6.0
+C047,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C047,"ring, not laundering",False,baseline,file_SAR,high,pass-through,False,False,7,0,0,7,22.5,0.00104,2524,1704,1.0,2.6
+C047,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,8,0,0,5,66.7,0.00179,8133,1144,6.0,5.0
+C106,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C106,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,21.6,0.00073,1961,1101,1.0,2.7
+C106,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,68.6,0.00184,8911,899,6.0,4.9
+C396,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C396,"lone alert, laundering",True,baseline,file_SAR,high,none,True,False,3,0,0,6,21.2,0.00129,1837,2728,1.0,3.5
+C396,"lone alert, laundering",True,agent,file_SAR,high,none,True,False,3,0,0,5,61.9,0.0021,7216,2413,6.0,9.3
+C159,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C159,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,26.7,0.00068,1967,951,1.0,1.8
+C159,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,64.5,0.00162,7978,727,6.0,5.8
+C331,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C331,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,15.8,0.00091,1872,1647,1.0,2.8
+C042,"ring, laundering",True,agent,file_SAR,high,none,True,False,7,0,0,5,12.8,0.0019,7470,1759,6.0,6.9
+C331,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,49.0,0.00153,6581,1145,6.0,4.7

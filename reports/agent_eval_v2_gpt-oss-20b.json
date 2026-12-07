@@ -1,0 +1,59 @@
+{
+  "agent": {
+    "cases": 8,
+    "decision_accuracy": 0.625,
+    "SAR_precision": 0.6,
+    "SAR_recall": 0.75,
+    "laundering_closed_by_mistake": 1,
+    "reports_with_invented_citations_first_draft": 0,
+    "reports_with_invented_citations_final": 0,
+    "avg_citations": 5.9,
+    "avg_tool_calls": 5.0,
+    "avg_seconds": 60.5,
+    "avg_usd_per_case": 0.00187,
+    "accuracy_by_group": {
+      "lone alert, laundering": 0.5,
+      "lone alert, not laundering": 1.0,
+      "ring, laundering": 1.0,
+      "ring, not laundering": 0.0
+    }
+  },
+  "baseline": {
+    "cases": 8,
+    "decision_accuracy": 0.5,
+    "SAR_precision": 0.5,
+    "SAR_recall": 0.5,
+    "laundering_closed_by_mistake": 1,
+    "reports_with_invented_citations_first_draft": 0,
+    "reports_with_invented_citations_final": 0,
+    "avg_citations": 5.2,
+    "avg_tool_calls": 6.5,
+    "avg_seconds": 20.4,
+    "avg_usd_per_case": 0.00097,
+    "accuracy_by_group": {
+      "lone alert, laundering": 0.5,
+      "lone alert, not laundering": 1.0,
+      "ring, laundering": 0.5,
+      "ring, not laundering": 0.0
+    }
+  },
+  "rule": {
+    "cases": 8,
+    "decision_accuracy": 0.625,
+    "SAR_precision": 0.6,
+    "SAR_recall": 0.75,
+    "laundering_closed_by_mistake": 1,
+    "reports_with_invented_citations_first_draft": 0,
+    "reports_with_invented_citations_final": 0,
+    "avg_citations": 0.0,
+    "avg_tool_calls": 1.0,
+    "avg_seconds": 0.0,
+    "avg_usd_per_case": 0.0,
+    "accuracy_by_group": {
+      "lone alert, laundering": 0.5,
+      "lone alert, not laundering": 1.0,
+      "ring, laundering": 1.0,
+      "ring, not laundering": 0.0
+    }
+  }
+}
