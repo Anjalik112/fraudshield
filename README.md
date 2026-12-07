@@ -121,6 +121,48 @@ python sms/cascade_eval.py           # cascade + risk rule
 python sms/detector.py "Your KYC expires today, update now: bit.ly/x"
 ```
 
+## Phase 3: money-laundering rings (graph features + ring finding)
+
+A single transfer of ₹40,000 looks normal. Twelve accounts passing that money around in a circle within a day does not. Phase 3 asks: how much does the shape of the money flow add on top of the transaction itself?
+
+### Why not PaySim for this (`graph/paysim_graph_check.py`)
+PaySim has almost no network: only 1,776 of 2.77M senders ever send twice, and none of the 4,272 fraud transfer → cash-out pairs share an account. A graph would have nothing to find, so Phase 3 uses **IBM AMLworld HI-Small** (5.08M bank transfers, 515k accounts, laundering labelled with the pattern it belongs to: fan-in, fan-out, cycle, scatter-gather, …).
+
+### Leakage checks, again
+- The last days of the file (after 10 Sep) hold 1,108 transfers, of which 655 are laundering, because the simulator finishes the open laundering schemes there. A model would learn "late date = crime", so those days are dropped.
+- Split by time: train on days 1–6, pick the threshold on days 7–8, test on days 9–10.
+- Every graph feature for a transfer is computed only from **earlier** transfers, in one time-ordered pass, so the model could run live.
+
+### Features (`graph/build_aml_features.py`)
+- 21 transaction features: amount, currency mismatch, payment format, hour, same-bank, …
+- 26 graph features: degree and distinct neighbours of sender and receiver, activity and distinct counterparties in the last 24h, pass-through ratio (this amount vs money received in the last 24h), minutes since the account last sent/received, repeat pair, reverse edge, a 3-cycle check, how often the account uses ACH, and whether this amount is unusual for the sender.
+
+### Results on the test days (`graph/train_aml_model.py`), 862,792 transfers, 956 laundering
+
+| Model | PR-AUC | F1 | Precision | Recall | Precision@500 |
+|---|---|---|---|---|---|
+| XGBoost, transaction features only | 0.051 | 0.109 | 0.076 | 0.188 | 0.158 |
+| **XGBoost + graph features** | **0.267** | **0.335** | **0.311** | **0.362** | **0.434** |
+
+Graph features raise PR-AUC 5×. Recall improves for every pattern, most for scatter-gather (0.33 → 0.65) and gather-scatter (0.20 → 0.61). For context, published graph neural networks reach F1 ≈ 0.6–0.7 on this dataset; a GNN is a natural next step.
+
+### From alerts to cases (`graph/find_rings.py`)
+An analyst can't work 1,112 separate alerts. The flagged transfers are joined into a graph and each connected group of accounts becomes one case.
+- 69 cases of 2+ transfers, 62 of them mostly laundering.
+- **Flagged transfers inside a case are 91% laundering; lone alerts only 13%.** Being part of a group is itself strong evidence, so cases should be reviewed first.
+- 100 of the 174 laundering attempts active on the test days (57%) had at least half of their transfers flagged.
+- The biggest case: 24 accounts, 24 transfers over 39 hours, all laundering, a cycle.
+
+### Run Phase 3
+```bash
+pip install networkx pyarrow
+# download HI-Small_Trans.csv and HI-Small_Patterns.txt from Kaggle (IBM AML) into data/aml/
+python graph/paysim_graph_check.py   # why PaySim has no network
+python graph/build_aml_features.py   # ~15 min, ~4–6 GB RAM -> data/aml/features.parquet
+python graph/train_aml_model.py      # txn-only vs txn+graph -> reports/aml_results.json
+python graph/find_rings.py           # cases -> reports/aml_rings.json, reports/aml_rings_top.txt
+```
+
 ## Run Phase 1
 
 ```bash
@@ -137,6 +179,6 @@ python explain.py           # 5. SHAP -> reports/
 ## Roadmap
 1. ✅ Transaction fraud model with leakage check and SHAP
 2. ✅ Scam SMS detector: fine-tuned MuRIL (English, Hinglish, Hindi), LLM cascade with calibration and a risk rule. Next: a test set of real SMS
-3. Fraud-ring detection: graph of accounts and money flow
+3. ✅ Money-laundering rings: graph features (PR-AUC 0.05 → 0.27) and alerts grouped into cases (91% precision inside cases). Next: a GNN
 4. AI fraud investigator: LangGraph agent with SQL, model and graph tools that writes case reports
 5. FastAPI scoring service, monitoring, and a live demo on [anjalik112.github.io](https://anjalik112.github.io)
