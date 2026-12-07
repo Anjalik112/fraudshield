@@ -2,7 +2,7 @@
 
 AI system against payment fraud and scam messages: a fraud model for transactions, a scam detector for SMS (English + Hinglish), fraud-ring detection, and an AI investigator agent.
 
-**Status:** Phase 1 (transaction fraud model) and Phase 2 (scam SMS detector) are done. Phases 3–5 are in progress; see the [roadmap](#roadmap).
+**Status:** Phases 1–4 are done (transaction fraud model, scam SMS detector, laundering rings, AI investigator agent). Phase 5 (API and live demo) is next; see the [roadmap](#roadmap).
 
 ## Phase 1: transaction fraud model
 
@@ -166,6 +166,68 @@ python graph/train_aml_model.py      # txn-only vs txn+graph -> reports/aml_resu
 python graph/find_rings.py           # cases -> reports/aml_rings.json, reports/aml_rings_top.txt
 ```
 
+## Phase 4: AI fraud investigator (LangGraph agent)
+
+The Phase 3 model leaves an analyst with cases to review. Phase 4 is an LLM agent that investigates a case with tools and writes a case report with a decision: **file a suspicious activity report (SAR), monitor, or close**. Code is in [`agent/`](agent).
+
+### How it works
+- **Case database** (`build_case_db.py`): one DuckDB file with the 9–10 Sep alerts grouped into 472 cases (90 rings, 382 lone alerts) and 610k transfers around them. The labels sit in a separate table that only the evaluation reads.
+- **6 tools** (`tools.py`), plain Python over SQL, each returning compact JSON:
+
+| Tool | What it answers |
+|---|---|
+| `get_case` | which transfers and accounts are in the case |
+| `alert_statistics` | how often past alerts like this (7–8 Sep, before the test days) turned out to be laundering |
+| `account_history` | is this an ordinary, long-running account or a pass-through account? |
+| `expand_network` | who the account deals with, and are they flagged or in other cases? |
+| `explain_transfer` | why the model flagged a transfer (XGBoost feature contributions) |
+| `match_typology` | does the money flow form fan-in, fan-out, a cycle, scatter-gather, pass-through? |
+
+- **Agent graph** (`agent.py`, LangGraph, gpt-oss on Groq):
+  `investigate ⇄ tools` (at most 5 tool calls) → `write_report` → `verify` → (once, if needed) `write_report` → `analyst_approval`.
+- **Verifier, in code, not another LLM:** every transaction, account, case and amount the report cites must appear in what the tools returned to the model. A report that cites something the agent never saw goes back once with the list of problems. In tests it catches invented transactions and amounts; dates and rounded estimates ("over 100,000") are allowed.
+- **Human in the loop:** a SAR is never filed automatically. The graph pauses (LangGraph `interrupt`) until an analyst approves.
+- **Fits a free API tier:** tool results are cut to compact one-line-per-transfer text (~1,800 characters), and the client waits on Groq rate limits instead of failing.
+
+Example (`python agent/agent.py C003`): the agent went to the hub account that 9 accounts paid into within 25 hours, checked its history, network and the model's reasons, filed a SAR (correct), and listed what could make it legitimate. 8 LLM calls, about $0.009.
+
+### Evaluation (`eval_agent.py`)
+Same cases for three investigators, scored against the dataset labels (a case is laundering if most of its flagged transfers are):
+- **rule:** no LLM, file a SAR when past alerts like this were laundering 50%+ of the time, else close
+- **one-prompt baseline:** one LLM call with a fixed bundle of tool outputs pasted in
+- **agent:** chooses its own tool calls, then the verifier
+
+**Version 1 (no base rates):** the LLMs hedged. 12 of 17 decisions were "monitor", and the agent was right on 2 of 8 cases. Without knowing how reliable an alert type is, the model couldn't commit.
+
+**Version 2 (with `alert_statistics` and a decision rubric)**, gpt-oss-20b, 8 balanced cases (2 per group):
+
+| | Rule (no LLM) | One-prompt baseline | Agent |
+|---|---|---|---|
+| Correct decisions | 5 / 8 | 4 / 8 | 5 / 8 |
+| Laundering rings caught | 2 / 2 | 1 / 2 | 2 / 2 |
+| Laundering lone alerts caught | 1 / 2 | 1 / 2 | 1 / 2 |
+| Innocent rings closed | 0 / 2 | 0 / 2 | 0 / 2 |
+| Innocent lone alerts closed | 2 / 2 | 2 / 2 | 2 / 2 |
+| Reports citing something never seen | – | 0 | 0 |
+| Cost per case | 0 | $0.001 | $0.002 |
+
+**What this shows**
+- **The agent's decisions matched the simple rule on all 8 cases.** Once it had the base rate, it anchored on it. On the two innocent rings it even listed the right counter-evidence ("long, steady history, many unflagged counterparties") and still filed a SAR. On all 472 cases the rule alone is 83% correct, failing exactly where judgement is needed: innocent rings (0 of 9) and laundering lone alerts (28%).
+- **What the agent does add is the investigation itself:** a readable report with cited transactions, the pattern, arguments against, and next steps, at $0.002 per case with zero invented citations after verification. That is the part an analyst spends time on.
+- **Limits:** 8 cases is a small sample (each agent case uses ~20k tokens and Groq's free tier allows 200k a day), and the data is synthetic, so there is no customer information (KYC, business type) that a real investigator would use to clear an innocent ring.
+- **Next:** give the decision to a calibrated model that combines the base rate with the agent's findings (e.g. "long history", "no pass-through") as features, and keep the LLM for investigation and the report.
+
+### Run Phase 4
+```bash
+pip install duckdb==1.5.6 langgraph==1.2.25 networkx pytest
+# .env with GROQ_API_KEY=...
+python agent/build_case_db.py          # after Phase 3 -> data/aml/cases.duckdb
+python -m pytest agent -q              # tools, verifier and agent flow (fake LLM, no API calls)
+python agent/agent.py C003             # investigate one case; add --approve to sign off a SAR
+python agent/eval_agent.py --n 8       # rule vs one-prompt baseline vs agent (resumable)
+# LLM_MODEL=openai/gpt-oss-20b selects the smaller model
+```
+
 ## Run Phase 1
 
 ```bash
@@ -183,5 +245,5 @@ python explain.py           # 5. SHAP -> reports/
 1. ✅ Transaction fraud model with leakage check and SHAP
 2. ✅ Scam SMS detector: fine-tuned MuRIL (English, Hinglish, Hindi), LLM cascade with calibration and a risk rule. Next: a test set of real SMS
 3. ✅ Money-laundering rings: graph features (PR-AUC 0.05 → 0.47) and alerts grouped into cases (91% precision inside cases). Next: a GNN
-4. AI fraud investigator: LangGraph agent with SQL, model and graph tools that writes case reports
+4. ✅ AI fraud investigator: LangGraph agent with 6 tools, a citation verifier and analyst approval; evaluated against a rule and a one-prompt baseline. Next: a calibrated decision model on top of the agent's findings
 5. FastAPI scoring service, monitoring, and a live demo on [anjalik112.github.io](https://anjalik112.github.io)

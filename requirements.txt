@@ -11,3 +11,7 @@ pyarrow==21.0.0
 transformers==5.26.0
 requests==2.34.2
 networkx==3.4.2
+# Phase 4 (investigator agent)
+duckdb==1.5.6
+langgraph==1.2.25
+pytest
