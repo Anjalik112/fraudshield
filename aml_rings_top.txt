@@ -1,0 +1,10 @@
+Case 1: 20 accounts, 22 flagged transfers over 38.7 h; 22 are laundering (purity 100%); main pattern: cycle; accounts e.g. 0048308_811ED7DF0, 0048308_811EDA7A0, 0048309_81235EAA0
+Case 2: 2 accounts, 9 flagged transfers over 34.1 h; 9 are laundering (purity 100%); main pattern: gather-scatter; accounts e.g. 015231_80266F880, 023691_8021353D0
+Case 3: 10 accounts, 9 flagged transfers over 25.1 h; 9 are laundering (purity 100%); main pattern: scatter-gather; accounts e.g. 0012803_80C815B70, 0015085_81121FAB0, 0021615_80B0F1830
+Case 4: 10 accounts, 9 flagged transfers over 28.2 h; 9 are laundering (purity 100%); main pattern: gather-scatter; accounts e.g. 0033739_80C7F3EF0, 003698_80AE9A7B0, 0110_80CE474D0
+Case 5: 10 accounts, 9 flagged transfers over 28.7 h; 9 are laundering (purity 100%); main pattern: gather-scatter; accounts e.g. 001299_80142A910, 001501_800C5D910, 0015_8000A7C40
+Case 6: 9 accounts, 8 flagged transfers over 46.4 h; 8 are laundering (purity 100%); main pattern: fan-out; accounts e.g. 0010656_803ECD370, 0010_80639B830, 001299_80B5B1FA0
+Case 7: 4 accounts, 8 flagged transfers over 38.0 h; 8 are laundering (purity 100%); main pattern: gather-scatter; accounts e.g. 0048309_811C599A0, 0119_811C597B0, 0150240_812D22980
+Case 8: 9 accounts, 8 flagged transfers over 31.3 h; 8 are laundering (purity 100%); main pattern: scatter-gather; accounts e.g. 0014387_80D519890, 0116_80EB726B0, 013145_80BC14260
+Case 9: 8 accounts, 7 flagged transfers over 34.8 h; 7 are laundering (purity 100%); main pattern: gather-scatter; accounts e.g. 0023289_808839F70, 0039678_80F177DB0, 008771_80D1AC960
+Case 10: 2 accounts, 7 flagged transfers over 29.6 h; 7 are laundering (purity 100%); main pattern: gather-scatter; accounts e.g. 0049508_812A70E80, 0249176_812A70ED0

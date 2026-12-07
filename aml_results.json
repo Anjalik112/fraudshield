@@ -1,0 +1,59 @@
+{
+  "A. transaction only": {
+    "pr_auc": 0.0508,
+    "f1": 0.1086,
+    "precision": 0.0763,
+    "recall": 0.1883,
+    "flagged": 2360,
+    "precision_at_500": 0.158,
+    "threshold": 0.9716,
+    "best_iteration": 122,
+    "recall_by_pattern": {
+      "bipartite": 0.227,
+      "cycle": 0.309,
+      "fan-in": 0.351,
+      "fan-out": 0.308,
+      "gather-scatter": 0.205,
+      "not classified": 0.04,
+      "random": 0.256,
+      "scatter-gather": 0.327,
+      "stack": 0.298
+    }
+  },
+  "B. transaction + graph": {
+    "pr_auc": 0.4678,
+    "f1": 0.4722,
+    "precision": 0.5436,
+    "recall": 0.4174,
+    "flagged": 734,
+    "precision_at_500": 0.694,
+    "threshold": 0.9004,
+    "best_iteration": 599,
+    "recall_by_pattern": {
+      "bipartite": 0.545,
+      "cycle": 0.636,
+      "fan-in": 0.667,
+      "fan-out": 0.846,
+      "gather-scatter": 0.732,
+      "not classified": 0.035,
+      "random": 0.465,
+      "scatter-gather": 0.782,
+      "stack": 0.417
+    }
+  },
+  "feature_importance_top12": {
+    "fmt_reinvestment": 0.2856,
+    "fmt_wire": 0.1565,
+    "fmt_ach": 0.129,
+    "self_transfer": 0.108,
+    "cycle3": 0.0648,
+    "fmt_credit_card": 0.0336,
+    "pair_prior_txns": 0.0255,
+    "fmt_cheque": 0.0253,
+    "src_out_distinct": 0.0197,
+    "src_out_distinct_24h": 0.0175,
+    "cur_bitcoin": 0.0167,
+    "fmt_cash": 0.0164
+  },
+  "graph_importance_share": 0.185
+}

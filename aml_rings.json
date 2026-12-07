@@ -1,0 +1,441 @@
+{
+  "flagged_transfers": 733,
+  "cases_2plus": 90,
+  "single_alerts": 382,
+  "cases_mostly_laundering": 81,
+  "precision_in_cases": 0.912,
+  "precision_single_alerts": 0.207,
+  "attempts_active": 174,
+  "attempts_recovered": 129,
+  "recovered_by_pattern": {
+    "bipartite": [
+      11,
+      16
+    ],
+    "cycle": [
+      18,
+      22
+    ],
+    "fan-in": [
+      15,
+      18
+    ],
+    "fan-out": [
+      19,
+      20
+    ],
+    "gather-scatter": [
+      29,
+      37
+    ],
+    "random": [
+      10,
+      17
+    ],
+    "scatter-gather": [
+      19,
+      22
+    ],
+    "stack": [
+      8,
+      22
+    ]
+  },
+  "top_cases": [
+    {
+      "accounts": 20,
+      "transfers": 22,
+      "laundering_transfers": 22,
+      "purity": 1.0,
+      "main_pattern": "cycle",
+      "attempts": [
+        118,
+        215,
+        253,
+        292,
+        295,
+        316,
+        341,
+        344
+      ],
+      "hours_spanned": 38.7,
+      "sample_accounts": [
+        "0048308_811ED7DF0",
+        "0048308_811EDA7A0",
+        "0048309_81235EAA0",
+        "0048910_8120D49E0",
+        "0118_811A67510",
+        "0118_811B6E170"
+      ]
+    },
+    {
+      "accounts": 2,
+      "transfers": 9,
+      "laundering_transfers": 9,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        262,
+        266,
+        267,
+        310,
+        321,
+        325,
+        350,
+        363
+      ],
+      "hours_spanned": 34.1,
+      "sample_accounts": [
+        "015231_80266F880",
+        "023691_8021353D0"
+      ]
+    },
+    {
+      "accounts": 10,
+      "transfers": 9,
+      "laundering_transfers": 9,
+      "purity": 1.0,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        204
+      ],
+      "hours_spanned": 25.1,
+      "sample_accounts": [
+        "0012803_80C815B70",
+        "0015085_81121FAB0",
+        "0021615_80B0F1830",
+        "003149_80156DE70",
+        "004403_802555EE0",
+        "013327_8021BC810"
+      ]
+    },
+    {
+      "accounts": 10,
+      "transfers": 9,
+      "laundering_transfers": 9,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        214
+      ],
+      "hours_spanned": 28.2,
+      "sample_accounts": [
+        "0033739_80C7F3EF0",
+        "003698_80AE9A7B0",
+        "0110_80CE474D0",
+        "011107_8008A24F0",
+        "011852_800EFDCD0",
+        "011_800924840"
+      ]
+    },
+    {
+      "accounts": 10,
+      "transfers": 9,
+      "laundering_transfers": 9,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        147
+      ],
+      "hours_spanned": 28.7,
+      "sample_accounts": [
+        "001299_80142A910",
+        "001501_800C5D910",
+        "0015_8000A7C40",
+        "001686_801AB4E60",
+        "003_800E1A2C0",
+        "011974_80192CF70"
+      ]
+    },
+    {
+      "accounts": 9,
+      "transfers": 8,
+      "laundering_transfers": 8,
+      "purity": 1.0,
+      "main_pattern": "fan-out",
+      "attempts": [
+        251
+      ],
+      "hours_spanned": 46.4,
+      "sample_accounts": [
+        "0010656_803ECD370",
+        "0010_80639B830",
+        "001299_80B5B1FA0",
+        "0016649_806238AD0",
+        "007548_80FBB04F0",
+        "0111326_807759540"
+      ]
+    },
+    {
+      "accounts": 4,
+      "transfers": 8,
+      "laundering_transfers": 8,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        140,
+        182,
+        242,
+        258,
+        288,
+        312,
+        361
+      ],
+      "hours_spanned": 38.0,
+      "sample_accounts": [
+        "0048309_811C599A0",
+        "0119_811C597B0",
+        "0150240_812D22980",
+        "0222_811B83280"
+      ]
+    },
+    {
+      "accounts": 9,
+      "transfers": 8,
+      "laundering_transfers": 8,
+      "purity": 1.0,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        287
+      ],
+      "hours_spanned": 31.3,
+      "sample_accounts": [
+        "0014387_80D519890",
+        "0116_80EB726B0",
+        "013145_80BC14260",
+        "013862_8078765D0",
+        "015723_80273FB80",
+        "01674_8003E5BD0"
+      ]
+    },
+    {
+      "accounts": 8,
+      "transfers": 7,
+      "laundering_transfers": 7,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        155
+      ],
+      "hours_spanned": 34.8,
+      "sample_accounts": [
+        "0023289_808839F70",
+        "0039678_80F177DB0",
+        "008771_80D1AC960",
+        "0111312_804580200",
+        "020_80760C4D0",
+        "023885_801948590"
+      ]
+    },
+    {
+      "accounts": 2,
+      "transfers": 7,
+      "laundering_transfers": 7,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        260,
+        286,
+        300,
+        309,
+        311
+      ],
+      "hours_spanned": 29.6,
+      "sample_accounts": [
+        "0049508_812A70E80",
+        "0249176_812A70ED0"
+      ]
+    },
+    {
+      "accounts": 8,
+      "transfers": 7,
+      "laundering_transfers": 7,
+      "purity": 1.0,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        333
+      ],
+      "hours_spanned": 11.6,
+      "sample_accounts": [
+        "0012_80A42A870",
+        "00220_80AE6EAD0",
+        "002845_80C95D120",
+        "007548_8040AE4F0",
+        "0125699_80A716810",
+        "014663_8056D24A0"
+      ]
+    },
+    {
+      "accounts": 7,
+      "transfers": 6,
+      "laundering_transfers": 6,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        272
+      ],
+      "hours_spanned": 15.4,
+      "sample_accounts": [
+        "0011642_80E58F320",
+        "001457_80A03A470",
+        "013057_8080B4A60",
+        "013265_805EC2490",
+        "020_807982140",
+        "027241_806069F30"
+      ]
+    },
+    {
+      "accounts": 2,
+      "transfers": 6,
+      "laundering_transfers": 6,
+      "purity": 1.0,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        144,
+        188,
+        256,
+        275,
+        296,
+        368
+      ],
+      "hours_spanned": 41.0,
+      "sample_accounts": [
+        "0049365_812A09D40",
+        "0119_812A09CF0"
+      ]
+    },
+    {
+      "accounts": 7,
+      "transfers": 6,
+      "laundering_transfers": 6,
+      "purity": 1.0,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        271
+      ],
+      "hours_spanned": 28.0,
+      "sample_accounts": [
+        "0010_80CCC1960",
+        "0015040_8111CA220",
+        "0020822_808F66DC0",
+        "0038478_80EDE0B20",
+        "0111443_807A67850",
+        "0210690_803F63CA0"
+      ]
+    },
+    {
+      "accounts": 7,
+      "transfers": 6,
+      "laundering_transfers": 6,
+      "purity": 1.0,
+      "main_pattern": "fan-out",
+      "attempts": [
+        318
+      ],
+      "hours_spanned": 25.9,
+      "sample_accounts": [
+        "0025960_80A6A9B40",
+        "0115656_806D3C9E0",
+        "012004_8014EA0D0",
+        "0139793_80F519ED0",
+        "01522_801C7C860",
+        "017222_80EE57F40"
+      ]
+    },
+    {
+      "accounts": 6,
+      "transfers": 7,
+      "laundering_transfers": 5,
+      "purity": 0.714,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        212
+      ],
+      "hours_spanned": 31.1,
+      "sample_accounts": [
+        "012797_80D955860",
+        "019474_80DA6F420",
+        "0210261_803B8BFC0",
+        "0214615_80D634110",
+        "022164_80236ED50",
+        "0225215_8098DA930"
+      ]
+    },
+    {
+      "accounts": 6,
+      "transfers": 7,
+      "laundering_transfers": 5,
+      "purity": 0.714,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        268
+      ],
+      "hours_spanned": 27.4,
+      "sample_accounts": [
+        "001267_802FBEBC0",
+        "001665_800F24BE0",
+        "001_800459750",
+        "003149_80145D1D0",
+        "00701_80514DE20",
+        "021258_8028E8460"
+      ]
+    },
+    {
+      "accounts": 3,
+      "transfers": 6,
+      "laundering_transfers": 5,
+      "purity": 0.833,
+      "main_pattern": "bipartite",
+      "attempts": [
+        291,
+        293,
+        302,
+        314
+      ],
+      "hours_spanned": 40.8,
+      "sample_accounts": [
+        "0050528_812D0C600",
+        "0148350_811FFF630",
+        "0148350_812D0C3C0"
+      ]
+    },
+    {
+      "accounts": 6,
+      "transfers": 5,
+      "laundering_transfers": 5,
+      "purity": 1.0,
+      "main_pattern": "scatter-gather",
+      "attempts": [
+        268
+      ],
+      "hours_spanned": 10.1,
+      "sample_accounts": [
+        "0016678_806E5B990",
+        "002454_8016EFD70",
+        "0112931_8053BE3E0",
+        "01490_80779F730",
+        "019477_80381C7A0",
+        "023842_8019C0990"
+      ]
+    },
+    {
+      "accounts": 6,
+      "transfers": 5,
+      "laundering_transfers": 5,
+      "purity": 1.0,
+      "main_pattern": "gather-scatter",
+      "attempts": [
+        91
+      ],
+      "hours_spanned": 20.9,
+      "sample_accounts": [
+        "0117299_811C16680",
+        "0122332_808C1A610",
+        "013083_80B91CD20",
+        "0139342_80EB1E930",
+        "01547_800360060",
+        "0224555_8110882E0"
+      ]
+    }
+  ]
+}
