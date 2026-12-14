@@ -1,9 +1,23 @@
+# the dataset is ~470 MB, too big for GitHub (100 MB limit)
 data/
+
+# fine-tuned models (900 MB each): too big for GitHub
+models/muril-scam-sms*
+
+# Python
 venv/
 .venv/
 __pycache__/
 *.pyc
 .env
+
+# experiment outputs
 mlruns/
-.ipynb_checkpoints\
-models/muril-scam-sms/
+.ipynb_checkpoints/
+reports/eval_v3_invalid/
+
+# local-only folders
+_upload/
+space/models/
+sms/real/imc2025_final_dataset_output.csv
+sms/real/uci_sms.tsv
