@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-ci.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Tests (fake LLM, small fixture database)
+        run: pytest -q
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the API image
+        run: docker build -t fraudshield-api .
+      - name: Smoke test (small fixture database, no API keys)
+        run: |
+          docker run -d --name api -p 7860:7860 \
+            -e FRAUDSHIELD_DB=/data/mini_cases.duckdb \
+            -v "$PWD/tests/fixtures:/data:ro" fraudshield-api
+          for i in $(seq 1 30); do curl -sf localhost:7860/health && break; sleep 2; done
+          curl -sf localhost:7860/case/C003 | python -c "import json,sys; d=json.load(sys.stdin); assert d['case']['case_id']=='C003'; print('case ok')"
+          curl -sf localhost:7860/metrics | grep -q fraudshield_http_requests_total && echo "metrics ok"
+      - name: Server log
+        if: always()
+        run: docker logs api | tail -40
