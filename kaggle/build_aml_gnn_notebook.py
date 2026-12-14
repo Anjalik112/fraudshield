@@ -27,9 +27,12 @@ Egressy et al., 2024). So on test days it sees other test-day transfers, never t
 
 code("""
 !pip -q install torch_geometric
-import glob, json, time, zipfile
+import os
+os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'   # less GPU memory fragmentation (set before torch starts)
+import gc, glob, json, time, zipfile
 import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as F
 from torch_geometric.nn import GINEConv
+from torch.utils.checkpoint import checkpoint
 from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score
 OUT = '/kaggle/working'
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -105,7 +108,10 @@ class EdgeGNN(nn.Module):
         x = self.node0.expand(n_nodes, -1)
         e = self.e_in(ea)
         for conv, bn in zip(self.convs, self.norms):
-            x = F.dropout(F.relu(bn(conv(x, ei, e))), self.p, self.training) + x
+            # gradient checkpointing: in training, each layer's per-edge messages (millions of rows) are recomputed in
+            # the backward pass instead of kept in GPU memory. Same result, about a third of the memory.
+            h = checkpoint(conv, x, ei, e, use_reentrant=False) if self.training else conv(x, ei, e)
+            x = F.dropout(F.relu(bn(h)), self.p, self.training) + x
         return x
 
     def score(self, x, s, t, ea_raw):
@@ -136,19 +142,21 @@ def predict(model, split):
             out.append(torch.sigmoid(model.score(x, torch.tensor(s_idx[c], device=DEV), torch.tensor(d_idx[c], device=DEV), Et[c])).cpu().numpy())
     return np.concatenate(out)
 
-HIDDEN = 64   # drops to 32 automatically if the T4 runs out of memory
+HIDDEN = 64   # halves automatically (64 -> 32 -> 16) if the T4 runs out of memory
 
 def train_one(seed, epochs=60, neg_per_step=400_000):
     global HIDDEN
-    try:
-        return _train_one(seed, epochs, neg_per_step)
-    except torch.cuda.OutOfMemoryError:
-        if HIDDEN <= 16:
-            raise
+    while True:
+        try:
+            return _train_one(seed, epochs, neg_per_step)
+        except torch.cuda.OutOfMemoryError:
+            if HIDDEN <= 16:
+                raise
+        # outside the except block: the failed attempt's traceback (and its GPU tensors) is gone, so memory can be freed
+        gc.collect(); torch.cuda.empty_cache()
         HIDDEN //= 2
-        torch.cuda.empty_cache()
-        print(f'  out of GPU memory: retrying with hidden size {HIDDEN}', flush=True)
-        return train_one(seed, epochs, neg_per_step)
+        print(f'  out of GPU memory: retrying with hidden size {HIDDEN} '
+              f'({torch.cuda.memory_allocated() / 2**30:.1f} GiB still allocated)', flush=True)
 
 def _train_one(seed, epochs, neg_per_step):
     torch.manual_seed(seed); np.random.seed(seed)
