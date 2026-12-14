@@ -1,0 +1,9 @@
+venv
+.venv
+data
+.env
+_upload
+**/__pycache__
+models/muril-scam-sms*
+kaggle
+reports
