@@ -24,5 +24,14 @@ Code: [github.com/Anjalik112/fraudshield](https://github.com/Anjalik112/fraudshi
   (Phase 4) on `openai/gpt-oss-20b`, with each tool call streamed as it happens.
 - `GET /health`: what is loaded and how much of today's Groq budget is used.
 
-Files: `agent/` and `sms/` are copied from the repo unchanged; `data/aml/cases.duckdb` is built by
-`agent/build_case_db.py`. Secret: `GROQ_API_KEY`.
+LLM routing for the agent (each result says who answered, in `answered_by`):
+today's cache → Groq `gpt-oss-20b` → Groq `gpt-oss-120b` → the saved real report for the case. When the free
+quota is used up, visitors get the saved report with a note, never an error.
+
+Interview mode: open the portfolio with `?interview`, type the code, and that one investigation runs on
+AWS Bedrock (`openai.gpt-oss-120b-1:0`), capped at `DAILY_BEDROCK` runs a day. Without the code Bedrock is never called.
+
+Files: `agent/` and `sms/` are copied from the repo; `data/aml/cases.duckdb` is built by
+`agent/build_case_db.py`.
+Secrets: `GROQ_API_KEY`; for interview mode also `INTERVIEW_CODE` and `AWS_BEARER_TOKEN_BEDROCK`
+(optional variables: `BEDROCK_REGION`, default us-west-2; `DAILY_BEDROCK`, default 10).

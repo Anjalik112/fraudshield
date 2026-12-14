@@ -1,0 +1,25 @@
+# Local production-style stack: the API plus Prometheus scraping its /metrics.
+#   1. put the case database at data/aml/cases.duckdb  (python agent/build_case_db.py)
+#   2. docker compose up --build
+#   3. API: http://localhost:7860/docs     Metrics: http://localhost:9090 (try fraudshield_http_requests_total)
+services:
+  api:
+    build: .
+    ports: ["7860:7860"]
+    env_file: [.env]                 # GROQ_API_KEY (and optional Bedrock / interview settings); never baked into the image
+    environment:
+      ALLOWED_ORIGINS: "http://localhost:8000,https://anjalik112.github.io"
+    volumes:
+      - ./data/aml:/data:ro          # the case database, read-only
+      - hf-cache:/cache              # MuRIL is downloaded once and kept
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on: [api]
+
+volumes:
+  hf-cache:

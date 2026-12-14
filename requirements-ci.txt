@@ -1,0 +1,15 @@
+# What CI needs to lint and test: no torch, no dataset, no API keys.
+duckdb==1.5.6
+xgboost==2.1.4
+networkx==3.4.2
+numpy
+pandas
+scikit-learn
+langgraph==1.2.25
+requests
+fastapi
+httpx
+pydantic
+prometheus_client==0.21.1
+pytest
+ruff

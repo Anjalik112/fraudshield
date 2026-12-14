@@ -39,7 +39,8 @@ def test_typology_evidence_belongs_to_case(inv):
 
 
 def test_tools_never_read_labels(inv):
-    import inspect, tools
+    import inspect
+    import tools
     assert "ground_truth" not in inspect.getsource(tools.Investigator)
 
 
@@ -101,3 +102,37 @@ def test_alert_statistics(inv):
     s = inv.alert_statistics("C003")
     assert 0 <= s["hit_rate"] <= 1 and s["past_cases"] >= 10 and "7-8 Sep" in s["compared_with"]
     assert inv.alert_statistics("C999").get("error")
+
+
+# ---------------------------------------------------------------- Bedrock provider (no network)
+def test_converse_translation_keeps_tool_turns_paired():
+    from llm import _to_converse
+    msgs = [{"role": "system", "content": "sys"},
+            {"role": "user", "content": "Investigate case C003."},
+            {"role": "assistant", "content": None, "tool_calls": [
+                {"id": "t1", "type": "function", "function": {"name": "get_case", "arguments": '{"case_id": "C003"}'}},
+                {"id": "t2", "type": "function", "function": {"name": "alert_statistics", "arguments": "{}"}}]},
+            {"role": "tool", "tool_call_id": "t1", "content": "case data"},
+            {"role": "tool", "tool_call_id": "t2", "content": "stats"}]
+    system, conv = _to_converse(msgs)
+    assert system == [{"text": "sys"}]
+    assert [m["role"] for m in conv] == ["user", "assistant", "user"]       # strictly alternating
+    assert [c["toolUse"]["toolUseId"] for c in conv[1]["content"]] == ["t1", "t2"]
+    assert conv[1]["content"][0]["toolUse"]["input"] == {"case_id": "C003"}
+    assert [c["toolResult"]["toolUseId"] for c in conv[2]["content"]] == ["t1", "t2"]   # both results in one turn
+
+
+def test_provider_defaults_and_names(monkeypatch):
+    from llm import LLM
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    assert LLM(provider="bedrock").model == "openai.gpt-oss-120b-1:0"
+    assert LLM(provider="bedrock", model="openai.gpt-oss-20b-1:0").name == "bedrock-gpt-oss-20b"
+    assert LLM(provider="bedrock", model="us.anthropic.claude-haiku-4-5-20251001-v1:0").name.startswith("bedrock-claude-haiku")
+    assert LLM(provider="groq").model == "openai/gpt-oss-120b"
+
+
+def test_groq_model_name_is_translated_for_bedrock(monkeypatch):
+    from llm import LLM
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-oss-20b")
+    assert LLM(provider="bedrock").model == "openai.gpt-oss-20b-1:0"
+    assert LLM(provider="groq").model == "openai/gpt-oss-20b"

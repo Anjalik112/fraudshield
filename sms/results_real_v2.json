@@ -1,0 +1,127 @@
+{
+  "test_set": "418 real SMS: scam 239, normal 165, promo 14",
+  "sources": {
+    "imc2025_smishing_reports": 298,
+    "uci_ham_not_in_training": 120
+  },
+  "results": [
+    {
+      "model": "TF-IDF + logistic regression",
+      "macro_f1": 0.586,
+      "scam_recall": 0.51,
+      "scam_precision": 0.904,
+      "genuine_flagged_as_scam": 11,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.53,
+        "uci_ham_not_in_training": 1.0
+      },
+      "scams_caught_by_type": {
+        "account_block": "8/17",
+        "bill": "1/35",
+        "delivery": "0/2",
+        "investment": "0/2",
+        "job": "1/5",
+        "kyc": "73/88",
+        "loan": "1/4",
+        "other": "4/21",
+        "prize": "34/65"
+      }
+    },
+    {
+      "model": "MuRIL fine-tuned",
+      "macro_f1": 0.659,
+      "scam_recall": 0.95,
+      "scam_precision": 0.853,
+      "genuine_flagged_as_scam": 31,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.815,
+        "uci_ham_not_in_training": 1.0
+      },
+      "scams_caught_by_type": {
+        "account_block": "17/17",
+        "bill": "35/35",
+        "delivery": "1/2",
+        "investment": "2/2",
+        "job": "5/5",
+        "kyc": "88/88",
+        "loan": "3/4",
+        "other": "17/21",
+        "prize": "59/65"
+      },
+      "scam_type_accuracy_on_caught": 0.767
+    },
+    {
+      "model": "MuRIL + risk rule -> gpt-oss-120b",
+      "macro_f1": 0.644,
+      "scam_recall": 0.958,
+      "scam_precision": 0.836,
+      "genuine_flagged_as_scam": 36,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.802,
+        "uci_ham_not_in_training": 0.992
+      },
+      "scams_caught_by_type": {
+        "account_block": "17/17",
+        "bill": "35/35",
+        "delivery": "1/2",
+        "investment": "2/2",
+        "job": "5/5",
+        "kyc": "88/88",
+        "loan": "3/4",
+        "other": "19/21",
+        "prize": "59/65"
+      },
+      "sent_to_llm": "3%",
+      "scam_type_accuracy_on_caught": 0.769
+    },
+    {
+      "model": "MuRIL + LLM confirms scams",
+      "macro_f1": 0.772,
+      "scam_recall": 0.937,
+      "scam_precision": 0.922,
+      "genuine_flagged_as_scam": 15,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.869,
+        "uci_ham_not_in_training": 1.0
+      },
+      "scams_caught_by_type": {
+        "account_block": "17/17",
+        "bill": "35/35",
+        "delivery": "1/2",
+        "investment": "2/2",
+        "job": "5/5",
+        "kyc": "88/88",
+        "loan": "3/4",
+        "other": "16/21",
+        "prize": "57/65"
+      },
+      "sent_to_llm": "64%",
+      "scam_type_accuracy_on_caught": 0.714
+    },
+    {
+      "model": "MuRIL + two-sided routing",
+      "macro_f1": 0.752,
+      "scam_recall": 0.946,
+      "scam_precision": 0.9,
+      "genuine_flagged_as_scam": 20,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.856,
+        "uci_ham_not_in_training": 0.992
+      },
+      "scams_caught_by_type": {
+        "account_block": "17/17",
+        "bill": "35/35",
+        "delivery": "1/2",
+        "investment": "2/2",
+        "job": "5/5",
+        "kyc": "88/88",
+        "loan": "3/4",
+        "other": "18/21",
+        "prize": "57/65"
+      },
+      "sent_to_llm": "67%",
+      "scam_type_accuracy_on_caught": 0.717
+    }
+  ],
+  "muril_model": "models/muril-scam-sms-v2"
+}

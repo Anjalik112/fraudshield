@@ -12,7 +12,6 @@ features from the graph AS IT WAS JUST BEFORE that minute (only earlier transact
 so the model could run live without seeing the future, the same rule as Phase 1.
 No feature uses any laundering label.
 """
-import math
 import time
 from collections import defaultdict, deque
 from pathlib import Path

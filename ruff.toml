@@ -1,0 +1,8 @@
+# ruff: fast Python linter, run in CI. Errors that hide bugs only (pyflakes + pycodestyle errors).
+line-length = 130
+target-version = "py310"
+extend-exclude = ["venv", "_upload", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "B006", "B904"]
+ignore = ["E402", "E501", "E731", "E702", "E741"]   # long lines and short names are style, not bugs

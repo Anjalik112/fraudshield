@@ -1,4 +1,8 @@
-# Phase 2, Step 4: fine-tune MuRIL on Kaggle's GPU
+# Phase 2, Step 4 (v2): fine-tune MuRIL on Kaggle's GPU, and test on WRITTEN and REAL messages
+#
+# v2: TRAIN_FILE picks the training set (train_sms_v2.csv adds real scam reports and real genuine SMS,
+# see sms/build_train_v2.py). Every run is scored on BOTH test sets: the 61 written messages
+# (test_sms.csv) and 418 real messages (test_sms_real.csv), so v1 and v2 compare directly.
 #
 # MuRIL is Google's BERT model trained on 17 Indian languages, including Hindi written in
 # English letters (transliterated), which makes it a strong fit for Hinglish SMS.
@@ -18,6 +22,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification, get_
 MODEL_NAME = os.getenv("MODEL_NAME", "google/muril-base-cased")
 DATA_DIR = os.getenv("DATA_DIR", "/kaggle/input")   # searched for the 2 CSVs
 OUT_DIR = os.getenv("OUT_DIR", "/kaggle/working/muril-scam-sms")
+TRAIN_FILE = os.getenv("TRAIN_FILE", "train_sms_v2.csv")
 EPOCHS, BATCH, LR, MAX_LEN = int(os.getenv("EPOCHS", 10)), 32, float(os.getenv("LR", 5e-5)), 128
 SEED = 42
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
@@ -31,14 +36,17 @@ def find(name):
             return os.path.join(root, name)
     raise FileNotFoundError(f"{name} not found under {DATA_DIR}")
 
-train_df = pd.read_csv(find("train_sms.csv"), encoding="utf-8-sig").fillna("")
+train_df = pd.read_csv(find(TRAIN_FILE), encoding="utf-8-sig").fillna("")
 test_df = pd.read_csv(find("test_sms.csv"), encoding="utf-8-sig").fillna("")
+real_df = pd.read_csv(find("test_sms_real.csv"), encoding="utf-8-sig").fillna("")
+print("training file:", TRAIN_FILE, len(train_df), "messages")
 
 def to_class(r):
     return f"scam_{r['scam_type']}" if r["label"] == "scam" else r["label"]
 
 train_df["y"] = train_df.apply(to_class, axis=1)
 test_df["y"] = test_df.apply(to_class, axis=1)
+real_df["y"] = real_df.apply(to_class, axis=1)
 classes = sorted(train_df["y"].unique())
 c2i = {c: i for i, c in enumerate(classes)}
 print("classes:", classes)
@@ -138,6 +146,42 @@ with torch.no_grad():
         model(**e)
 ms_per_msg = (time.time() - t0) / len(sample) * 1000
 
+# ---------------- temperature scaling on the validation split (one number, fitted once)
+_, pv_probs = predict(dl_va)
+yv = np.array([c2i[c] for c in va["y"]])
+logp = np.log(np.clip(pv_probs, 1e-9, 1))
+def nll(T):
+    z = logp / T; z = z - z.max(1, keepdims=True); p = np.exp(z); p /= p.sum(1, keepdims=True)
+    return -np.mean(np.log(p[np.arange(len(yv)), yv] + 1e-12))
+T_best = min(np.arange(0.3, 3.01, 0.01), key=nll)
+print(f"temperature T = {T_best:.2f}")
+
+# ---------------- REAL messages (once)
+def label_scores(df, probs_):
+    z = np.log(np.clip(probs_, 1e-9, 1)) / T_best; z = z - z.max(1, keepdims=True); p = np.exp(z); p /= p.sum(1, keepdims=True)
+    pc = [classes[i] for i in p.argmax(1)]
+    pl = ["scam" if c.startswith("scam_") else c for c in pc]
+    yl = list(df["label"])
+    sc = [i for i, l in enumerate(yl) if l == "scam"]
+    by_type = {st: f"{sum(pl[i] == 'scam' for i in sc if df['scam_type'].iloc[i] == st)}/{sum(1 for i in sc if df['scam_type'].iloc[i] == st)}"
+               for st in sorted(set(df.loc[df.label == "scam", "scam_type"]))}
+    conf = np.array([p[i, [c2i[c] for c in classes if (c.startswith("scam_") if pl[i] == "scam" else c == pl[i])]].sum() for i in range(len(pl))])
+    wrong = np.array([a != b for a, b in zip(pl, yl)])
+    return {"macro_f1": round(float(f1_score(yl, pl, average="macro")), 3),
+            "scam_recall": round(float(np.mean([pl[i] == "scam" for i in sc])), 3),
+            "genuine_flagged_as_scam": int(sum(a == "scam" and b == "normal" for a, b in zip(pl, yl))),
+            "promo_flagged_as_scam": int(sum(a == "scam" and b == "promo" for a, b in zip(pl, yl))),
+            "scams_caught_by_type": by_type,
+            "mean_confidence_when_wrong": round(float(conf[wrong].mean()), 3) if wrong.any() else None}, pl
+
+dl_real = loader(real_df, False)
+_, real_probs = predict(dl_real)
+real_res, real_pred = label_scores(real_df, real_probs)
+print("\n=== REAL messages (418) ===", json.dumps(real_res, indent=1))
+for text, y, p in zip(real_df["text"], real_df["label"], real_pred):
+    if y != p:
+        print(f"  [{y} -> {p}] {text[:100]}")
+
 results = {
     "model": MODEL_NAME,
     "label_macro_f1": round(float(f1_score(true_label, pred_label, average="macro")), 3),
@@ -147,9 +191,13 @@ results = {
     "valid_macro_f1_11_classes": round(float(best_f1), 3),
     "ms_per_message": round(ms_per_msg, 1),
     "device": device,
+    "train_file": TRAIN_FILE,
+    "temperature": round(float(T_best), 2),
+    "real_test": real_res,
 }
 os.makedirs(OUT_DIR, exist_ok=True)
 model.save_pretrained(OUT_DIR); tok.save_pretrained(OUT_DIR)
 json.dump(results, open(os.path.join(OUT_DIR, "results.json"), "w"), indent=2)
+json.dump({"temperature": round(float(T_best), 2)}, open(os.path.join(OUT_DIR, "calibration.json"), "w"))
 print("\nResults:", results)
 print("Model saved to", OUT_DIR)

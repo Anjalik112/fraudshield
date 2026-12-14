@@ -1,0 +1,105 @@
+{
+  "logistic (calibrated)": {
+    "accuracy_mean_over_repeats": 0.874,
+    "accuracy_std_over_repeats": 0.006,
+    "accuracy_95ci": [
+      0.837,
+      0.898
+    ],
+    "ROC_AUC": 0.925,
+    "brier": 0.0961,
+    "ECE": 0.0548,
+    "SAR_precision": 0.846,
+    "SAR_recall": 0.756,
+    "by_group": {
+      "lone alert, laundering": "43/79",
+      "lone alert, not laundering": "285/303",
+      "ring, laundering": "78/81",
+      "ring, not laundering": "5/9"
+    }
+  },
+  "gradient boosting (calibrated)": {
+    "accuracy_mean_over_repeats": 0.894,
+    "accuracy_std_over_repeats": 0.009,
+    "accuracy_95ci": [
+      0.872,
+      0.926
+    ],
+    "ROC_AUC": 0.935,
+    "brier": 0.0809,
+    "ECE": 0.031,
+    "SAR_precision": 0.87,
+    "SAR_recall": 0.838,
+    "by_group": {
+      "lone alert, laundering": "54/79",
+      "lone alert, not laundering": "285/303",
+      "ring, laundering": "80/81",
+      "ring, not laundering": "7/9"
+    }
+  },
+  "rule (past hit rate >= 50%)": {
+    "accuracy_mean_over_repeats": 0.831,
+    "accuracy_95ci": [
+      0.794,
+      0.862
+    ],
+    "SAR_precision": 0.817,
+    "SAR_recall": 0.644,
+    "by_group": {
+      "lone alert, laundering": "22/79",
+      "lone alert, not laundering": "289/303",
+      "ring, laundering": "81/81",
+      "ring, not laundering": "0/9"
+    }
+  },
+  "paired_test": {
+    "model": "gradient boosting (calibrated)",
+    "model_right_rule_wrong": 51,
+    "rule_right_model_wrong": 17,
+    "mcnemar_p": 4e-05
+  },
+  "logistic_top_coefficients": {
+    "acct_share_multi_currency": 1.355,
+    "past_hit_rate": 0.795,
+    "mean_model_score": 0.638,
+    "acct_max_flagged": 0.526,
+    "n_currencies": 0.336,
+    "typ_fan_in": 0.333,
+    "typ_cycle": -0.27,
+    "n_accounts": -0.261,
+    "n_transfers": 0.247,
+    "acct_mean_degree": -0.243
+  },
+  "n_cases": 472,
+  "features": [
+    "n_transfers",
+    "n_accounts",
+    "is_ring",
+    "hours_spanned",
+    "n_currencies",
+    "log_total_amount",
+    "log_max_amount",
+    "top_model_score",
+    "mean_model_score",
+    "past_hit_rate",
+    "past_cases",
+    "share_ach",
+    "share_cash",
+    "cross_currency_accounts",
+    "typ_fan_in",
+    "typ_fan_out",
+    "typ_pass_through",
+    "typ_cycle",
+    "typ_scatter_gather",
+    "typ_layering_chain",
+    "n_typologies",
+    "acct_max_flagged",
+    "acct_mean_degree",
+    "acct_max_degree",
+    "acct_min_activity",
+    "acct_share_self_transfers",
+    "acct_share_multi_currency",
+    "acct_share_multi_format"
+  ],
+  "evaluation": "10 x repeated stratified 5-fold CV, out-of-fold, threshold chosen in training folds"
+}

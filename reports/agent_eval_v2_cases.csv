@@ -1,0 +1,3 @@
+case_id,group,laundering,method,decision,risk,typology,correct,missed_laundering_closed,citations,draft_problems,final_problems,tools,seconds,usd,tokens_in,tokens_out,llm_calls,llm_seconds
+C042,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C042,"ring, laundering",True,baseline,file_SAR,high,none,True,False,7,0,0,7,4.4,0.002,2384,1714,1.0,4.2

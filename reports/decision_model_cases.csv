@@ -1,0 +1,473 @@
+case_id,group,y,rule,model_p,model
+C001,"ring, laundering",1,1,0.8232,1
+C002,"ring, laundering",1,1,0.9416,1
+C003,"ring, laundering",1,1,0.9945,1
+C004,"ring, laundering",1,1,0.9932,1
+C005,"ring, laundering",1,1,0.8516,1
+C006,"ring, laundering",1,1,0.8429,1
+C007,"ring, laundering",1,1,0.9004,1
+C008,"ring, laundering",1,1,0.9934,1
+C009,"ring, laundering",1,1,0.831,1
+C010,"ring, laundering",1,1,0.7769,1
+C011,"ring, laundering",1,1,0.9911,1
+C012,"ring, laundering",1,1,0.9896,1
+C013,"ring, laundering",1,1,0.7722,1
+C014,"ring, laundering",1,1,0.9922,1
+C015,"ring, laundering",1,1,0.8855,1
+C016,"ring, laundering",1,1,0.7952,1
+C017,"ring, laundering",1,1,0.9811,1
+C018,"ring, laundering",1,1,0.8317,1
+C019,"ring, laundering",1,1,0.8654,1
+C020,"ring, laundering",1,1,0.9928,1
+C021,"ring, laundering",1,1,0.9923,1
+C022,"ring, laundering",1,1,0.9385,1
+C023,"ring, laundering",1,1,0.864,1
+C024,"ring, laundering",1,1,0.9413,1
+C025,"ring, laundering",1,1,0.9499,1
+C026,"ring, laundering",1,1,0.9753,1
+C027,"ring, laundering",1,1,0.9785,1
+C028,"ring, laundering",1,1,0.9951,1
+C029,"ring, laundering",1,1,0.9528,1
+C030,"ring, laundering",1,1,0.8402,1
+C031,"ring, laundering",1,1,0.9882,1
+C032,"ring, laundering",1,1,0.9897,1
+C033,"ring, laundering",1,1,0.9937,1
+C034,"ring, laundering",1,1,0.9952,1
+C035,"ring, laundering",1,1,0.9919,1
+C036,"ring, laundering",1,1,0.9916,1
+C037,"ring, laundering",1,1,0.8617,1
+C038,"ring, laundering",1,1,0.9802,1
+C039,"ring, laundering",1,1,0.9862,1
+C040,"ring, laundering",1,1,0.9448,1
+C041,"ring, laundering",1,1,0.9961,1
+C042,"ring, laundering",1,1,0.8437,1
+C043,"ring, laundering",1,1,0.9696,1
+C044,"ring, laundering",1,1,0.7747,1
+C045,"ring, laundering",1,1,0.9131,1
+C046,"ring, laundering",1,1,0.984,1
+C047,"ring, not laundering",0,1,0.8928,1
+C048,"ring, laundering",1,1,0.7627,1
+C049,"ring, laundering",1,1,0.9594,1
+C050,"ring, laundering",1,1,0.9915,1
+C051,"ring, laundering",1,1,0.7022,1
+C052,"ring, laundering",1,1,0.9717,1
+C053,"ring, not laundering",0,1,0.2991,0
+C054,"ring, laundering",1,1,0.9911,1
+C055,"ring, laundering",1,1,0.9964,1
+C056,"ring, not laundering",0,1,0.2238,0
+C057,"ring, laundering",1,1,0.9619,1
+C058,"ring, laundering",1,1,0.9833,1
+C059,"ring, not laundering",0,1,0.4023,0
+C060,"ring, laundering",1,1,0.9864,1
+C061,"ring, not laundering",0,1,0.7279,1
+C062,"ring, laundering",1,1,0.9076,1
+C063,"ring, laundering",1,1,0.7738,1
+C064,"ring, laundering",1,1,0.9559,1
+C065,"ring, laundering",1,1,0.9471,1
+C066,"ring, laundering",1,1,0.9744,1
+C067,"ring, laundering",1,1,0.8443,1
+C068,"ring, laundering",1,1,0.9889,1
+C069,"ring, laundering",1,1,0.8297,1
+C070,"ring, laundering",1,1,0.9444,1
+C071,"ring, laundering",1,1,0.8518,1
+C072,"ring, laundering",1,1,0.8948,1
+C073,"ring, not laundering",0,1,0.0594,0
+C074,"ring, not laundering",0,1,0.2723,0
+C075,"ring, laundering",1,1,0.7612,1
+C076,"ring, laundering",1,1,0.9892,1
+C077,"ring, laundering",1,1,0.1438,0
+C078,"ring, laundering",1,1,0.9197,1
+C079,"ring, laundering",1,1,0.9294,1
+C080,"ring, laundering",1,1,0.9952,1
+C081,"ring, laundering",1,1,0.9161,1
+C082,"ring, not laundering",0,1,0.2653,0
+C083,"ring, laundering",1,1,0.9223,1
+C084,"ring, laundering",1,1,0.7032,1
+C085,"ring, laundering",1,1,0.9525,1
+C086,"ring, laundering",1,1,0.8261,1
+C087,"ring, not laundering",0,1,0.5041,0
+C088,"ring, laundering",1,1,0.9936,1
+C089,"ring, laundering",1,1,0.6924,1
+C090,"ring, laundering",1,1,0.9472,1
+C091,"lone alert, laundering",1,0,0.0585,0
+C092,"lone alert, not laundering",0,0,0.0464,0
+C093,"lone alert, not laundering",0,0,0.7585,1
+C094,"lone alert, not laundering",0,0,0.1771,0
+C095,"lone alert, laundering",1,0,0.3527,0
+C096,"lone alert, laundering",1,0,0.7785,1
+C097,"lone alert, laundering",1,1,0.5396,1
+C098,"lone alert, laundering",1,0,0.9312,1
+C099,"lone alert, not laundering",0,0,0.0372,0
+C100,"lone alert, laundering",1,1,0.905,1
+C101,"lone alert, laundering",1,0,0.4869,1
+C102,"lone alert, laundering",1,0,0.6777,1
+C103,"lone alert, not laundering",0,0,0.7217,1
+C104,"lone alert, not laundering",0,0,0.0899,0
+C105,"lone alert, laundering",1,0,0.5639,1
+C106,"lone alert, laundering",1,0,0.6399,1
+C107,"lone alert, not laundering",0,0,0.049,0
+C108,"lone alert, not laundering",0,0,0.1541,0
+C109,"lone alert, not laundering",0,0,0.1568,0
+C110,"lone alert, not laundering",0,0,0.0751,0
+C111,"lone alert, not laundering",0,0,0.2373,0
+C112,"lone alert, not laundering",0,0,0.0413,0
+C113,"lone alert, not laundering",0,0,0.0713,0
+C114,"lone alert, laundering",1,0,0.0828,0
+C115,"lone alert, not laundering",0,0,0.0414,0
+C116,"lone alert, not laundering",0,0,0.0262,0
+C117,"lone alert, not laundering",0,0,0.2003,0
+C118,"lone alert, laundering",1,0,0.7058,1
+C119,"lone alert, not laundering",0,0,0.039,0
+C120,"lone alert, not laundering",0,0,0.6993,1
+C121,"lone alert, not laundering",0,0,0.0655,0
+C122,"lone alert, not laundering",0,0,0.6266,1
+C123,"lone alert, not laundering",0,0,0.0374,0
+C124,"lone alert, not laundering",0,0,0.0274,0
+C125,"lone alert, not laundering",0,0,0.0862,0
+C126,"lone alert, not laundering",0,0,0.1234,0
+C127,"lone alert, not laundering",0,0,0.2923,0
+C128,"lone alert, not laundering",0,0,0.4226,0
+C129,"lone alert, laundering",1,0,0.7231,1
+C130,"lone alert, laundering",1,0,0.8582,1
+C131,"lone alert, not laundering",0,0,0.0403,0
+C132,"lone alert, not laundering",0,0,0.0405,0
+C133,"lone alert, laundering",1,0,0.1226,0
+C134,"lone alert, not laundering",0,0,0.0858,0
+C135,"lone alert, laundering",1,0,0.6833,1
+C136,"lone alert, not laundering",0,0,0.0624,0
+C137,"lone alert, not laundering",0,0,0.0328,0
+C138,"lone alert, not laundering",0,0,0.0244,0
+C139,"lone alert, not laundering",0,0,0.129,0
+C140,"lone alert, not laundering",0,0,0.1059,0
+C141,"lone alert, laundering",1,0,0.7641,1
+C142,"lone alert, not laundering",0,0,0.0319,0
+C143,"lone alert, not laundering",0,0,0.0412,0
+C144,"lone alert, laundering",1,0,0.7004,1
+C145,"lone alert, not laundering",0,0,0.0633,0
+C146,"lone alert, not laundering",0,0,0.0413,0
+C147,"lone alert, not laundering",0,0,0.3329,0
+C148,"lone alert, not laundering",0,0,0.0572,0
+C149,"lone alert, not laundering",0,0,0.0493,0
+C150,"lone alert, not laundering",0,0,0.6523,1
+C151,"lone alert, not laundering",0,0,0.0353,0
+C152,"lone alert, not laundering",0,0,0.0519,0
+C153,"lone alert, not laundering",0,0,0.0456,0
+C154,"lone alert, not laundering",0,0,0.0286,0
+C155,"lone alert, laundering",1,1,0.7977,1
+C156,"lone alert, not laundering",0,0,0.0405,0
+C157,"lone alert, not laundering",0,0,0.1228,0
+C158,"lone alert, laundering",1,0,0.166,0
+C159,"lone alert, not laundering",0,0,0.0392,0
+C160,"lone alert, not laundering",0,0,0.0652,0
+C161,"lone alert, laundering",1,0,0.7275,1
+C162,"lone alert, laundering",1,1,0.8022,1
+C163,"lone alert, not laundering",0,0,0.0516,0
+C164,"lone alert, not laundering",0,0,0.063,0
+C165,"lone alert, not laundering",0,0,0.0327,0
+C166,"lone alert, not laundering",0,0,0.0255,0
+C167,"lone alert, laundering",1,0,0.8406,1
+C168,"lone alert, laundering",1,1,0.833,1
+C169,"lone alert, not laundering",0,0,0.2487,0
+C170,"lone alert, laundering",1,0,0.9604,1
+C171,"lone alert, not laundering",0,0,0.0572,0
+C172,"lone alert, not laundering",0,0,0.0343,0
+C173,"lone alert, laundering",1,1,0.8842,1
+C174,"lone alert, not laundering",0,0,0.753,1
+C175,"lone alert, not laundering",0,0,0.0401,0
+C176,"lone alert, not laundering",0,0,0.0414,0
+C177,"lone alert, not laundering",0,0,0.089,0
+C178,"lone alert, not laundering",0,0,0.0493,0
+C179,"lone alert, not laundering",0,0,0.1034,0
+C180,"lone alert, not laundering",0,0,0.0271,0
+C181,"lone alert, not laundering",0,0,0.2171,0
+C182,"lone alert, not laundering",0,0,0.2609,0
+C183,"lone alert, not laundering",0,0,0.0531,0
+C184,"lone alert, not laundering",0,0,0.0334,0
+C185,"lone alert, not laundering",0,0,0.0764,0
+C186,"lone alert, laundering",1,1,0.9074,1
+C187,"lone alert, laundering",1,0,0.8298,1
+C188,"lone alert, not laundering",0,0,0.0855,0
+C189,"lone alert, laundering",1,0,0.7752,1
+C190,"lone alert, not laundering",0,0,0.0578,0
+C191,"lone alert, not laundering",0,0,0.0756,0
+C192,"lone alert, not laundering",0,0,0.209,0
+C193,"lone alert, not laundering",0,0,0.0529,0
+C194,"lone alert, laundering",1,1,0.8441,1
+C195,"lone alert, not laundering",0,0,0.0779,0
+C196,"lone alert, not laundering",0,0,0.1166,0
+C197,"lone alert, not laundering",0,0,0.0311,0
+C198,"lone alert, not laundering",0,0,0.1281,0
+C199,"lone alert, laundering",1,0,0.2956,0
+C200,"lone alert, not laundering",0,0,0.0686,0
+C201,"lone alert, not laundering",0,0,0.0471,0
+C202,"lone alert, laundering",1,0,0.0464,0
+C203,"lone alert, not laundering",0,1,0.9265,1
+C204,"lone alert, not laundering",0,0,0.0781,0
+C205,"lone alert, not laundering",0,0,0.1454,0
+C206,"lone alert, not laundering",0,0,0.0317,0
+C207,"lone alert, not laundering",0,0,0.0942,0
+C208,"lone alert, laundering",1,0,0.7384,1
+C209,"lone alert, not laundering",0,0,0.0255,0
+C210,"lone alert, not laundering",0,0,0.0193,0
+C211,"lone alert, laundering",1,1,0.9448,1
+C212,"lone alert, not laundering",0,0,0.041,0
+C213,"lone alert, not laundering",0,0,0.1818,0
+C214,"lone alert, not laundering",0,0,0.6961,1
+C215,"lone alert, not laundering",0,0,0.091,0
+C216,"lone alert, not laundering",0,0,0.0328,0
+C217,"lone alert, not laundering",0,0,0.0335,0
+C218,"lone alert, not laundering",0,0,0.031,0
+C219,"lone alert, not laundering",0,0,0.0755,0
+C220,"lone alert, not laundering",0,0,0.1242,0
+C221,"lone alert, not laundering",0,0,0.0275,0
+C222,"lone alert, laundering",1,0,0.6905,1
+C223,"lone alert, laundering",1,0,0.4189,0
+C224,"lone alert, not laundering",0,0,0.7453,1
+C225,"lone alert, not laundering",0,0,0.1531,0
+C226,"lone alert, not laundering",0,0,0.0514,0
+C227,"lone alert, not laundering",0,0,0.8129,1
+C228,"lone alert, not laundering",0,0,0.0563,0
+C229,"lone alert, not laundering",0,0,0.0918,0
+C230,"lone alert, laundering",1,0,0.7491,1
+C231,"lone alert, not laundering",0,0,0.0574,0
+C232,"lone alert, laundering",1,0,0.0804,0
+C233,"lone alert, not laundering",0,1,0.2409,0
+C234,"lone alert, laundering",1,0,0.6371,1
+C235,"lone alert, not laundering",0,0,0.0283,0
+C236,"lone alert, not laundering",0,0,0.0689,0
+C237,"lone alert, not laundering",0,0,0.0912,0
+C238,"lone alert, not laundering",0,0,0.0472,0
+C239,"lone alert, laundering",1,1,0.3929,0
+C240,"lone alert, not laundering",0,1,0.7126,1
+C241,"lone alert, not laundering",0,0,0.0302,0
+C242,"lone alert, laundering",1,1,0.8806,1
+C243,"lone alert, not laundering",0,0,0.1081,0
+C244,"lone alert, not laundering",0,0,0.519,1
+C245,"lone alert, not laundering",0,0,0.104,0
+C246,"lone alert, laundering",1,0,0.7744,1
+C247,"lone alert, not laundering",0,0,0.0589,0
+C248,"lone alert, laundering",1,0,0.0963,0
+C249,"lone alert, not laundering",0,0,0.0435,0
+C250,"lone alert, not laundering",0,0,0.0609,0
+C251,"lone alert, not laundering",0,0,0.0198,0
+C252,"lone alert, not laundering",0,1,0.3246,0
+C253,"lone alert, not laundering",0,0,0.1477,0
+C254,"lone alert, not laundering",0,0,0.0377,0
+C255,"lone alert, not laundering",0,0,0.0425,0
+C256,"lone alert, not laundering",0,0,0.0879,0
+C257,"lone alert, not laundering",0,0,0.0228,0
+C258,"lone alert, not laundering",0,0,0.1333,0
+C259,"lone alert, not laundering",0,0,0.0216,0
+C260,"lone alert, not laundering",0,0,0.0587,0
+C261,"lone alert, not laundering",0,0,0.0677,0
+C262,"lone alert, not laundering",0,0,0.1074,0
+C263,"lone alert, not laundering",0,0,0.3441,0
+C264,"lone alert, not laundering",0,0,0.0351,0
+C265,"lone alert, not laundering",0,0,0.0797,0
+C266,"lone alert, not laundering",0,0,0.3779,0
+C267,"lone alert, not laundering",0,0,0.0694,0
+C268,"lone alert, not laundering",0,0,0.6602,1
+C269,"lone alert, not laundering",0,0,0.3223,0
+C270,"lone alert, not laundering",0,0,0.0397,0
+C271,"lone alert, laundering",1,0,0.0481,0
+C272,"lone alert, not laundering",0,1,0.6278,1
+C273,"lone alert, not laundering",0,0,0.0703,0
+C274,"lone alert, not laundering",0,0,0.1207,0
+C275,"lone alert, not laundering",0,0,0.0317,0
+C276,"lone alert, not laundering",0,0,0.0365,0
+C277,"lone alert, not laundering",0,1,0.2874,0
+C278,"lone alert, not laundering",0,0,0.2719,0
+C279,"lone alert, not laundering",0,0,0.0821,0
+C280,"lone alert, not laundering",0,0,0.0244,0
+C281,"lone alert, not laundering",0,0,0.1092,0
+C282,"lone alert, laundering",1,0,0.716,1
+C283,"lone alert, not laundering",0,1,0.1748,0
+C284,"lone alert, laundering",1,0,0.342,0
+C285,"lone alert, not laundering",0,0,0.0316,0
+C286,"lone alert, not laundering",0,0,0.4931,0
+C287,"lone alert, not laundering",0,0,0.0503,0
+C288,"lone alert, not laundering",0,0,0.1642,0
+C289,"lone alert, not laundering",0,0,0.05,0
+C290,"lone alert, not laundering",0,0,0.0415,0
+C291,"lone alert, not laundering",0,0,0.0639,0
+C292,"lone alert, not laundering",0,0,0.0966,0
+C293,"lone alert, not laundering",0,0,0.1525,0
+C294,"lone alert, not laundering",0,0,0.0362,0
+C295,"lone alert, not laundering",0,0,0.0411,0
+C296,"lone alert, not laundering",0,0,0.0738,0
+C297,"lone alert, not laundering",0,0,0.0222,0
+C298,"lone alert, laundering",1,1,0.7003,1
+C299,"lone alert, not laundering",0,0,0.0442,0
+C300,"lone alert, not laundering",0,0,0.0254,0
+C301,"lone alert, laundering",1,0,0.0828,0
+C302,"lone alert, not laundering",0,0,0.0292,0
+C303,"lone alert, not laundering",0,0,0.0306,0
+C304,"lone alert, not laundering",0,0,0.0361,0
+C305,"lone alert, not laundering",0,0,0.0508,0
+C306,"lone alert, not laundering",0,1,0.8495,1
+C307,"lone alert, not laundering",0,0,0.1121,0
+C308,"lone alert, not laundering",0,0,0.1071,0
+C309,"lone alert, not laundering",0,0,0.0765,0
+C310,"lone alert, not laundering",0,0,0.0725,0
+C311,"lone alert, not laundering",0,0,0.1315,0
+C312,"lone alert, not laundering",0,0,0.088,0
+C313,"lone alert, not laundering",0,0,0.0375,0
+C314,"lone alert, not laundering",0,0,0.0765,0
+C315,"lone alert, laundering",1,1,0.8796,1
+C316,"lone alert, not laundering",0,0,0.1007,0
+C317,"lone alert, not laundering",0,0,0.1645,0
+C318,"lone alert, not laundering",0,0,0.052,0
+C319,"lone alert, not laundering",0,0,0.6324,1
+C320,"lone alert, laundering",1,0,0.7246,1
+C321,"lone alert, laundering",1,1,0.8763,1
+C322,"lone alert, not laundering",0,0,0.0251,0
+C323,"lone alert, laundering",1,1,0.8385,1
+C324,"lone alert, not laundering",0,0,0.0439,0
+C325,"lone alert, laundering",1,0,0.6201,1
+C326,"lone alert, not laundering",0,0,0.038,0
+C327,"lone alert, not laundering",0,0,0.0469,0
+C328,"lone alert, not laundering",0,0,0.1837,0
+C329,"lone alert, not laundering",0,0,0.081,0
+C330,"lone alert, not laundering",0,0,0.0324,0
+C331,"lone alert, not laundering",0,0,0.0578,0
+C332,"lone alert, laundering",1,1,0.8247,1
+C333,"lone alert, not laundering",0,0,0.0893,0
+C334,"lone alert, not laundering",0,0,0.4707,1
+C335,"lone alert, not laundering",0,0,0.1962,0
+C336,"lone alert, not laundering",0,0,0.0423,0
+C337,"lone alert, not laundering",0,0,0.038,0
+C338,"lone alert, laundering",1,0,0.6818,1
+C339,"lone alert, not laundering",0,0,0.0454,0
+C340,"lone alert, not laundering",0,0,0.0664,0
+C341,"lone alert, laundering",1,0,0.0854,0
+C342,"lone alert, not laundering",0,0,0.0791,0
+C343,"lone alert, not laundering",0,1,0.1116,0
+C344,"lone alert, not laundering",0,0,0.0759,0
+C345,"lone alert, not laundering",0,0,0.1601,0
+C346,"lone alert, laundering",1,1,0.542,1
+C347,"lone alert, not laundering",0,0,0.0456,0
+C348,"lone alert, not laundering",0,0,0.1178,0
+C349,"lone alert, not laundering",0,0,0.0186,0
+C350,"lone alert, not laundering",0,0,0.1866,0
+C351,"lone alert, laundering",1,1,0.1987,0
+C352,"lone alert, not laundering",0,1,0.3935,0
+C353,"lone alert, not laundering",0,0,0.0506,0
+C354,"lone alert, laundering",1,0,0.059,0
+C355,"lone alert, not laundering",0,0,0.2739,0
+C356,"lone alert, laundering",1,0,0.8489,1
+C357,"lone alert, not laundering",0,0,0.1427,0
+C358,"lone alert, laundering",1,0,0.2998,0
+C359,"lone alert, not laundering",0,0,0.0271,0
+C360,"lone alert, not laundering",0,0,0.0608,0
+C361,"lone alert, not laundering",0,0,0.0917,0
+C362,"lone alert, not laundering",0,0,0.3307,0
+C363,"lone alert, not laundering",0,0,0.0422,0
+C364,"lone alert, not laundering",0,0,0.1822,0
+C365,"lone alert, laundering",1,0,0.6815,1
+C366,"lone alert, not laundering",0,0,0.7542,1
+C367,"lone alert, not laundering",0,0,0.1429,0
+C368,"lone alert, not laundering",0,0,0.0392,0
+C369,"lone alert, not laundering",0,0,0.0708,0
+C370,"lone alert, not laundering",0,0,0.0645,0
+C371,"lone alert, laundering",1,0,0.1468,0
+C372,"lone alert, not laundering",0,0,0.1321,0
+C373,"lone alert, not laundering",0,0,0.1597,0
+C374,"lone alert, not laundering",0,0,0.0954,0
+C375,"lone alert, not laundering",0,0,0.0588,0
+C376,"lone alert, not laundering",0,0,0.0843,0
+C377,"lone alert, not laundering",0,0,0.0551,0
+C378,"lone alert, not laundering",0,0,0.0728,0
+C379,"lone alert, not laundering",0,0,0.0357,0
+C380,"lone alert, laundering",1,0,0.7954,1
+C381,"lone alert, not laundering",0,0,0.0422,0
+C382,"lone alert, not laundering",0,0,0.0751,0
+C383,"lone alert, laundering",1,1,0.5436,1
+C384,"lone alert, not laundering",0,0,0.0261,0
+C385,"lone alert, laundering",1,0,0.0792,0
+C386,"lone alert, laundering",1,0,0.8099,1
+C387,"lone alert, not laundering",0,0,0.0943,0
+C388,"lone alert, not laundering",0,0,0.0797,0
+C389,"lone alert, not laundering",0,0,0.046,0
+C390,"lone alert, not laundering",0,0,0.0831,0
+C391,"lone alert, laundering",1,0,0.0231,0
+C392,"lone alert, not laundering",0,0,0.0617,0
+C393,"lone alert, not laundering",0,0,0.0445,0
+C394,"lone alert, not laundering",0,0,0.0458,0
+C395,"lone alert, not laundering",0,0,0.0611,0
+C396,"lone alert, laundering",1,1,0.7509,1
+C397,"lone alert, not laundering",0,0,0.0408,0
+C398,"lone alert, not laundering",0,0,0.0523,0
+C399,"lone alert, not laundering",0,0,0.0124,0
+C400,"lone alert, not laundering",0,0,0.0535,0
+C401,"lone alert, not laundering",0,0,0.0384,0
+C402,"lone alert, not laundering",0,0,0.0983,0
+C403,"lone alert, not laundering",0,0,0.0362,0
+C404,"lone alert, not laundering",0,0,0.0755,0
+C405,"lone alert, not laundering",0,0,0.0591,0
+C406,"lone alert, not laundering",0,0,0.1271,0
+C407,"lone alert, laundering",1,0,0.889,1
+C408,"lone alert, not laundering",0,0,0.0198,0
+C409,"lone alert, not laundering",0,0,0.0998,0
+C410,"lone alert, not laundering",0,0,0.0793,0
+C411,"lone alert, not laundering",0,0,0.0227,0
+C412,"lone alert, not laundering",0,0,0.0774,0
+C413,"lone alert, not laundering",0,1,0.2202,0
+C414,"lone alert, not laundering",0,0,0.0558,0
+C415,"lone alert, not laundering",0,0,0.0525,0
+C416,"lone alert, not laundering",0,0,0.0338,0
+C417,"lone alert, not laundering",0,0,0.0384,0
+C418,"lone alert, not laundering",0,0,0.0612,0
+C419,"lone alert, not laundering",0,0,0.0911,0
+C420,"lone alert, laundering",1,1,0.9124,1
+C421,"lone alert, laundering",1,0,0.599,1
+C422,"lone alert, not laundering",0,0,0.0886,0
+C423,"lone alert, not laundering",0,0,0.0598,0
+C424,"lone alert, not laundering",0,1,0.1967,0
+C425,"lone alert, not laundering",0,0,0.1503,0
+C426,"lone alert, not laundering",0,0,0.0664,0
+C427,"lone alert, not laundering",0,0,0.0532,0
+C428,"lone alert, not laundering",0,0,0.0384,0
+C429,"lone alert, not laundering",0,0,0.0355,0
+C430,"lone alert, laundering",1,0,0.8751,1
+C431,"lone alert, not laundering",0,0,0.0375,0
+C432,"lone alert, not laundering",0,0,0.102,0
+C433,"lone alert, not laundering",0,0,0.03,0
+C434,"lone alert, not laundering",0,0,0.0209,0
+C435,"lone alert, not laundering",0,0,0.0777,0
+C436,"lone alert, laundering",1,0,0.0593,0
+C437,"lone alert, not laundering",0,0,0.0748,0
+C438,"lone alert, not laundering",0,0,0.0444,0
+C439,"lone alert, not laundering",0,0,0.0376,0
+C440,"lone alert, not laundering",0,0,0.2072,0
+C441,"lone alert, not laundering",0,0,0.0302,0
+C442,"lone alert, not laundering",0,0,0.0561,0
+C443,"lone alert, not laundering",0,0,0.0766,0
+C444,"lone alert, not laundering",0,0,0.0899,0
+C445,"lone alert, not laundering",0,1,0.1342,0
+C446,"lone alert, not laundering",0,0,0.0343,0
+C447,"lone alert, not laundering",0,0,0.0395,0
+C448,"lone alert, not laundering",0,0,0.1938,0
+C449,"lone alert, not laundering",0,0,0.0636,0
+C450,"lone alert, not laundering",0,0,0.1029,0
+C451,"lone alert, laundering",1,0,0.0808,0
+C452,"lone alert, not laundering",0,1,0.1254,0
+C453,"lone alert, laundering",1,0,0.9045,1
+C454,"lone alert, laundering",1,0,0.3905,0
+C455,"lone alert, not laundering",0,0,0.0227,0
+C456,"lone alert, not laundering",0,0,0.0693,0
+C457,"lone alert, not laundering",0,0,0.0669,0
+C458,"lone alert, not laundering",0,0,0.0819,0
+C459,"lone alert, not laundering",0,0,0.0828,0
+C460,"lone alert, not laundering",0,0,0.1016,0
+C461,"lone alert, not laundering",0,0,0.1947,0
+C462,"lone alert, not laundering",0,0,0.0375,0
+C463,"lone alert, not laundering",0,0,0.0869,0
+C464,"lone alert, not laundering",0,0,0.0266,0
+C465,"lone alert, not laundering",0,0,0.1724,0
+C466,"lone alert, laundering",1,1,0.8902,1
+C467,"lone alert, not laundering",0,0,0.2102,0
+C468,"lone alert, laundering",1,0,0.1363,0
+C469,"lone alert, not laundering",0,0,0.0487,0
+C470,"lone alert, not laundering",0,0,0.065,0
+C471,"lone alert, not laundering",0,0,0.1563,0
+C472,"lone alert, not laundering",0,0,0.1013,0

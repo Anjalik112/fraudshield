@@ -108,4 +108,4 @@ lines += [f"  - {t[:150]}" for t in dropped]
 text = "\n".join(lines)
 REPORT.write_text(text, encoding="utf-8")
 print(text[:2500])
-print(f"\nSaved sms/train_sms.csv (original kept as sms/train_sms_v1.csv) and sms/cleaning_report.txt")
+print("\nSaved sms/train_sms.csv (original kept as sms/train_sms_v1.csv) and sms/cleaning_report.txt")

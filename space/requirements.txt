@@ -8,3 +8,4 @@ xgboost==2.1.4
 numpy
 pandas
 scikit-learn
+prometheus_client==0.21.1

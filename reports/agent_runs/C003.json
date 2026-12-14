@@ -1,0 +1,155 @@
+{
+  "case_id": "C003",
+  "report": {
+    "case_id": "C003",
+    "decision": "file_SAR",
+    "risk": "high",
+    "typology": "fan-in",
+    "summary": "The hub account 0015085_81121FAB0 received nine large ACH transfers totalling over $100,000 within a 25\u2011hour window from nine distinct counterparties, each flagged by the monitoring model with scores \u22650.994. Account history shows the hub has an unusually high inbound volume (36 incoming transfers, $6,972,220.64 in) versus modest outbound activity (12 outgoing transfers, $177,232.77 out), suggesting accumulation of funds. The pattern matches a classic fan\u2011in consolidation typology, and the rapid succession of payments combined with a high number of payers raises significant suspicion of layering or structuring.",
+    "evidence": [
+      {
+        "claim": "Hub account 0015085_81121FAB0 received nine large ACH transfers from nine distinct accounts within 25 hours, all flagged by the model",
+        "txn_ids": [
+          "T4528732",
+          "T4654973",
+          "T4716024",
+          "T4756802",
+          "T4929521",
+          "T4948514",
+          "T4963228",
+          "T4967835",
+          "T4984057"
+        ],
+        "accounts": [
+          "0015085_81121FAB0",
+          "004403_802555EE0",
+          "0222697_8087F4940",
+          "0225454_80974CBF0",
+          "0012803_80C815B70",
+          "013327_8021BC810",
+          "0021615_80B0F1830",
+          "003149_80156DE70",
+          "0228054_80A49BA50",
+          "0147241_812A129E0"
+        ]
+      },
+      {
+        "claim": "Account history shows 36 inbound transfers totalling $6,972,220.64 and only 12 outbound transfers totalling $177,232.77, indicating a strong net inflow",
+        "txn_ids": [],
+        "accounts": [
+          "0015085_81121FAB0"
+        ]
+      },
+      {
+        "claim": "Explainable model output for transfer T4963228 highlights high risk features such as ACH format, short time since last receipt (108\u202fminutes), and a high number of past payers (13)",
+        "txn_ids": [
+          "T4963228"
+        ],
+        "accounts": [
+          "003149_80156DE70",
+          "0015085_81121FAB0"
+        ]
+      },
+      {
+        "claim": "After receiving the flagged funds, the hub sent 10 payments to account 0130169_811CE1480 totaling $120,578.20, suggesting redistribution of the accumulated money",
+        "txn_ids": [],
+        "accounts": [
+          "0015085_81121FAB0",
+          "0130169_811CE1480"
+        ]
+      },
+      {
+        "claim": "All counterparties involved in the flagged transfers are only linked to case C003, indicating a closed network focused on this activity",
+        "txn_ids": [
+          "T4528732",
+          "T4654973",
+          "T4716024",
+          "T4756802",
+          "T4929521",
+          "T4948514",
+          "T4963228",
+          "T4967835",
+          "T4984057"
+        ],
+        "accounts": [
+          "004403_802555EE0",
+          "0222697_8087F4940",
+          "0225454_80974CBF0",
+          "0012803_80C815B70",
+          "013327_8021BC810",
+          "0021615_80B0F1830",
+          "003149_80156DE70",
+          "0228054_80A49BA50",
+          "0147241_812A129E0"
+        ]
+      }
+    ],
+    "red_flags_against": [
+      "The hub account has been active since 2022\u201109\u201101 and processes a variety of transaction types (ACH, Cheque, Credit Card, Reinvestment), which is typical for a legitimate high\u2011volume business.",
+      "Total inbound volume of $6.9\u202fM over the month could be consistent with normal commercial activity."
+    ],
+    "next_steps": [
+      "Obtain and review the full KYC and source\u2011of\u2011funds documentation for account 0015085_81121FAB0 and its counterparties.",
+      "Conduct a detailed transaction narrative analysis to confirm the business purpose of the inbound and outbound payments.",
+      "Request supporting invoices, contracts, or other evidence for the large ACH transfers.",
+      "If the explanations are insufficient, proceed with filing a Suspicious Activity Report (SAR) to the regulator."
+    ]
+  },
+  "problems_left": [
+    "amount 100,000 does not match any amount in the tool results",
+    "amount 201109 does not match any amount in the tool results",
+    "amount 201101 does not match any amount in the tool results"
+  ],
+  "first_draft_problems": [
+    "amount 201109 does not match any amount in the tool results",
+    "amount 201101 does not match any amount in the tool results"
+  ],
+  "revisions": 1,
+  "tool_calls": [
+    [
+      "get_case",
+      {
+        "case_id": "C003"
+      }
+    ],
+    [
+      "match_typology",
+      {
+        "case_id": "C003"
+      }
+    ],
+    [
+      "account_history",
+      {
+        "account": "0015085_81121FAB0"
+      }
+    ],
+    [
+      "explain_transfer",
+      {
+        "txn_id": "T4963228"
+      }
+    ],
+    [
+      "expand_network",
+      {
+        "account": "0015085_81121FAB0"
+      }
+    ],
+    [
+      "account_history",
+      {
+        "account": "004403_802555EE0"
+      }
+    ]
+  ],
+  "awaiting_approval": true,
+  "approval": null,
+  "usage": {
+    "llm_calls": 8,
+    "tokens_in": 17043,
+    "tokens_out": 4283,
+    "llm_seconds": 17.3,
+    "usd": 0.00867
+  }
+}

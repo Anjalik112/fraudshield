@@ -1,0 +1,78 @@
+{
+  "test_set": "418 real SMS: scam 239, normal 165, promo 14",
+  "sources": {
+    "imc2025_smishing_reports": 298,
+    "uci_ham_not_in_training": 120
+  },
+  "results": [
+    {
+      "model": "TF-IDF + logistic regression",
+      "macro_f1": 0.586,
+      "scam_recall": 0.51,
+      "scam_precision": 0.904,
+      "genuine_flagged_as_scam": 11,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.53,
+        "uci_ham_not_in_training": 1.0
+      },
+      "scams_caught_by_type": {
+        "account_block": "8/17",
+        "bill": "1/35",
+        "delivery": "0/2",
+        "investment": "0/2",
+        "job": "1/5",
+        "kyc": "73/88",
+        "loan": "1/4",
+        "other": "4/21",
+        "prize": "34/65"
+      }
+    },
+    {
+      "model": "MuRIL fine-tuned",
+      "macro_f1": 0.566,
+      "scam_recall": 0.351,
+      "scam_precision": 0.903,
+      "genuine_flagged_as_scam": 7,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.419,
+        "uci_ham_not_in_training": 1.0
+      },
+      "scams_caught_by_type": {
+        "account_block": "8/17",
+        "bill": "0/35",
+        "delivery": "1/2",
+        "investment": "2/2",
+        "job": "3/5",
+        "kyc": "43/88",
+        "loan": "0/4",
+        "other": "6/21",
+        "prize": "21/65"
+      },
+      "scam_type_accuracy_on_caught": 0.869
+    },
+    {
+      "model": "MuRIL + risk rule -> gpt-oss-120b",
+      "macro_f1": 0.664,
+      "scam_recall": 0.703,
+      "scam_precision": 0.87,
+      "genuine_flagged_as_scam": 20,
+      "accuracy_by_source": {
+        "imc2025_smishing_reports": 0.658,
+        "uci_ham_not_in_training": 0.992
+      },
+      "scams_caught_by_type": {
+        "account_block": "10/17",
+        "bill": "25/35",
+        "delivery": "1/2",
+        "investment": "2/2",
+        "job": "4/5",
+        "kyc": "68/88",
+        "loan": "1/4",
+        "other": "16/21",
+        "prize": "41/65"
+      },
+      "sent_to_llm": "28%",
+      "scam_type_accuracy_on_caught": 0.845
+    }
+  ]
+}

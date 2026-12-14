@@ -1,8 +1,46 @@
 # FraudShield
 
-AI system against payment fraud and scam messages: a fraud model for transactions, a scam detector for SMS (English + Hinglish), fraud-ring detection, and an AI investigator agent.
+![CI](https://github.com/Anjalik112/fraudshield/actions/workflows/ci.yml/badge.svg)
 
-**Status:** all 5 phases are done. **Live demo:** [anjalik112.github.io/#lab-fraud](https://anjalik112.github.io/#lab-fraud) · API: [askulkarni/fraudshield-api](https://huggingface.co/spaces/askulkarni/fraudshield-api) · model: [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms).
+An end-to-end fraud system for Indian payments: a transaction fraud model, a scam-SMS detector for English, Hinglish
+and Hindi, a graph model that finds money-laundering rings, and an LLM investigator agent whose cited reports feed a
+calibrated decision model. Every model is tested on **real data**, not only simulations, and every number below comes
+from a run in this repo.
+
+**Live demo:** [anjalik112.github.io/#lab-fraud](https://anjalik112.github.io/#lab-fraud) · API: [askulkarni/fraudshield-api](https://huggingface.co/spaces/askulkarni/fraudshield-api) · model: [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms) · [model card](docs/MODEL_CARD.md) · [data card](docs/DATA_CARD.md)
+
+```mermaid
+flowchart LR
+  P[Payment] --> X1[XGBoost<br/>leakage-free, cost threshold, SHAP]
+  S[SMS] --> M[MuRIL v2<br/>real scam reports] -->|says scam| L1[gpt-oss-120b confirms]
+  T[Bank transfers] --> G[Graph features + XGBoost] --> C[Alerts grouped into cases]
+  C --> A[LangGraph agent<br/>6 tools + citation verifier]
+  A -->|findings| D[Calibrated decision model] --> H[Analyst approves SAR]
+  A -->|cited report| H
+```
+
+### Results at a glance
+
+| Part | Simulated / written data | **Real data** |
+|---|---|---|
+| Transaction fraud (XGBoost) | PaySim PR-AUC 0.994 (after removing leakage that gave 1.000) | **IEEE-CIS card payments: PR-AUC 0.548** on later months (a random split would report 0.832) |
+| Scam SMS | 61 written messages: macro-F1 0.941 | **418 real SMS: v1 0.566 (35% of scams caught) → v2 + LLM confirm 0.772 (94% caught, false alarms halved)** |
+| Laundering detection | AMLworld: PR-AUC 0.051 → **0.468** with 26 graph features | **Elliptic Bitcoin: XGBoost F1 0.756 vs GraphSAGE 0.616 ± 0.014**; all models fall to ~0.02 after a dark-market shutdown |
+| Case decisions (472 cases) | rule 83.1% | **decision model on the agent's findings: 89.4%** (McNemar p = 4e-5); innocent rings 7/9 vs 0/9 |
+
+**What the real data taught**
+- Simulations flatter: PaySim 0.994 vs IEEE-CIS 0.548, and a random split hides a 0.28 PR-AUC gap.
+- An SMS model trained on LLM-written scams missed 65% of real ones **with 98% confidence**. Real scam reports in
+  training fixed recall (35% → 95%), then created a new shortcut (genuine Indian bank SMS flagged), which the LLM
+  confirmation step halves.
+- On Elliptic the graph neural network lost to XGBoost, as in the original paper. Every model failed after a dark
+  market closed: concept drift is why the project monitors drift.
+
+### Production engineering
+CI (ruff + 22 tests + Docker build and smoke test) · Docker + docker-compose with Prometheus · `/metrics` and JSON
+request logs with request IDs · PSI drift check · Locust load test (found `/cases` p50 130 ms → 3 ms) · LLM fallback
+chain Groq 20b → 120b → saved report, so the demo never shows a rate-limit error · interview mode on AWS Bedrock
+behind a secret code and a daily cap · model and data cards.
 
 ## Phase 1: transaction fraud model
 
@@ -105,6 +143,31 @@ The big LLM is the most accurate here, but MuRIL is ~20× faster on a laptop CPU
 | LLM only | 100% | 1.000 | 1.000 | 0.132 |
 
 MuRIL + risk rule catches every scam while sending 2% of messages to the LLM, ~50× cheaper than the LLM alone. The two remaining errors are promo/normal mix-ups. With only 61 placeholder test messages (1 message = 1.6%), these numbers show the method; real SMS are needed to confirm them.
+
+### Real SMS: the 61 written messages were not enough (`make_real_test.py`, `real_sms_eval.py`, `build_train_v2.py`)
+**Test set:** 418 real messages. 298 come from [Agarwal et al., IMC 2025](https://github.com/reportsmishing/Smishing-Dataset-IMC25)
+(33,869 smishing reports, CC BY 4.0): messages from Indian numbers, Indian brands or Indian languages, de-duplicated and
+hand-labelled (`sms/real/real_sms_labels.csv`; 39 unclear messages dropped; 45 of the "reports" were genuine bank or
+telecom SMS and kept as normal). 120 are genuine UCI messages not used in training.
+
+| On 418 real SMS | Macro-F1 | Scams caught | Genuine flagged as scam | Sent to the LLM |
+|---|---|---|---|---|
+| TF-IDF baseline | 0.586 | 51% | 11 | 0% |
+| MuRIL v1 (LLM-written training scams) | 0.566 | 35% | 7 | 0% |
+| v1 + risk rule (the cascade above) | 0.664 | 70% | 20 | 28% |
+| **MuRIL v2** (+ 494 real scam reports, + 400 real genuine SMS) | 0.659 | **95%** | 31 | 0% |
+| **v2 + LLM confirms "scam"** | **0.772** | **94%** | **15** | 64%* |
+
+*57% of this test set is scams; in real traffic the LLM only sees the small share MuRIL flags.
+
+- **v1 failed on real scams with 98% confidence.** Real scammers write "Dear Consumer Your Electricity power will be
+  disconnected tonight at 9.30pm"; the LLM-written training scams did not (1 of 35 real electricity scams caught).
+- **v2 training data:** real reports labelled by rules that agree with the hand labels 96% of the time; every
+  candidate that is a near-copy of any test message (character 5-gram Jaccard ≥ 0.5) was removed (3,732 of them).
+- **New shortcut:** every real Indian message in v2's training is a scam, so genuine Indian service SMS (FASTag,
+  card debits, JioFiber orders) get flagged. The fix in the pipeline: the LLM confirms a "scam" before it is shown,
+  which halves false alarms. The data fix is real genuine Indian SMS in training (next step).
+- The cascade flipped: with v1 the LLM looked for missed scams; with v2 it protects genuine messages.
 
 ### Run Phase 2
 ```bash
@@ -217,6 +280,27 @@ Same cases for three investigators, scored against the dataset labels (a case is
 - **Limits:** 8 cases is a small sample (each agent case uses ~20k tokens and Groq's free tier allows 200k a day), and the data is synthetic, so there is no customer information (KYC, business type) that a real investigator would use to clear an innocent ring.
 - **Next:** give the decision to a calibrated model that combines the base rate with the agent's findings (e.g. "long history", "no pass-through") as features, and keep the LLM for investigation and the report.
 
+### Decision model: the agent finds, a calibrated model decides (`decision_model.py`)
+The agent anchored on the base rate, so its decisions could not beat the rule. Its tools' findings (case shape,
+typologies, model scores, base rate, account behaviour: 28 numbers, no labels) now feed a calibrated gradient-boosting
+model. 10× repeated stratified 5-fold cross-validation over all 472 cases, threshold chosen inside training folds:
+
+| | Rule | Decision model |
+|---|---|---|
+| Correct decisions | 83.1% | **89.4% ± 0.9%** |
+| Innocent rings closed | 0 / 9 | **7 / 9** |
+| Laundering lone alerts caught | 22 / 79 | **54 / 79** |
+| Laundering rings caught | 81 / 81 | 80 / 81 |
+| Calibration (ECE) | – | 0.031 |
+
+McNemar test on the same cases: model right where the rule is wrong 51 times, the reverse 17 times (p = 4e-5).
+Only 9 innocent rings exist, so that row is a small sample. The strongest signal is accounts using more than one
+currency, which may be a habit of the simulator. The live API shows each case's held-out probability.
+
+**Larger agent evaluation (`eval_v3.py`, `compare_models.py`):** 72 stratified cases with Wilson 95% intervals, a
+paired McNemar test and a model comparison, through a provider layer for Groq and AWS Bedrock (OpenAI-compatible
+endpoint for gpt-oss, Converse API with tool-call translation for Claude). Pending: Bedrock access for the account.
+
 ### Run Phase 4
 ```bash
 pip install duckdb==1.5.6 langgraph==1.2.25 networkx pytest
@@ -234,15 +318,18 @@ A FastAPI service on a free Hugging Face Space ([`space/`](space)), and a lab on
 
 | Endpoint | What it does |
 |---|---|
-| `POST /sms` | MuRIL scores the message (~25 ms on CPU); if it says normal or promo but the message has a link or phone number, `gpt-oss-120b` checks it (the Phase 2 risk rule) |
+| `POST /sms` | MuRIL scores the message (~25 ms on CPU). With v2, a "scam" verdict is confirmed by `gpt-oss-120b`; with v1, safe-looking messages with a link or number are checked (`SMS_ROUTING`) |
 | `GET /cases`, `GET /case/{id}` | a laundering case from the Phase 3 model: transfers, past hit rate, money-flow shapes, a saved agent report and the dataset's label, all without an LLM |
 | `POST /investigate`, `GET /job/{id}` | runs the Phase 4 agent (`gpt-oss-20b`) in a background thread; the page polls every 2 s and shows each tool call as it happens |
 | `GET /health` | what is loaded, and how much of today's LLM budget is used |
+| `GET /metrics` | Prometheus metrics: requests, latency, agent runs by provider and outcome, fallbacks, quota |
 
 Design choices for a free tier:
 - **Budget caps:** 25 live investigations and 200 SMS LLM checks a day; a case investigated once is replayed for the rest of the day; 9 saved reports still work when the cap is reached.
 - **One DuckDB connection, one lock:** request threads and agent threads share the 39 MB case database read-only.
 - **The model is loaded in the background**, so the API answers `/health` and the cases while MuRIL (950 MB, [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms)) downloads.
+- **Never an error page:** Groq gpt-oss-20b → gpt-oss-120b → the saved real report for the case, each result labelled with who answered.
+- **Interview mode:** with a secret code (a Space secret), one investigation runs on AWS Bedrock, capped per day; without it Bedrock is never called.
 - **Same code as the repo:** `space/agent/` and `space/sms/` are copies of `agent/` and `sms/`; the Space only adds `fraud_api.py` and `app.py`.
 
 Run locally:
@@ -252,6 +339,39 @@ pip install -r requirements.txt fastapi uvicorn
 # copy data/aml/cases.duckdb into space/data/aml/ and set GROQ_API_KEY
 uvicorn fraud_api:app --port 7860      # docs at http://localhost:7860/docs
 ```
+
+## Real-data checks (`kaggle/fraudshield_real_data.ipynb`, Kaggle T4)
+Every split is by time.
+
+**IEEE-CIS** (590,540 real card-not-present transactions, chargeback labels; train 70% / threshold 10% / test 20% in time order)
+
+| | PR-AUC | ROC-AUC | Precision | Recall |
+|---|---|---|---|---|
+| XGBoost, raw columns | **0.548** | 0.906 | 0.558 | 0.488 |
+| + card-holder history and time features (past only) | 0.546 | 0.904 | 0.655 | 0.450 |
+| same model, random split (optimistic) | 0.832 | 0.969 | 0.846 | 0.729 |
+
+**Elliptic** (203,769 real Bitcoin transactions; train steps 1–29, threshold 30–34, test 35–49)
+
+| | PR-AUC | Illicit F1 | F1 steps 35–42 | F1 after the dark-market shutdown (43–49) |
+|---|---|---|---|---|
+| **XGBoost, transaction features** (1 run; 5-seed rerun in the notebook) | **0.779** | **0.756** | 0.845 | 0.019 |
+| XGBoost, all features (1 run) | 0.775 | 0.556 | 0.701 | 0.014 |
+| GraphSAGE, all features (5 seeds) | 0.586 ± 0.025 | 0.616 ± 0.014 | 0.627 | 0.032 |
+| XGBoost + GraphSAGE embeddings | 0.611 ± 0.034 | 0.600 ± 0.019 | 0.608 | 0.034 |
+
+![Elliptic F1 by time step](reports/fraudshield_real_results/elliptic_f1_by_step.png)
+
+A GNN for AMLworld itself (GINE edge classifier, same split as the 0.468 XGBoost) is in `kaggle/fraudshield_aml_gnn.ipynb`.
+
+## Production engineering
+- **CI** (`.github/workflows/ci.yml`): ruff, 22 tests on a 1.8 MB fixture database with a fake LLM, Docker build and smoke test.
+- **Docker** (`Dockerfile`, `docker-compose.yml`): the API plus Prometheus scraping `/metrics`.
+- **Drift** (`monitoring/drift.py`): PSI per feature and on the model score. PaySim test week: score PSI 0.09 (stable), but
+  "hours since the receiver's last payment" PSI 2.9 (median 18 h → 233 h as simulated traffic thins); the last day is 100% fraud.
+  ![drift](reports/drift_by_day.png)
+- **Load test** (`monitoring/locustfile.py`): never spends LLM quota; it found `/cases` rebuilding the same list on
+  every request (p50 130 ms → 3 ms after caching).
 
 ## Run Phase 1
 
@@ -267,8 +387,8 @@ python explain.py           # 5. SHAP -> reports/
 ```
 
 ## Roadmap
-1. ✅ Transaction fraud model with leakage check and SHAP
-2. ✅ Scam SMS detector: fine-tuned MuRIL (English, Hinglish, Hindi), LLM cascade with calibration and a risk rule. Next: a test set of real SMS
-3. ✅ Money-laundering rings: graph features (PR-AUC 0.05 → 0.47) and alerts grouped into cases (91% precision inside cases). Next: a GNN
-4. ✅ AI fraud investigator: LangGraph agent with 6 tools, a citation verifier and analyst approval; evaluated against a rule and a one-prompt baseline. Next: a calibrated decision model on top of the agent's findings
-5. ✅ FastAPI service on Hugging Face and a live demo on [anjalik112.github.io](https://anjalik112.github.io/#lab-fraud)
+1. ✅ Transaction fraud model with leakage check and SHAP; ✅ checked on real card data (IEEE-CIS)
+2. ✅ Scam SMS detector, MuRIL + LLM cascade; ✅ real-SMS test set; ✅ v2 with real scam reports. Next: real genuine Indian SMS in training (v3)
+3. ✅ Money-laundering rings with graph features and cases; ✅ GraphSAGE vs XGBoost on real Bitcoin data (Elliptic). Next: run the AMLworld GNN notebook
+4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%). Next: 72-case model comparison (waiting for Bedrock access)
+5. ✅ Live API and demo with fallbacks, interview mode, metrics; ✅ CI, Docker, drift and load tests

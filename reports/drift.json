@@ -1,0 +1,172 @@
+{
+  "reference": "hours 1-449, 2,626,139 rows, fraud 0.192%",
+  "current": "hours 550+, 83,731 rows, fraud 2.575%",
+  "thresholds": "PSI < 0.1 stable, 0.1-0.25 watch, > 0.25 large shift",
+  "features": [
+    {
+      "feature": "receiver_hours_since_last",
+      "label": "hours since receiver's last payment",
+      "psi": 2.9031,
+      "level": "large shift"
+    },
+    {
+      "feature": "hour_of_day",
+      "label": "hour of day",
+      "psi": 0.2102,
+      "level": "watch"
+    },
+    {
+      "feature": "score",
+      "label": "model score (prediction drift)",
+      "psi": 0.0918,
+      "level": "stable"
+    },
+    {
+      "feature": "share_of_balance",
+      "label": "share of the balance moved",
+      "psi": 0.0417,
+      "level": "stable"
+    },
+    {
+      "feature": "sender_balance_zero",
+      "label": "sender's balance was 0",
+      "psi": 0.0381,
+      "level": "stable"
+    },
+    {
+      "feature": "sender_balance_before",
+      "label": "sender's balance before",
+      "psi": 0.0354,
+      "level": "stable"
+    },
+    {
+      "feature": "receiver_prior_amount",
+      "label": "money the receiver got before",
+      "psi": 0.0109,
+      "level": "stable"
+    },
+    {
+      "feature": "is_transfer",
+      "label": "transaction type is TRANSFER",
+      "psi": 0.0089,
+      "level": "stable"
+    },
+    {
+      "feature": "receiver_prior_txns",
+      "label": "receiver's earlier payments",
+      "psi": 0.0083,
+      "level": "stable"
+    },
+    {
+      "feature": "drains_balance",
+      "label": "moves the whole balance",
+      "psi": 0.0065,
+      "level": "stable"
+    },
+    {
+      "feature": "log_amount",
+      "label": "amount",
+      "psi": 0.0008,
+      "level": "stable"
+    },
+    {
+      "feature": "amount_at_cap",
+      "label": "amount at the 1-crore limit",
+      "psi": 0.0001,
+      "level": "stable"
+    }
+  ],
+  "by_day": [
+    {
+      "day": 19,
+      "rows": 1974,
+      "fraud_rate": 0.03647,
+      "score_psi": 0.3365,
+      "max_feature_psi": 5.8186
+    },
+    {
+      "day": 20,
+      "rows": 8142,
+      "fraud_rate": 0.02899,
+      "score_psi": 0.1125,
+      "max_feature_psi": 3.3076
+    },
+    {
+      "day": 21,
+      "rows": 10108,
+      "fraud_rate": 0.02691,
+      "score_psi": 0.1362,
+      "max_feature_psi": 3.5658
+    },
+    {
+      "day": 22,
+      "rows": 21529,
+      "fraud_rate": 0.01189,
+      "score_psi": 0.187,
+      "max_feature_psi": 3.1056
+    },
+    {
+      "day": 23,
+      "rows": 20790,
+      "fraud_rate": 0.01039,
+      "score_psi": 0.1465,
+      "max_feature_psi": 2.7659
+    },
+    {
+      "day": 24,
+      "rows": 13774,
+      "fraud_rate": 0.02033,
+      "score_psi": 0.0988,
+      "max_feature_psi": 2.7972
+    },
+    {
+      "day": 25,
+      "rows": 24403,
+      "fraud_rate": 0.00983,
+      "score_psi": 0.1315,
+      "max_feature_psi": 2.6714
+    },
+    {
+      "day": 26,
+      "rows": 5458,
+      "fraud_rate": 0.04984,
+      "score_psi": 0.1035,
+      "max_feature_psi": 3.1354
+    },
+    {
+      "day": 27,
+      "rows": 3722,
+      "fraud_rate": 0.07523,
+      "score_psi": 0.1508,
+      "max_feature_psi": 3.7368
+    },
+    {
+      "day": 28,
+      "rows": 5724,
+      "fraud_rate": 0.04333,
+      "score_psi": 0.0731,
+      "max_feature_psi": 3.7619
+    },
+    {
+      "day": 29,
+      "rows": 23313,
+      "fraud_rate": 0.01115,
+      "score_psi": 0.1186,
+      "max_feature_psi": 3.286
+    },
+    {
+      "day": 30,
+      "rows": 5061,
+      "fraud_rate": 0.05295,
+      "score_psi": 0.0124,
+      "max_feature_psi": 3.4582
+    },
+    {
+      "day": 31,
+      "rows": 272,
+      "fraud_rate": 1.0,
+      "score_psi": 8.2831,
+      "max_feature_psi": 7.3687
+    }
+  ]
+}

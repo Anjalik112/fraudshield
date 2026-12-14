@@ -5,8 +5,8 @@ same tools work for the LangGraph agent, the baseline, tests, and a FastAPI endp
 Every fact an agent can cite carries an ID (txn_id, account, case_id): that is what lets the
 report verifier check the agent's claims. None of these tools reads the ground_truth table.
 """
+import os
 from collections import defaultdict
-from pathlib import Path
 
 import duckdb
 import networkx as nx
@@ -54,7 +54,9 @@ TXN_COLS = "txn_id, time, src, dst, amount, currency, format, round(model_score:
 
 
 class Investigator:
-    def __init__(self, db="data/aml/cases.duckdb", model="models/aml_xgb_graph.json"):
+    def __init__(self, db=None, model=None):
+        db = db or os.getenv("FRAUDSHIELD_DB", "data/aml/cases.duckdb")
+        model = model or os.getenv("FRAUDSHIELD_MODEL", "models/aml_xgb_graph.json")
         self.con = duckdb.connect(str(db), read_only=True)
         self.booster = xgb.Booster()
         self.booster.load_model(str(model))
@@ -205,7 +207,8 @@ TOOL_DOCS = {n: getattr(Investigator, n).__doc__ for n in
               "match_typology"]}
 
 if __name__ == "__main__":
-    import json, sys
+    import json
+    import sys
     inv = Investigator()
     case = sys.argv[1] if len(sys.argv) > 1 else "C001"
     print(json.dumps(inv.match_typology(case), indent=1, default=str)[:3000])

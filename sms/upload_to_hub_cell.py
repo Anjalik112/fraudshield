@@ -3,7 +3,8 @@
 # your Hugging Face account, so you can load it anywhere with one line.
 # Before running: Add-ons -> Secrets -> add a secret named HF_TOKEN (a WRITE token from
 # https://huggingface.co/settings/tokens) and tick it for this notebook.
-import torch, shutil
+import torch
+import shutil
 from kaggle_secrets import UserSecretsClient
 from huggingface_hub import HfApi
 from transformers import AutoModelForSequenceClassification, AutoTokenizer

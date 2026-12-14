@@ -425,5 +425,1958 @@
   "reason": "appointment reminder",
   "tokens_in": 266,
   "tokens_out": 47
+ },
+ "Dear PAYTM customer your Delhi has expired. Contact customer care No- [NUMBER] immediately . your account will Block within 12/05. Thank you PAYTM TEAM.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block threat",
+  "tokens_in": 280,
+  "tokens_out": 57
+ },
+ "Dear HSBC Customer Your Account Has Been Blocked Due To KYC Update Within 12/05 Contact Customer Care [NUMBER] To Continue Your Service A/cxxxx4006": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC block request",
+  "tokens_in": 279,
+  "tokens_out": 56
+ },
+ "Dear Paytm Customer your KYC has been suspended. Paytm office PH [NUMBER] Call Immediately. Your account will block with in 12/05 Thank you Paytm Team": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC suspension threat",
+  "tokens_in": 281,
+  "tokens_out": 58
+ },
+ "Dear Customer, mobile no. for your SBI account XXXXX619477 is [NUMBER] as per our records. If mobile no. is correct, please send sms \"MOBILE YES\" to [NUMBER]. Otherwise, please send reply as \"MOBILE NO\". This is another modus operandi of frauds. Pls do not reply. SBI never send this type msgs.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "fraud warning message",
+  "tokens_in": 320,
+  "tokens_out": 69
+ },
+ "Dear_SBI CUSTOMER YOUR State_www.4fa8set.com/as95COUNT Will be CLOSE TODAY Due TO Incomplete kycUpdate YOUR PAN-NOOnline Open The Link_": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC link request",
+  "tokens_in": 281,
+  "tokens_out": 53
+ },
+ "Dear Customer Your PayT'M (Document Has Expire Today).Your Service Will Block Within 12/05 Call Us [NUMBER] Immediately Thank you": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens service block, urges immediate call",
+  "tokens_in": 275,
+  "tokens_out": 68
+ },
+ "Dear customer your Kotak Debit Card points worth INR 8372 expired by 12/05. Kindly redeem your points in cash by click here www.34zhsma.com/aiiy": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "fake points redemption link",
+  "tokens_in": 284,
+  "tokens_out": 67
+ },
+ "DEAR SBI YONO USER Your A/c-will be blocked today.update-PANCARD for www.hhggv64.com/rw3crify your account login with NetBanking click link.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link claiming account block",
+  "tokens_in": 285,
+  "tokens_out": 72
+ },
+ "Alert Your 12/05 Reward Point got Expired Redeem Now bit.ly/8zfee6 Warm Regard HDFC MD Shiv Saran": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake reward link urging click",
+  "tokens_in": 274,
+  "tokens_out": 114
+ },
+ "Dear paytm customer your paytm kyc has expired contact customer care No- XXXX1234 immediately . Your account will block within 24 www.ijhuipe.com/7mquank you paytm team": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC expiry threat",
+  "tokens_in": 288,
+  "tokens_out": 61
+ },
+ "Dear customer Your SBI Bank Account has been put on HOLD Plz Update your Document visit SBI website www.6p7stsa.com/qfa3": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake hold notice requesting docs",
+  "tokens_in": 275,
+  "tokens_out": 48
+ },
+ "Transaction of Rs. 8990 has been made on your Kotak Credit Card ending XXXX1234 on 12/05 at RAZORPAY AIRTE PAYMEN. Available credit limit is Rs. 11010. To report fraud or raise dispute, click bit.ly/frztks Transaction of Rs. 8990 has been made on your Kotak Credit Card ending XXXX1234 on 12/05 at Airtel. Available credit limit is Rs. 12/05. To report fraud or raise dispute, click bit.ly/t3dthi": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link for fake dispute",
+  "tokens_in": 357,
+  "tokens_out": 83
+ },
+ "Phonepe cashback record has requested money from you on Customer. Customer will be debited from your account on approving the request - www.2st27qv.com/ssyq": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link requesting money",
+  "tokens_in": 282,
+  "tokens_out": 113
+ },
+ "UPDATE:Available bal in HDFC Bank A/c XXXX1234 on 12/05: INR 5,www.it84edq.com/chcxeque deposits in A/c are subject to www.36eyxe6.com/8h8n on WhatsApp Banking:www.r94fpsk.com/gkza": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing links pretending bank balance",
+  "tokens_in": 309,
+  "tokens_out": 82
+ },
+ "Thank you for using your SBI Debit Card XXXX1234 for a purchase worth XXXX1234.0 on POS XXXX1234 at PAYTM txn# XXXX1234.If not done by you, forward this SMS from mobile number registered with SBI to [NUMBER] to block your card. You may also call [NUMBER]. XXXX1234 is your One Time Password for online purchase of Rs.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "transaction alert with OTP",
+  "tokens_in": 323,
+  "tokens_out": 64
+ },
+ "Dear Customer, Your application ID RRN/567/xxx67 has approved for MSME Business loan. Complete your pending details - tinyurl.com/c8w3c5": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": "fake loan approval link",
+  "tokens_in": 280,
+  "tokens_out": 50
+ },
+ "Dear paytm customer your iKYC has been suspended To Verified paytm iKYC call-[NUMBER] immediately Account will be blocked within 12/05 Thank YOU": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake iKYC suspension threat",
+  "tokens_in": 279,
+  "tokens_out": 52
+ },
+ "Dear PAY'T'M Customer Your PAY'T'M KYC Has Been Suspended Contact Customer Care No.[NUMBER] immediately Your Account Will Be Blocked After 12/05 PAY'T'M TEAM.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "threatens KYC suspension to obtain info",
+  "tokens_in": 284,
+  "tokens_out": 56
+ },
+ "Dear User Your HDFC Credit Card Reward Points Worth Rs.4957 will expire 12/05 Kindly Redeem your points in Cash Click here www.ieshdfb.com/gjj2 TRDSB": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link to claim points",
+  "tokens_in": 287,
+  "tokens_out": 88
+ },
+ "9496XXXX98, received payment of Rs [NUMBER] by PAYTM. Txn ID 9908X25X. Download now and Customer to Receive your amount. TnC": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "asks to download, likely phishing",
+  "tokens_in": 284,
+  "tokens_out": 93
+ },
+ "Thank you for your interest in Airtel! We have received your request for activation of mobile number [NUMBER] with transaction reference no. (CAF no.) XXXX1234. The same will be activated with in 12/05.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "activation confirmation from Airtel",
+  "tokens_in": 292,
+  "tokens_out": 50
+ },
+ "Dear customer your Vi sim Number has been b,locked for 12/05 please Ekyc Update submit Addhar Card 12/05 please call customer care [NUMBER] im,mediately": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "asks for KYC to unlock SIM",
+  "tokens_in": 284,
+  "tokens_out": 59
+ },
+ "We have received your request for JioFiber connection having Order Number N00000EYLZIU. Kindly make an online payment of Rs.1500.00 to proceed. To pay, click www.b46wz3e.com/ss43 Kindly note, this payment link is valid till 12/05 13:56:50. You can pay using Credit/Debit Card/Net banking, UPI and Delhi wallets.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "phishing payment link for service",
+  "tokens_in": 335,
+  "tokens_out": 99
+ },
+ "Dear BSNL user your document has been rejected, your sim service will be deactivate within www.4u6xyha.com/emd4z Call Customer Care [NUMBER] Thank you.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens deactivation, asks to click link",
+  "tokens_in": 283,
+  "tokens_out": 59
+ },
+ "Dear customer your SIM, has been blo,cked with in24hrs please contact customer care [NUMBER] and verify your documents immediately thank you.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "asks to verify docs to unblock SIM",
+  "tokens_in": 275,
+  "tokens_out": 64
+ },
+ "Dear Customer, We have taken your request to up-date DND (Do Not Disturb) preferences for Customer Number XXXX1234. Unique Registration Number for the request is MR0000N4QED2. Kindly allow 12/05 for the change to be effective. To manage your account with Customer app, click www.twwxra3.com/zstx Thank you, Customer": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link requesting account management",
+  "tokens_in": 324,
+  "tokens_out": 75
+ },
+ "Dear customer your outgoing service put on hold please call customer service no [NUMBER] immediately your service Will be close 12/05 thanks": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens service hold, urges call",
+  "tokens_in": 272,
+  "tokens_out": 68
+ },
+ "Dear Customer your Sim card KYC has been Pending your sim card Will be locked within 12/05 call Customer Care Immediately [NUMBER]": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "threatens SIM lock to force KYC",
+  "tokens_in": 273,
+  "tokens_out": 55
+ },
+ "DEAR Customer your /// Customer (KYC) has been suspended ? your SIM card blocked within 12/05. (CALL) IMMEDIATELY Customer CARE [NUMBER] Thank you ???": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Fake KYC block urging immediate call",
+  "tokens_in": 285,
+  "tokens_out": 87
+ },
+ "Dear Customer, Complaint with registration number [NUMBER] on phone number 12/05 has been resolved. If the complaint still persists, kindly contact 1500 or [NUMBER] for any further queries. Thanks for choosing BSNL as your Service Provider.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "BSNL service complaint resolution notice",
+  "tokens_in": 296,
+  "tokens_out": 48
+ },
+ "Dear customer your Bsnl Number has been Closed for 12/05 please submit Addhar please call customer care: [NUMBER] im,mediately": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "asks for Aadhaar to unblock number",
+  "tokens_in": 275,
+  "tokens_out": 71
+ },
+ "Your service request number is SR00001B25G4. You will receive an update by 12/05. To check the status of your service request using Customer, click www.czicizg.com/z9rn": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "suspicious link, possible phishing",
+  "tokens_in": 290,
+  "tokens_out": 98
+ },
+ "BHOJPURI VIDEO service has been activated@Rs70.0 for 12/05. Service will be renewed after validity expiry. To deactivate, call or SMS STOP to XXXX1234. More services? Call 56789 or click www.rx2vwce.com/izju": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "Service activation notice, promotional",
+  "tokens_in": 303,
+  "tokens_out": 64
+ },
+ "Dear Customer Your Airtel:SIM Document Has Been Expired Today Please Call Customer Care No:[NUMBER] Immediately Your SIM Will Block Within 12/05.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens SIM block, asks to call",
+  "tokens_in": 277,
+  "tokens_out": 58
+ },
+ "Dear Vodafone user your SIM' Card has been Suspended' Call customer Care' Support [NUMBER] immediately' Your Vodafone SIM blocked 24hrs Vodafone operator.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake SIM suspension warning",
+  "tokens_in": 277,
+  "tokens_out": 62
+ },
+ "Dear SIM USER Your Sim documents verification is pending your SIM E kyc not Update plays call now Delhi service no [NUMBER] your SIM we will be blocked aftter 12/05 ok Thanks": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake SIM KYC threat",
+  "tokens_in": 284,
+  "tokens_out": 57
+ },
+ "Dear SIM user Your BSNL SIM documents has been pending call our service customer care no / [NUMBER] immediately your BSNL SIM will be blocked within 12/05. Thank you, Team BSNL": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens SIM block, urges call",
+  "tokens_in": 286,
+  "tokens_out": 60
+ },
+ "Dear customer your Airtel sim Number has been b-locked for 12/05 please Ekyc Update submit Customer 12/05 please call customer care [NUMBER] im,mediately": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC block request",
+  "tokens_in": 283,
+  "tokens_out": 82
+ },
+ "Hello Customer, we have registered the Request related to Cancellation on your Airtel Number 9. 1◌১. Service Request No. 31-XXXX1234, dated 12/05. Rest assured, we will work on the same and get back to you with an update by 12/05. Alternatively, you can also check the status of your Service Request on Airtel Thanks App: www.6g97aq4.com/8qig": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "suspicious short URL, phishing attempt",
+  "tokens_in": 340,
+  "tokens_out": 74
+ },
+ "Dear Customer your Bsnl SIM (KYC) has been Suspended your Customer blocked within 12/05 (call) immediately Customer CARE No [NUMBER] thankyou": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC suspension threat",
+  "tokens_in": 280,
+  "tokens_out": 58
+ },
+ "IMPORTANT! Your JioFiber 12/05 FREE-TRIAL offer has www.8gues8e.com/4s6yt UNLIMITED INTERNET (with download speed = upload speed) starting at Rs www.h6raarq.com/jemkcharge now": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "suspicious promotional links",
+  "tokens_in": 301,
+  "tokens_out": 81
+ },
+ "Do an Idea recharge on Google Pay above Rs 100, get a guaranteed stamp and a chance to earn upto Rs www.4a24d7y.com/6jmn": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising recharge offer",
+  "tokens_in": 281,
+  "tokens_out": 89
+ },
+ "Dear Customer, Welcome to www.9umpibd.com/4j7h you can download the BSNL Mobile app from www.isgm863.com/w78t for recharge and bill payment": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "malicious download links",
+  "tokens_in": 284,
+  "tokens_out": 82
+ },
+ "You have used 90% of your 12/05 2 Delhi high speed internet quota on your Jio Number [NUMBER] as of 12/05. After consumption of 2 Delhi data, internet speed will be reduced.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Data usage alert from provider",
+  "tokens_in": 293,
+  "tokens_out": 50
+ },
+ "Dear customer your bsnl sim Number has been b-locked for 12/05 please Ek yc Update submit Addhar Card 12/05 please call customer care: [NUMBER] im,Delhi": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "asks for KYC to unblock SIM",
+  "tokens_in": 286,
+  "tokens_out": 59
+ },
+ "Customer : Dear Customer Your Customer:SIM eK:Y:C Has Been Expired Today Please Call Customer Care No : [NUMBER] Immediately Your Customer:SIM Will Close Within 12/05": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Fake SIM expiry urging call",
+  "tokens_in": 283,
+  "tokens_out": 70
+ },
+ "Dear JioUser Your Document Verification is Pending. Please call our customer service at [NUMBER]. Your service will be blocked within 12/05. Thank You": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC threat to block service",
+  "tokens_in": 277,
+  "tokens_out": 83
+ },
+ "Notification. Dear customer your electricity power will be disconnected to night at 12/05 from electricity office because your 12/05 bill was not updated. Please immediately contact with our electricity officer [NUMBER] Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks to call number",
+  "tokens_in": 288,
+  "tokens_out": 66
+ },
+ "Dear Customer, Farmer ID: XXXX1234, Application ID: 040116220061271241701, Bank Name: Tripura Gramin Bank, Branch: CHOUMANU Application under the Pradhan Mantri Fasal Bima Yojana scheme for your Customer crop has been filled in Delhi season of year 2022. Sum insured for your 0.32000 hectare area is 22093.12 for which, you have paid a premium of 20 INR to the HDFC ERGO GENERAL INSURANCE CO. LTD. and subsidy given by the Government is 642.78 INR. Regards, Team Central Crop Insurance": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Informational insurance premium notice",
+  "tokens_in": 375,
+  "tokens_out": 57
+ },
+ "REGISTER FOR VACCINE NOW from 12/05 for vaccine using CoWinHelp app. Download from below. Link: bit.ly/zbzq2w": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link for vaccine registration",
+  "tokens_in": 278,
+  "tokens_out": 74
+ },
+ "Notification. Dearcustomer your Electricity power will be disconnected 12/05 at 12/05 from electricity office. Because your 12/05 bill was not update. Please immediately contact with our electricity, office [NUMBER]. Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection for unpaid bill",
+  "tokens_in": 292,
+  "tokens_out": 58
+ },
+ "Avail benefits of pradhan mantri Customer hi form apply kre form sirf 100/rupees in ajeetgarh Delhi call [NUMBER]": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "fake benefit request for money",
+  "tokens_in": 275,
+  "tokens_out": 81
+ },
+ "Dear Consumer Your Electricity power will be www.jb7erkj.com/z9iw12/05 at 9. 30pm from electricity office because your 12/05 bill was not www.jtnffg6.com/rh79ease immediately contact with our electricity office 12/05": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threatens cut, fake link for bill",
+  "tokens_in": 305,
+  "tokens_out": 59
+ },
+ "Dear Consumer Your Electricity power we will be disconnected 12/05 at 12/05 from electricity office. because your previous. 12/05 bill was not update please immediately contact with Your electricity office call [NUMBER] thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks to call",
+  "tokens_in": 293,
+  "tokens_out": 61
+ },
+ "Dear consumer Your electricity power will be www.qegckch.com/iu6z night at 9:30pm from electricity office because Your 12/05 bill was not update. please immediately contact with our electricity officer on [NUMBER] Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of power cut, asks to contact number",
+  "tokens_in": 296,
+  "tokens_out": 57
+ },
+ "Notice Dear customer your Electricity power will be disconnected to night 9:www.ppsnkbi.com/8eswom electricity officer your bill was not update please contact 12/05": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, fake link",
+  "tokens_in": 282,
+  "tokens_out": 60
+ },
+ "Notification. Dear customer your Electricity power will be disconnected. 12/05 at 12/05 from electricity www.5gihnq8.com/55abcause your 12/05 bill was not update. Please immediately contact with our electricity officer [NUMBER] Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, fake link",
+  "tokens_in": 302,
+  "tokens_out": 57
+ },
+ "Hi mam this is sai from UNICEF India Covid Emergency Donation URL Online : www.y6ruan7.com/459h Donation URL ENACH : www.desx8zw.com/2qtb This is our official webportal of UNICEF So which time i can call u and go through this process mam": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "fake donation request",
+  "tokens_in": 305,
+  "tokens_out": 58
+ },
+ "Dear Consumer, Your electricity power will be disconnected 12/05 at 10:30pm from electricity office because your 12/05 bill was not update. Please contact immediately with our electricity officer at [NUMBER] Thank You.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks to call number",
+  "tokens_in": 292,
+  "tokens_out": 62
+ },
+ "Notification Dear Consumer your Electricity Power will be disconnected 12/05 at 12/05 from electricity officer. Your 12/05 bill was not update Please contact with EB officer [NUMBER] and send us the photo of payment Thanks": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks for payment proof",
+  "tokens_in": 292,
+  "tokens_out": 66
+ },
+ "Dear customer your Electricity power will be disconnected. 12/05 at 12/05 from electricity officer your 12/05 bill was not update Please immediately contact with electricity officer [NUMBER] Thanks you. Or send payment photo": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of disconnection, asks to contact number",
+  "tokens_in": 291,
+  "tokens_out": 66
+ },
+ "Dear consumer your electricity will be disconnected from 12/05 at 12/05 because due to not updating your electricity bill for 12/05, kindly contact electricity office number [NUMBER] for further details thank you. Electric power Department Online Bill Update": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of disconnection, asks to call number",
+  "tokens_in": 296,
+  "tokens_out": 60
+ },
+ "Notification. Dear Consumer Your Electricity power will be www.3h7wjei.com/wydc12/05 at 9:30pm from Electricity www.sunhvaj.com/q8w6cause your 12/05 bill was not updated please imme-diately contact with our electricity officer [NUMBER] thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "fake electricity bill link",
+  "tokens_in": 311,
+  "tokens_out": 53
+ },
+ "RBI:THE NEW RBI GOVERNOR IS GIVEN 1.5 CRORE TO 50 SELECTED INDIAN FROM THE UNHOLD LOTTO FUND, TO RECEIVE YOUR FUND, SEND YOUR NAME/MOBILE NO, TO:claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "Lottery claim request, asks for personal info",
+  "tokens_in": 294,
+  "tokens_out": 54
+ },
+ "Will be disconnected 12/05 electricity office because your 12/05 bill was not update. Please contact immediately with our electricity office at [NUMBER]. Thanks you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threatens disconnection, asks to call number",
+  "tokens_in": 278,
+  "tokens_out": 80
+ },
+ "Dear customer your electricity power will be disconnected to night 9:30p.m because 12/05 bill was not update please call office no [NUMBER]": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of power cut for unpaid bill",
+  "tokens_in": 277,
+  "tokens_out": 67
+ },
+ "Dear Consumer Your Electricity power will be www.x7hbkpx.com/g3zsnight at 12/05 from electricity www.g9j4hh2.com/j8rfcause your 12/05 bill was not update. please immediately contact with our electricity officer [NUMBER] thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "fake electricity bill link",
+  "tokens_in": 306,
+  "tokens_out": 52
+ },
+ "Dear customer Your Electricity power will be www.hpx8eng.com/9ebb12/05 at 9.30pm from Electricity office. Please immediately call Electricity officer no [NUMBER]": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of power cut, asks to call number",
+  "tokens_in": 283,
+  "tokens_out": 78
+ },
+ "Dear consumer, your MSEDCL Electricity power will be disconnected 12/05 at 12/05 because your 12/05 bill is not updated, please update online or contact customer care [NUMBER] for further details thankyou.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "fake electricity disconnection threat",
+  "tokens_in": 293,
+  "tokens_out": 59
+ },
+ "Your AJIO Order AWB R442090230AJI has been picked. Visit www.n66z97k.com/f7zb for Acknowledgement Customer": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "phishing link for order acknowledgment",
+  "tokens_in": 277,
+  "tokens_out": 77
+ },
+ "Unable to deliver your PEEPEE SURFACE package AWB5649610034510 call our agent [NUMBER] or click www.xnmkfai.com/m8d8 - Delhivery XXXX1234 is Customer for PEEPEE SURFACE(DISCUSSIONS ON YOUTH VOLUME) AWB(XXXX1234).Share when agent is at your": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "fake delivery notice with link",
+  "tokens_in": 321,
+  "tokens_out": 52
+ },
+ "MYNTRA - At your Doorstep: Hi Customer, Our style delivery associate (Phone: [NUMBER]) is waiting to pickup your return (Id: XXXX1234) from you. Use Pin [NUMBER] if prompted.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Legitimate return pickup notification",
+  "tokens_in": 291,
+  "tokens_out": 57
+ },
+ "Congratulations you have become a winner in the 1 st prize by Amazon company this valid for 12/05. Contact [NUMBER] t&C": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 274,
+  "tokens_out": 57
+ },
+ "Pickup Today: Your AJIO pickup with partner [NUMBER] PIN 7426. Track: www.gm44pbr.com/m7gm Please share the pickup code 12/05 with the pickup partner for confirmation on status. - Shadowfax": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "asks to share pickup code via suspicious link",
+  "tokens_in": 295,
+  "tokens_out": 81
+ },
+ "Dear Customer Congratulation ! You are product order PAYTM MALL company .At home shopping t v screen show. Your name to open the lucky draw (SAFARI CAR) cost RS=XXXX1234 The charge of your REGISTRATION Service payment. This is valid for 12/05. Immediately contact customer care [NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize/lucky draw request",
+  "tokens_in": 313,
+  "tokens_out": 56
+ },
+ "Customer rider [NUMBER] PIN 4107 will deliver your AJIO order AWB SF284967396AJI 12/05. Attempt code 2565 Visit www.6ki8viy.com/kia2": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "phishing link in fake delivery SMS",
+  "tokens_in": 290,
+  "tokens_out": 62
+ },
+ "Dear Customer Congratulation ! You are product order Delhi company. Your name to open the luky draw (TATA SAFARI CAR) cost RS=XXXX1234 Rupees. The charge of your REGISTRATION Service payment. This is valid for 12/05. contact customer care [NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize requiring payment",
+  "tokens_in": 306,
+  "tokens_out": 52
+ },
+ "Hi aman! We're glad you changed your mind about returning the AJIO Product FL03632321324. Do continue to shop with us. For details click": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "Promotional shopping follow‑up message",
+  "tokens_in": 276,
+  "tokens_out": 66
+ },
+ "DEAR customer, Congratulations your booking order is very lucky for lucky draw contest and you have won 1st prize TATA SAFARI (RS-12,50,000) I hope you have always shop with www.3cg2hcb.com/tk96 details please CONTACT Delhi [NUMBER], Thanks.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim with suspicious link",
+  "tokens_in": 308,
+  "tokens_out": 54
+ },
+ "www.z5xd4ju.com/mzgh Congratulations Your name have been selected for one assured gift. 1. Dell Inspiron 2. Sony Delhi led smart TV 40 inch 3. LG refrigerator double door 420 liter 4. Apple iphone 7plus 5. Voltas ac 1.5 ton For further details call on 12/05": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize offer",
+  "tokens_in": 321,
+  "tokens_out": 75
+ },
+ "Notification. Dear Consumer This is inform That Your Electricity Power Will Be (Disconnected) 12/05 At 12/05 From Electricity Office Because Your 12/05 Bill Was Not Updated Please immediately Contact With Our Electricity Officer Or Send WhatsApp payment screenshot [NUMBER] Thank You.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks for payment screenshot",
+  "tokens_in": 302,
+  "tokens_out": 63
+ },
+ "Hi, Payment of Rs. 299.0 done via paytm has been processed. Order Id: 12/05. You will receive the order confirmation within 12/05. Please keep the Order ID for future reference. Hi, Payment of Rs. 299.0 via paytm is still being processed. Order Id: 689560665406534016. Please wait for 2 Hrs. for your payment status update. Please keep the Order ID for future reference. Hi, Payment of Rs. 299.0 via paytm has failed. Order Id: 689560665406534016. If money has been deducted, it will be refunded to your account within 12/05. Please keep the Order ID for future reference.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "transactional payment status update",
+  "tokens_in": 399,
+  "tokens_out": 60
+ },
+ "I Customer, want to transfer 3.9 million dollars to U for charity contact me: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "unusual money transfer request",
+  "tokens_in": 267,
+  "tokens_out": 69
+ },
+ "Notifications Dear Customer Your Electrcllty power will be disconnect at 9:30pm as your 12/05 bill wasn't update Call us [NUMBER] Immeditely Thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "fake electricity disconnection threat",
+  "tokens_in": 284,
+  "tokens_out": 52
+ },
+ "My name is Customer i have 2.8 million dollars to donate to you for charity work in your country contact me here:claims@mail.com": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "charity donation scam",
+  "tokens_in": 274,
+  "tokens_out": 51
+ },
+ "Dear customer your electricity power will be disconnect 12/05 your bill is not updated please contact electricity office number [NUMBER] thanks": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of electricity disconnection",
+  "tokens_in": 271,
+  "tokens_out": 65
+ },
+ "Received Rs.500 from MAHIP SUMER KARNAVAT (9********5) in your Paytm Wallet. Wallet txn id: [NUMBER]. Up to Rs 2000 Cashback on Big bazaar www.28dvvgm.com/egiv": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "transaction receipt with promo link",
+  "tokens_in": 297,
+  "tokens_out": 70
+ },
+ "Dear Customer Your ELECTRICITY POWER Will Be DISCONNECTED .TONIGHT at 12/05 From ELECTRICTY www.wgakxfj.com/g3tccause Your 12/05 Customer. Please Immediately CONTECT With Our EIECTRICITY Officer. 12/05 .Thank You": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threatens electricity cut, asks to click link",
+  "tokens_in": 307,
+  "tokens_out": 79
+ },
+ "Notification. Dear Customer Your Electricity Power will be disconnected 12/05 at 12/05 from electricity office. because your praviouse 12/05 bill was not update. Please immediately contact with our electricity officer [NUMBER] Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks to call number",
+  "tokens_in": 293,
+  "tokens_out": 62
+ },
+ "IT'S MY PLEASURE TO PARTNER WITH YOU IN AN URGNT TRANSCtion FROM Delhi TO Delhi. GET BACK TO ME VIA: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "suspicious urgent transaction request",
+  "tokens_in": 278,
+  "tokens_out": 86
+ },
+ "Notifications Dear Customer Your Electrlclty power will be disconnect at 9:30pm as your 12/05 bill wasn't update Call us [NUMBER] Immeditely Thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threatens power cut for unpaid bill",
+  "tokens_in": 284,
+  "tokens_out": 56
+ },
+ "Dear S,Delhi/user your Document (K.Y.C) is pending please call our customer care right now [NUMBER] otherwise your service will Blocked within 12/05.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Fake KYC threat to block service",
+  "tokens_in": 281,
+  "tokens_out": 57
+ },
+ "NOTICE Dear consumer your electricity Power will be disconnected 12/05 your 12/05 bill is not updated please connect customer care [NUMBER]": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of disconnection, asks to call number",
+  "tokens_in": 274,
+  "tokens_out": 71
+ },
+ "Dear Customer Your Electricity Power will disconnect at 12/05 09:30pm as your 12/05 bill wasn't updated Call us [NUMBER] imediately Thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of power cut, asks to call",
+  "tokens_in": 281,
+  "tokens_out": 60
+ },
+ "Hello,I am a Customer (woman) who wants to INVEST in INDIA & I need your \"SERVICE\" Pls contact me via email only: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": " unsolicited investment solicitation",
+  "tokens_in": 277,
+  "tokens_out": 61
+ },
+ "ATTENTION,YOUR AIRCEL NO HAS WON 12/05 4.6 CRORE INDIA/UK BMW CAR AWARD TO CLAIM DRAFT SEND YOUR NAME,ADDRESS,PHONE NO,AGE,OCCUPATION TO: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim request",
+  "tokens_in": 295,
+  "tokens_out": 45
+ },
+ "DEAR CUSTOMER CONGRATULATIONS IN FLIPKART COMPANY YOUR SECOND LUCKY WINNER TATA NEXON CAR CONTACT FOR=[NUMBER] WHATSP www.cvmsejs.com/7dr3MBER=[NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim urging contact",
+  "tokens_in": 294,
+  "tokens_out": 58
+ },
+ "Congratulation !! You Have Win 1st Prize www.8ge89rb.com/7n6vytm www.4f3hn54.com/fgns Online Marketing Organized Lucky Draw Contest After Registration You Can Take Car Or Money As Your Choice. This is valid for 12/05 To More Details Contact Us:[NUMBER]-T&C": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim with suspicious links",
+  "tokens_in": 317,
+  "tokens_out": 52
+ },
+ "Hi Transaction successfully done of Rs 98190/- to your Customer XXXX78128. Check it now- www.ndhz6bt.com/2b4d": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link with fake transaction alert",
+  "tokens_in": 277,
+  "tokens_out": 84
+ },
+ "Dear User You’ve earned Delhi 5000 bonus cash on Specials. Click on https://t.jio/winnings-MYIPL5K to claim your coupon! T&C Team JioCoupon": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "phishing link promising cash prize",
+  "tokens_in": 284,
+  "tokens_out": 77
+ },
+ "Hi Sir Lifetime FREE Axis Bank Credit Card Complementary Airport and Railway Lounge 5% Cashback on Grocery Travel Apply www.vrh22qf.com/rdep AKIKO": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "deceptive free credit card offer",
+  "tokens_in": 278,
+  "tokens_out": 123
+ },
+ "Jewellers Business Ko badane ka Marketing software ab market mai aa chuka hai Best Option for Business Promotion And Lead Generation. Bulk SMS Service SIM SMS Transnational SMS Promotional SMS Whatsapp SMS And API IVR Misscall Toll free Number Audio Conferencing Chat Bot All social media work Facebook ads Google ads word Website designing and Development. All Delhi Database All Categories Wise With Cheapest Rate 100% Quality And More Information Call @[NUMBER], [NUMBER]": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "Advertising marketing services",
+  "tokens_in": 333,
+  "tokens_out": 44
+ },
+ "Dear Customer, You Are Shortlisted In SHOPCL 12/05 prize Mahindra XUV-500 Two options for receiving your prize 1-HOME DELIVERY 2-Marketing Value (RS-16,96,000) TR PAPER:9500 TDS:6500 Help Center:[NUMBER] Visit:-www.cqsbwcz.com/2sbs": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim, asks to click link",
+  "tokens_in": 319,
+  "tokens_out": 52
+ },
+ "YOUR MOBILE NO HAVE WON £500,000 GBP FROM SAMSUNG COMPANY Delhi SEND YOUR NAME, AGE, SEX, MOBILE NO, BANK DETAILS, ADDRESS AND OCCUPATION TO: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "asks personal/financial info for prize",
+  "tokens_in": 285,
+  "tokens_out": 49
+ },
+ "CONGRATS YOUR MOBILE NUMBER WIN Rs3.6CRORE ON CRICKET PROMO, KINDLY SEND YOUR DETAILS TO OUR EMAIL: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "offers huge prize, asks for details",
+  "tokens_in": 277,
+  "tokens_out": 47
+ },
+ "YOUR NUM HAS WON A STAR PRIZE 1CRORE 99 LAKHS, IN Delhi/INDIA FACEBOOK USER PROMO 217. TO CLAIM IT SEND YOUR NAME, AGE, PHONE, NUM, ADDRESS TO: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "requests personal info for fake prize",
+  "tokens_in": 295,
+  "tokens_out": 45
+ },
+ "Hi [NUMBER] Amount of Rs.79452 successfully transferred to your Rummy account on date 12/05 Withdraw it Now.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake winnings urging withdrawal",
+  "tokens_in": 272,
+  "tokens_out": 77
+ },
+ "Ok complete this 2 task and receive your money direct to your bank account now Sample Task 1 1: Open Instagram and search @nikitaupadhyay 2: Kindly follow the Instagram page and send me a screenshot. Or click this link here: www.7f37cm2.com/f6i4 Sample Task 2 1: Open instagram search @thatbohogirl 2: Kindly follow the Instagram page and send me a screenshot": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "asks for Instagram tasks for money",
+  "tokens_in": 338,
+  "tokens_out": 87
+ },
+ "Customer Tesan ki Customer pranaam. Hit Gaane aur Customer bas [NUMBER] pe call lagaye aur MANORANJAN paaye. *sharte aur shulka lagu Mobile No. register Customer. Iska upyog Kan Khajura Tesan ki sewaaye Customer.": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising entertainment service",
+  "tokens_in": 305,
+  "tokens_out": 52
+ },
+ "For tips on how to manage data quota effectively, click www.x6f3dsw.com/m5tu If you do not have any other data plan, your internet speed will be reduced on consumption of 1.50 GB. To continue enjoying high speed internet, click www.6d9wn3i.com/9um2 and recharge. Dial 12/05, to know your current balance, validity, plan details and for exciting recharge plans. 90% ಖಾಲಿ ಇದ್ದಿದೆ. ಜಿಯೋ ಸಂಖ್ಯೆಗೆ: ಖಾಲಿ ಕಾಯ್ದನ್ನು ನಿಲುಕಿಸಲು ನಿಮಗೆ ಇರುವ ಶ್ರೇಣೀಗಳನ್ನು ವಂಚಿತ ಮೂಲದಿಂದ ಕಲಿತಂಗಳು, www.qfzb4iw.com/9uxk Customer ಖರ್ಚು Customer ಉಳಿಯುವ ದೇಹವನ್ನು Customer, 1.50 GB": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "phishing links to recharge data",
+  "tokens_in": 410,
+  "tokens_out": 115
+ },
+ "Advance 60 Lakh Baadige 50000 Customer Reliance Customer nimma Delhi mahadi mele haaksi Web- www.amdmhuu.com/gvre Contact Aastha [NUMBER]": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": "offers advance money for fee",
+  "tokens_in": 285,
+  "tokens_out": 87
+ },
+ "ಆಶ್ರಿತೆ Mahalakshmi S, ನಿಮ್ಯ ಕುಷ್-19 ಲಸಿಕರಣವನ್ನು ದಿನಾಂಕ 12/05 ನದುವೇ Mayakonda PHC - 01(Mayakonda PHC Near Police Station) (tinyurl.com/7hedw5) ಸಂಪೂರ್ಣವಾಗಿ ನಿರ್ದಿಶಾಲಾಗಿದೆ. Customer ಸಮಯದಲ್ಲಿ ನಿರ್ದಿಷ್ಟ ಪರಿಶೋಧನೆಗಳನ್ನು ನಾವು, ಭಾವಿತ್ತನೆಯನ್ನು Customer ಚಿಕ್ಕದಲ್ಲೂ Delhi.": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "suspicious link, unclear official source",
+  "tokens_in": 337,
+  "tokens_out": 81
+ },
+ "Hi Customer! I am KBC Officer from Koun Banega Carorepati Delhi! Congratulation, Your Whatsapp Number Selected in KBC Sim Card Lucky Draw Compitition 12/05! You have won 25,000,00,Lacs KBC Cash Prize. Apka Whatsapp Number KBC All Delhi Sim Card Lucky Draw Compitition Main Winner Customer! 25,000,00, Lacs KBC Cash Prize Ka! Please Contact Now KBC Office WhatsApp : [NUMBER] KBC Manger:Mr Customer is Online And get your KBC Prize Money information! Your Lottery No:33388 Your KBC File No:BT11 Dear winner please only call to WhatsApp! Customer WhatsApp Number KBC Office Me Whatsapp Call karein! Thank you! Customer": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake lottery prize request",
+  "tokens_in": 407,
+  "tokens_out": 50
+ },
+ "Congratulations Dear Customer You Have Won The Prize Of 25,000,00/- By KBC JIO, Department Please Collect Your Prize Urgently By Follow The Company Rule’s and Regulations, Lucky Draw Holder Name Customerwww.3niawtm.com/wq7zCustomerwww.h6btnhb.com/2at8Customer Namaskar Ap Customer Hay Ap Customer Apko Wadhai Customer Laga He 25,000,00/- Lakh Rupee Ka": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim with suspicious links",
+  "tokens_in": 340,
+  "tokens_out": 53
+ },
+ "Hi, Mobile no.  &lt;#&gt;  has added you in their contact list on www.fullonsms.com It s a great place to send free sms to people For more visit fullonsms.com": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertises free SMS service",
+  "tokens_in": 290,
+  "tokens_out": 68
+ },
+ "Dear Customer Your SBI Account will be blocked 12/05 please update your PAN Card immediately Click here link": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens block, asks for PAN update",
+  "tokens_in": 266,
+  "tokens_out": 55
+ },
+ "Dear user Your SBI Netbanking will be block 12/05 plz update your KYC immediately click here to link.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC threat",
+  "tokens_in": 271,
+  "tokens_out": 45
+ },
+ "Dear SBI customer your YONO account has been suspended please update your PAN in account 12/05 is last date click here cutt.ly/kewctm": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "phishing link requesting PAN update",
+  "tokens_in": 277,
+  "tokens_out": 58
+ },
+ "Dear SBI customer your account has been blocked within 12/05.Due to KYC update please contact customer care number [NUMBER] to continue your service.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC/account block request",
+  "tokens_in": 277,
+  "tokens_out": 55
+ },
+ "Dear customer Your PayTM account has been suspended 12/05 your eKYC will www.bsbpccp.com/4dhwll us 12/05 www.8un9b5j.com/edj4r account will blocked within 12/05www.fuwmtcb.com/gxpkankyou Dear customer Your PayTM account has been suspended 12/05 your eKYC will www.uqj3yhu.com/s6zjll us 12/05 www.9dp2erb.com/x2u6r account will blocked within 12/05www.kyvuq48.com/rxbyankyou": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "phishing eKYC link claiming account suspension",
+  "tokens_in": 381,
+  "tokens_out": 73
+ },
+ "Dear SBI YONO Customer Your SBI Netbanking will be Block 12/05 Please click on the link and update your PAN no. immediately- www.w94jnxa.com/qfdb": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link claiming account block",
+  "tokens_in": 284,
+  "tokens_out": 70
+ },
+ "Hello, mi has requested money on your Axis Bank UPI app. On approving, Rs. 47999.00 will be debited from your account.": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "fake UPI request to steal money",
+  "tokens_in": 277,
+  "tokens_out": 138
+ },
+ "Dear user your HDFC bank Account will be blocked! T...": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens account block to solicit action",
+  "tokens_in": 258,
+  "tokens_out": 59
+ },
+ "Dear Customer Your SBI Yono Account is on hold. Please click the link to update your PAN Number. Link www.2ehn5cq.com/t645": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account hold link",
+  "tokens_in": 277,
+  "tokens_out": 61
+ },
+ "Dear user, Delhi has been www.ipm68ef.com/hhru12/05 www.iapmu8y.com/svxbr account service will blocked within www.6253nnd.com/wbcgankyou": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens account block with malicious links",
+  "tokens_in": 290,
+  "tokens_out": 54
+ },
+ "Dear Customer your SBI Credit Card points worth INR 8547 expired by 12/05. Kindly redeem your points in cash or voucher by click here Delhi": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link for fake points redemption",
+  "tokens_in": 276,
+  "tokens_out": 96
+ },
+ "Dear user Your HDFC Netbanking will be block 12/05 update KYC immediately click here to link.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Threatens block, asks to click for KYC",
+  "tokens_in": 269,
+  "tokens_out": 51
+ },
+ "Dear customer your SBI YONO account has been suspended Please update your PAN number 12/05 is last date click here": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account suspension, PAN update request",
+  "tokens_in": 269,
+  "tokens_out": 67
+ },
+ "DEAR SBI Y0N0 USER Your Account will be blocked 12/05 please update your PANCARD & immediately click here link.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens block, asks for PAN update",
+  "tokens_in": 274,
+  "tokens_out": 49
+ },
+ "Dear user your SBI YON0 Account will be blocked 12/05 plz update Your PAN Card immediately in 12/05 click in link shrtco.de/fkbaed": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block, asks for PAN",
+  "tokens_in": 283,
+  "tokens_out": 61
+ },
+ "DEAR HDFC USER Your HDFC Netbanking will be Block t...": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing claim of account block",
+  "tokens_in": 261,
+  "tokens_out": 62
+ },
+ "Dear customer Your HDFC Bank Account will be closed 12/05 pleas...": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens account closure to solicit info",
+  "tokens_in": 261,
+  "tokens_out": 66
+ },
+ "Dear User Your SBI Y0N0 ACCOUNT will be suspended please up": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threat of account suspension",
+  "tokens_in": 259,
+  "tokens_out": 77
+ },
+ "Dear Customer, Your PAYTM KYC has expired. Your PAYTM will be blocked within 12/05. Please contact PAYTM OFFICE PH 12/05": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC expiration threat",
+  "tokens_in": 278,
+  "tokens_out": 55
+ },
+ "Small cash Hello, how come your loan has not been paid off? Please pay off the loan 12/05. If we do not receive your repayment before 12/05. We will notify your family and friends and upload your information to the national blacklist. In the future, all your loans will be deemed invalid, and no loan company or bank will support you. After the repayment is successful, you can borrow again, and the loan amount will increase to 10000-15000. At the same time, the loan days increase Small cash App download address:": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": "threatening loan default, fake repayment demand",
+  "tokens_in": 360,
+  "tokens_out": 51
+ },
+ "Dear user your HDFC Netbanking Account will be Closed 12/05 please update your PAN Number click here Customer Thank You": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "phishing account closure request",
+  "tokens_in": 271,
+  "tokens_out": 82
+ },
+ "Dear Customer your HDFC Account has been blocked 12/05. Please update your PAN number. Immediately click on the link: www.ma5veim.com/md59": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block request",
+  "tokens_in": 279,
+  "tokens_out": 45
+ },
+ "Dear customer your kotak Mahindra Bank account has been suspended please update your account 12/05 click here link": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account suspension link",
+  "tokens_in": 268,
+  "tokens_out": 47
+ },
+ "DEAR SBI USER Your SBI A/C has been blocked 12/05. Update PANCARD verify your A/C with login netbanking for KYC click here link": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block KYC link",
+  "tokens_in": 280,
+  "tokens_out": 46
+ },
+ "Dear SBI Customer Your SBI YONO Account has been Blocked 12/05 please Update Your PAN Card number Click here on the link:-rb.gy/qrcdki": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block, asks for PAN link",
+  "tokens_in": 280,
+  "tokens_out": 62
+ },
+ "Dear Customer your Sbi Yono Ac will be logout 12/05 please click on the link to update your Pan Card Link shrtco.de/yimf2t Thank You Immense": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Phishing link to update PAN, fake account logout",
+  "tokens_in": 284,
+  "tokens_out": 82
+ },
+ "STATE BANK OF INDIA Dear Customer Your ATM/Debit Card Is Blocked Due To KYC Verification Pending, Kindly Call [NUMBER] Immediately.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC block warning",
+  "tokens_in": 274,
+  "tokens_out": 53
+ },
+ "SBI Y0N0 USER Your A/C will be blocked. By 12/05 Please update your PANCARD Number click here Customer": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC threat with link",
+  "tokens_in": 273,
+  "tokens_out": 66
+ },
+ "Hi SBI Customer Your account is temporarily locked due to suspicious activity. Please click to follow the instructions.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account lock phishing",
+  "tokens_in": 265,
+  "tokens_out": 44
+ },
+ "Dear User Your S.B.I Account will be Suspended Today Please Update Your PAN Card Click here short.gy/2kh395 SRI INDIA": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Fake account suspension link",
+  "tokens_in": 274,
+  "tokens_out": 57
+ },
+ "Welcome to PayTM payment Bank your KYC done successfully your wallet 12/05 rupees KYC cashback click link and login your Paytm wallet": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC cashback link",
+  "tokens_in": 275,
+  "tokens_out": 61
+ },
+ "Dear Customer Your SBI Net banking will block 12/05. Please update your pancard immediately rb.gy/8q798m": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens block, asks for PAN via link",
+  "tokens_in": 272,
+  "tokens_out": 82
+ },
+ "Dear SBI user your SBI YON0 Account will be bLocked 12/05 please submit your PAN card right now click here link and login net banking bit.ly/x732rf": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block request",
+  "tokens_in": 281,
+  "tokens_out": 45
+ },
+ "Dear PYTM customer your PYTM KYC has expire 12/05 immediately please contact customer care 12/05 immediately your PYTM account block 24hrs THANKS PYTM": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC expiry threat",
+  "tokens_in": 282,
+  "tokens_out": 46
+ },
+ "Dear Customer Your SBI YONO Account has been Suspended 12/05 please Update Your PAN Card number Click": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "asks to update PAN to lift suspension",
+  "tokens_in": 267,
+  "tokens_out": 62
+ },
+ "Dear user your HDFC Bank Account will be suspended! 12/05. Please update your PAN CARD click here to link tinyurl.com/3k39nn Thank you.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threat of suspension, asks for PAN update",
+  "tokens_in": 281,
+  "tokens_out": 49
+ },
+ "Dear paytm customer your KYC has been suspended. To Verified Paytm KYC call [NUMBER] immediately. Your account will be blocked within 12/05.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Urgent KYC suspension threat",
+  "tokens_in": 279,
+  "tokens_out": 47
+ },
+ "Dear SBI user, Your A/C will be blocked...": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens account block to extract info",
+  "tokens_in": 256,
+  "tokens_out": 67
+ },
+ "Dear Customer your S.B.I Customer will be suspended by 12/05 please update your PAN Card visit the link bit.do/3e49xm": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Threatens account suspension, asks for PAN via link",
+  "tokens_in": 275,
+  "tokens_out": 80
+ },
+ "Dear Customer your SBI BANK Account will be blocked 12/05 please update your PAN CARD click here": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block warning",
+  "tokens_in": 265,
+  "tokens_out": 49
+ },
+ "Dear SBI user your SBI YONO Account has been blocked please refer PAN CARD click here to login your PAN number: www.tea9ws7.com/p54g": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link claiming account blocked",
+  "tokens_in": 278,
+  "tokens_out": 49
+ },
+ "Dear paytm customer your KYC has been suspended. To Verified Paytm KYC call 12/05 immediately. Your account will be blocked within 12/05.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC suspension threat",
+  "tokens_in": 280,
+  "tokens_out": 45
+ },
+ "Dear Customer We want to notify you that Rs. 75 has been deducted from your FASTag Wallet Please find the transaction details below: - Transaction date: 12/05 08:37:22 - Plaza: TASAWADE TOLL PLAZA - Vehicle number: MH14E - Available Wallet Balance: Rs. 1807.88 Manage your FASTag on Customer in one click!": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "transaction alert from FASTag",
+  "tokens_in": 325,
+  "tokens_out": 59
+ },
+ "Dear customer your ICICI BANK account will be suspended 12/05. Please update your PAN CARD immediately 12/05 is 12/05. open ICICI BANK apk.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens suspension, asks for PAN update",
+  "tokens_in": 282,
+  "tokens_out": 63
+ },
+ "Dear customer your Mahindra kotak account has been Expire Please updated Your Account 12/05 immediately to contact costomer ph 12/05": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account expiry request",
+  "tokens_in": 275,
+  "tokens_out": 60
+ },
+ "Dear Customer Your SBI Yono Account is disabled. Please click the link to update your PAN Number. Link": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "phishing link to fake account block",
+  "tokens_in": 266,
+  "tokens_out": 79
+ },
+ "The Reserve bank of Delhi have decide to release your unpaid fund of Rs 1,500,000.00, please send your name, phone no,address. via: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake fund release request",
+  "tokens_in": 282,
+  "tokens_out": 72
+ },
+ "Alert Dear Customer Your ICICI BANK Account has been blocked Today Please Remember to Update Your Account/PAN Card details using this Malicious fake android (apk) file.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block warning",
+  "tokens_in": 278,
+  "tokens_out": 51
+ },
+ "Dear SBI user your SBI YONO Account will be blocked 12/05. Please click here to update your PAN CARD Number.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link to block account",
+  "tokens_in": 271,
+  "tokens_out": 48
+ },
+ "Your ICICI Credit Card Rewards Points Worth Rs.4978 will expire 12/05. Kindly Redeem your points in Your Account": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "Reward points expiry reminder",
+  "tokens_in": 272,
+  "tokens_out": 72
+ },
+ "Dear Customers your HDFC Netbanking Account will be blocked .Today please Update your PAN Please visit the link": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block, PAN update link",
+  "tokens_in": 267,
+  "tokens_out": 66
+ },
+ "Dear customer your account has been blocked due to KYC Update within 12/05. Please contact customer care XXXX1234 to continue your service. Thank you": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC block request",
+  "tokens_in": 277,
+  "tokens_out": 56
+ },
+ "Dear Customer,Your ICICI Credit Card Points Worth Rs.9850 Will Expired 12/05. Kindly Redeem Points In Cashback By Clicking": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link to redeem points",
+  "tokens_in": 275,
+  "tokens_out": 91
+ },
+ "Paytm Secure SMS to verify your number and Login: $NjYyNmY3MDY4YjlxODIyNWZhN2I5ZTY5ODA0NWI5YmM": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "OTP verification message",
+  "tokens_in": 287,
+  "tokens_out": 60
+ },
+ "Dear PAYTM customer your Delhi has expired. Contact customer care No-XXXX1234 immediately . your account will Block within 12/05. Thank you PAYTM TEAM.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block threat",
+  "tokens_in": 280,
+  "tokens_out": 52
+ },
+ "Dear HDFC User your HDFC NetBanking will block 12/05 please click on the link and update your PAN no. immediately- tinyurl.com/tr8y68": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link to block account",
+  "tokens_in": 281,
+  "tokens_out": 67
+ },
+ "Dear SBI user your SBI YONO Account will be block 12/05. Please click here link update your PAN CARD Number.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block phishing",
+  "tokens_in": 271,
+  "tokens_out": 57
+ },
+ "Dear customer your SBI BANK KYC has been Suspended please complete your KYC immediately click the link": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC suspension request",
+  "tokens_in": 265,
+  "tokens_out": 45
+ },
+ "Dear Customer, Your PAYTM K-Y-C has been expired 12/05 customer care service Customer call immediately. Your account will be blocked within 12/05. Thankyou": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC expiry threat",
+  "tokens_in": 281,
+  "tokens_out": 56
+ },
+ "MY Dear Customer Your Customer bank Accounts KYC has been suspended please update your KYC click in link and activate your icic bank account": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC suspension request",
+  "tokens_in": 272,
+  "tokens_out": 56
+ },
+ "Dear Customer Your SBI ATM Card and Account Has been blocked and hold Your Amount Please Customer Contact Customer care Number [NUMBER] To Continue Your Service www.tqakvsc.com/939d": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block, asks to call/link",
+  "tokens_in": 283,
+  "tokens_out": 63
+ },
+ "Dear user your SBI Y0N0 Account will be blocked www.ib2iep7.com/4ie7ease click here link update your PAN CARD Number. Thank you SBI": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing link to block account",
+  "tokens_in": 280,
+  "tokens_out": 47
+ },
+ "Dear SBI user your SBI YONO Account has been blocked please recover your PAN CARD click here to login your PAN number: bit.ly/uycbyp": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account block link",
+  "tokens_in": 275,
+  "tokens_out": 57
+ },
+ "Dear customer Your KOTAK MAHINDRA BANK A/C be close within 12/05's please complete your KYC please click on link": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC request",
+  "tokens_in": 275,
+  "tokens_out": 57
+ },
+ "Dear Paytm Customer Your Delhi has been hold in 12/05's 100% KYC palace contacts Delhi office Ph:XXXX1234 thanks Your Paytm blocks Within 12/05": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC threat",
+  "tokens_in": 284,
+  "tokens_out": 58
+ },
+ "Dear User Your SBI YON0 A-C will b...": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "phishing attempt impersonating bank",
+  "tokens_in": 257,
+  "tokens_out": 66
+ },
+ "Dear Customer Your HDFC Bank Account has been Suspended Today Please Customer Here Link": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Suspended account link request",
+  "tokens_in": 261,
+  "tokens_out": 62
+ },
+ "Dear SBI USER A/C will be blocked 12/05 Update PANCARD for KYC Verify login Customer. with. Customer Click": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Threatens block, asks for KYC update",
+  "tokens_in": 272,
+  "tokens_out": 70
+ },
+ "Dear Customer your Yono SBI NET BANKING Account will be Suspended by 12/05. Please Customer now visit the link short.gy/c5qkt7": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens suspension, asks to click link",
+  "tokens_in": 279,
+  "tokens_out": 63
+ },
+ "Dear customer your SBI account has been blocked due to KYC update within 12/05 please contact customer care XXXX1234 to continue your service. Thank you": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake KYC block request",
+  "tokens_in": 277,
+  "tokens_out": 48
+ },
+ "Dear Customer Your SBI Account will be blocked 12/05 Please Update Your PAN CARD Click here": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens block, asks for PAN update",
+  "tokens_in": 264,
+  "tokens_out": 54
+ },
+ "Dear User,your paytm account is locked Ticket : #XXXX1234 For This Reason : - Fake Transaction . - KYC ISSUE. - Unauthorized Login For Instant verification": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake account lock request",
+  "tokens_in": 279,
+  "tokens_out": 76
+ },
+ "Dear SBI user your Y0NO Net banking Account will be blocked 12/05. please submit your PAN card right now click here link www.jsfmaia.com/ztgr": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens block, asks for PAN via link",
+  "tokens_in": 282,
+  "tokens_out": 50
+ },
+ "Dear SBI user please update your KYC www.7d4pr4n.com/sy9k": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "phishing KYC link",
+  "tokens_in": 266,
+  "tokens_out": 56
+ },
+ "Dear user Your SBI YONO account has been blocked ! 12/05 Please update your Pan Card": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake account block requesting PAN",
+  "tokens_in": 265,
+  "tokens_out": 76
+ },
+ "Dear custmer your SBI credit crd rward P0ints worth IN 12/05 expred by 12/05. Kindly redeem your P0ints in csh by click here": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake reward points, click link",
+  "tokens_in": 284,
+  "tokens_out": 85
+ },
+ "Dear Customer Your SBI ATM CARD IS Blocked Please Call immediately ATM Office CUSTOMER CARE XXXX1234 Thank you for Using SBI ATM Card": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "fake card block warning",
+  "tokens_in": 271,
+  "tokens_out": 55
+ },
+ "Dear HDFC USER A/C will be blocked 12/05 Update PANCARD for KYC Verify login www.4ywnmbe.com/czifCustomer USER A/C will be blocked 12/05 Update PANCARD for KYC Verify login Customer. www.c45xjhj.com/qfqiCustomer Click www.89th8jm.com/anrs": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC/account block threat",
+  "tokens_in": 320,
+  "tokens_out": 57
+ },
+ "Dear paytm customer your KYC has been www.gsaicnb.com/ajhuytm office pH [NUMBER] call www.s2xy6nk.com/9ezwr account will blocked within 12/05. Thank you paytm team": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC phishing link",
+  "tokens_in": 297,
+  "tokens_out": 44
+ },
+ "DEAR SBI Coustomer Your Y0N0-SBI A/C Has Been Blocked Due To Kyc Within 12/05 Please update Pan-Card Click here": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake KYC block request",
+  "tokens_in": 280,
+  "tokens_out": 46
+ },
+ "Dear Customer Your Jio SIM Document Verifications is Pending Please Call Our Customer No [NUMBER] Your Service Wlll Be Blocked Within24 HrsCall immediately": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens block, asks to call number",
+  "tokens_in": 277,
+  "tokens_out": 61
+ },
+ "Dear Customer Your BSNL SIM Documents Has Been Expired with 24hr Call customer care 12/05 immediately Thank You": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Fake SIM expiry notice",
+  "tokens_in": 270,
+  "tokens_out": 70
+ },
+ "Thank you for choosing JioGigaFiber. Order No. for Giga Internet connection is Delhi. Payment invoice has been sent on your registered email id. You will shortly receive a notification confirming date and time of installation appointment. For any queries or support, you may contact us on 12/05.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "service order confirmation",
+  "tokens_in": 307,
+  "tokens_out": 48
+ },
+ "Dear \" Customer Your Airtel SIM eKYC Has Been Ex-pired Please Call Customer care 12/05 Your Service will be Stopped for 12/05": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "fake eKYC expiry phishing",
+  "tokens_in": 279,
+  "tokens_out": 99
+ },
+ "dear customer your BSNL SIM card document has been pending please contact the customer care number 12/05 for sim card service will be blocked with in 12/05 thank you": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens SIM block, asks to call",
+  "tokens_in": 281,
+  "tokens_out": 66
+ },
+ "Dear user, Your Airtel SIM has been closed 12/05. Please call us 12/05 immediately. Your SIM will discontinue within 12/05. Thank you.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens SIM closure, urges call",
+  "tokens_in": 282,
+  "tokens_out": 69
+ },
+ "Dear Customer, Your MTNL Sim XYZ has been suspended. Your sim card will be blocked within 12/05. Call immediately.": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "threatens SIM block, urges immediate call",
+  "tokens_in": 272,
+  "tokens_out": 59
+ },
+ "Dear customer your SIM documents has been pending please call customer care at 12/05 now 0therwise your sim will be disconnect within 24Hrs Thank you": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "Threatens SIM block to prompt call",
+  "tokens_in": 279,
+  "tokens_out": 80
+ },
+ "Hi, we request you to submit your Airtel Xstream ID 7XXXXXX5 Wi-Fi router back. Please call on 12/05 or 12/05weekdays) for arranging doorstep pick up. Rest assured, our representatives follow strict safety and social distancing norms during their visit.": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "suspicious request for device return",
+  "tokens_in": 305,
+  "tokens_out": 84
+ },
+ "Due to the overwhelming response to JioFiber across the country we are experiencing a surge of Orders. We might require some more time to do INSTALLATION of your connection for Order No. N00000FJEINK. Our Jio Service Engineer will visit your premises within 12/05 to complete the INSTALLATION. Thank you for your co-operation.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "service installation update",
+  "tokens_in": 316,
+  "tokens_out": 55
+ },
+ "Our services in your area are restored. If you are still unable to use internet services for your JioFiber Service ID please restart your JioFiber router. Thank you for your patience.": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "service restoration notice",
+  "tokens_in": 283,
+  "tokens_out": 43
+ },
+ "Dear SIM user Your SIM AADHAAR Documents is pending Your service will be stopped within www.abixyxj.com/sqqdr Help call [NUMBER] TEAM VI Thank you.": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "Fake AADHAAR doc threat with link",
+  "tokens_in": 282,
+  "tokens_out": 69
+ },
+ "Congratulations 9717XXXX01 You are qualified for a Rs.XXXX1234 Term Plan Under Pradhan mantri Customer.": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": "fake insurance offer",
+  "tokens_in": 270,
+  "tokens_out": 87
+ },
+ "IRCTC complaint registration SMS to verify your number and Login: MGM4MDY0ZWJJODE0NzJhYjE wNDEyMDVmNzFmOTgwMWY=": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "Verification code from IRCTC",
+  "tokens_in": 285,
+  "tokens_out": 117
+ },
+ "Notification. Dear Consumer Your Electricity power will be disc onnected. 12/05 at 12/05 from UPPCL electricity office because your 12/05 bill was not update. Please immediately contact with our electricity officer Customer Thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of power cut for unpaid bill",
+  "tokens_in": 296,
+  "tokens_out": 60
+ },
+ "Dear Consumer Electricity power will be cut 12/05 9.30pm from electricity office your back 12/05 bill not update contact electricity officer 12/05": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of power cut to force payment",
+  "tokens_in": 280,
+  "tokens_out": 63
+ },
+ "Government giving free Laptop to all the students of Delhi. Register your Number on Gov-Laptop app to get free laptop.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake free laptop offer",
+  "tokens_in": 269,
+  "tokens_out": 50
+ },
+ "Electricity power will be disconnected 12/05 at 12/05 from electricity office. Because your 12/05 bill was not update. Please immediately contact with our electricity": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection for unpaid bill",
+  "tokens_in": 280,
+  "tokens_out": 63
+ },
+ "Congrats 5 Lac Benefits of PM yojana No Documents Already Approved submit your Details Get Now": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake benefit claim requesting details",
+  "tokens_in": 264,
+  "tokens_out": 97
+ },
+ "Your mobile number is Awarded $500,000 USD from UN/ W.H.O For the Relief of C/ www.rhh8yja.com/rxpi Claim Send :Name mobile No, Address & Bank info To(claims@mail.com)": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim request",
+  "tokens_in": 296,
+  "tokens_out": 45
+ },
+ "Bima Yojana! Your Application No-XXXX1234/RW58R747/XXXX1234 Has Been Approved Please Check The Status:-": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "unsolicited approval request",
+  "tokens_in": 275,
+  "tokens_out": 115
+ },
+ "12/05 Bima Yojana! Your Application No- XXXX1234/ RW58R747/XXXX1234 Has Been Approved Please Check The Status:-": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising insurance approval",
+  "tokens_in": 279,
+  "tokens_out": 78
+ },
+ "Thank you for ordering from JioMart your order # 168313480002979826A has been dispatched and will be delivered by Delivery Associate Customer. Please pay Rs. 258 to the delivery agent. To pay via UPI or other modes ask Delivery Associate for details. Your Delivery Confirmation Code is __. Track your order on": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "asks to pay delivery agent directly",
+  "tokens_in": 312,
+  "tokens_out": 71
+ },
+ "Delivery Failed;Click? www.6ap32bb.com/c7iz to redeliver now or item will be return to warehouse headquarter": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "phishing link for fake delivery",
+  "tokens_in": 274,
+  "tokens_out": 53
+ },
+ "Dear Customer , You Have Got A Gift From FLIPKART Online Marketing Organized A Lucky Draw Contest After Registration You Can Take Car ( TATA SAFARI ) Or Money ( Rs. XXXX1234 ) As Your Choice. Contact Us - [NUMBER] , 12/05 , [NUMBER] Click Here - www.7w8ahr8.com/8nip": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize lottery request",
+  "tokens_in": 319,
+  "tokens_out": 52
+ },
+ "Your 17 Laptop Bac.. order Customer is Cancelled per request. Raise issue at www.r7f3z42.com/vkkm": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "Suspicious link for order issue",
+  "tokens_in": 273,
+  "tokens_out": 67
+ },
+ "Your 17\" Laptop Bac.. order Customer is Cancelled per request. Raise issue at www.9icdryq.com/hpvx -Shadowfax": {
+  "label": "scam",
+  "scam_type": "delivery",
+  "reason": "Suspicious link, fake order cancellation",
+  "tokens_in": 276,
+  "tokens_out": 64
+ },
+ "Congratulations Your product order From AMAZON Results Are Out And selected For Name Of Winter Lucky Draw Winner. You Have Two Options www.he6ukn9.com/sh3whindra XUV 500 www.9dr447b.com/jdg9 is of XXXX1234/ The charge of Registration Service Rs 6500/ for More Details Contact AMAZON HELPLINE- [NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize lottery link",
+  "tokens_in": 321,
+  "tokens_out": 61
+ },
+ "Congratulation you are winner of Delhi company online shopping you won 1st prize Tata nexon car or amount RS 6,90,000/- plz you have pay government services tax RS 6900) in state bank of Delhi date 12/05 deposit details helpline number [NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize requiring payment",
+  "tokens_in": 307,
+  "tokens_out": 53
+ },
+ "Congratulation you are the winner of PaytmMall 9th Anniverssary 2019 offer online shopping Company received the 1st prize (swift car zxi)which cost is Rs:7,80000. The charge of you Registration service charge only 7800 This is more for details contact at 24X7 Helpline No-XXXX1234": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize, asks for registration fee",
+  "tokens_in": 321,
+  "tokens_out": 59
+ },
+ "Dear customer congratulation you are lucky winner in my Delhi company, your coupon number -1102 your first prize Mahindra XUV 500 four wheeler car marketing amount - 14,80, 000.00 office contact number- 12/05 registration fee - 8500 toll 12/05": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim with fee",
+  "tokens_in": 308,
+  "tokens_out": 47
+ },
+ "Hi, our company is Urgently Hiring Candidates for Home Base Data Entry Job, Salary Up-to 22,500/- Per month, For Details call or WhatsApp: Shivani- [NUMBER]": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "unsolicited hiring offer, asks to call",
+  "tokens_in": 286,
+  "tokens_out": 54
+ },
+ "Dear customer your electricity will be dis-connected 12/05 10:30pm 12/05 bill not update please call electricity customer care 12/05 Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection to force payment",
+  "tokens_in": 280,
+  "tokens_out": 62
+ },
+ "Dear customer your Electricity will be disconnected 12/05 09:30pm 12/05 bill not update Please Call XXXX1234 ElectriCity Customer Care": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of disconnection, fake call request",
+  "tokens_in": 278,
+  "tokens_out": 69
+ },
+ "urgently recruiting part-time/ full-time employees, and now cooperates with major e-commerce platforms, earning 1000/28000RS per day, Customer t miss the opportunity to make money, join the consultation and click. Whatsapp:[NUMBER] wa.me/u7m5qi": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "job recruitment scam",
+  "tokens_in": 301,
+  "tokens_out": 49
+ },
+ "Dear Consumer Your Electricity power will be disconnected. 12/05 at 12/05 from electricity office. because your 12/05 bill was not update. Please immediately contact with our electricity officer call Customer Thank you.": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of disconnection, urges contact",
+  "tokens_in": 290,
+  "tokens_out": 63
+ },
+ "Dear customer your electricity power will be disconnect 12/05 at 9:25PM from electricity office. Because your 12/05 bill was not update so please call immediately 12/05 Thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of disconnection for unpaid bill",
+  "tokens_in": 287,
+  "tokens_out": 59
+ },
+ "My name is Mrs. Customer I want to transfer$3.5m Dollars to you for charity work in your country Delhi contact for more details: Email: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "charity fraud solicitation",
+  "tokens_in": 280,
+  "tokens_out": 50
+ },
+ "Dear cüstomer your Electricìty will be dis-connected 12/05 9.30pm 12/05 bll not update Please Call Electricity Customer Caré 12/05": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "Threat of electricity disconnection to force payment",
+  "tokens_in": 284,
+  "tokens_out": 62
+ },
+ "DEAR WINNER,YOUR WHATS-APP NO HAS WON RS. 2 CRORE 75 LAKH IN THE WHATSAPP GLOBAL AWARD 12/05. FOR CLAIM,SEND NAME:AD:MOB NO:AGE:JOB:TO:": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim request",
+  "tokens_in": 298,
+  "tokens_out": 53
+ },
+ "['Congrats, You have won up to Rs.1000 cashback. Simply open your Paytm App to avail. Click www.dntwcfy.com/pjj8 . T&C', 'Congrats, You are awarded up to Rs.1000 assured cashback. Simply open your Paytm App to avail. Click www.jump59m.com/gzga . T&C']": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake cashback link",
+  "tokens_in": 320,
+  "tokens_out": 82
+ },
+ "YOUR MOBILE NO HAS GOT YOU 3CRORE 8LAKH RUPEES FROM COCA-COLA COMPANY Delhi. TO RECEIVE SEND YOUR NAME AGE GENDER MOBILE NUMBER ADDRESS": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim request personal info",
+  "tokens_in": 282,
+  "tokens_out": 53
+ },
+ "Congratulations for Online shopping Amazon Company L.T.D.Bumper Dhamaka Lucky Draw Contest Happen and you won 1st prize Tata nexon car and market price 5,85,000 winner lucky Coupon No.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 289,
+  "tokens_out": 50
+ },
+ "Dear Consumer Your Electricity power Disconnected 12/05 at 12/05 Call Electricity office because your 12/05 bill not updated please imediately Contact With Electricity office 12/05 thank you": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of disconnection, asks to contact",
+  "tokens_in": 286,
+  "tokens_out": 64
+ },
+ "Paid Rs 80.0 toll for UP80DW3458 at Customer. TxnId: XXXX1234. Updated Paytm Bal: Toll Wallet- Rs 70": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "transaction confirmation",
+  "tokens_in": 280,
+  "tokens_out": 56
+ },
+ "Your health card XXX6109 for Rs 5 lakh to 1 crore is approved. Register now to check status": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize offer",
+  "tokens_in": 268,
+  "tokens_out": 82
+ },
+ "Dear consumer your electricity power will be disconected 12/05 11:30pm your 12/05 bill was not updated please contact immediately 12/05 thanks": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "threat of power cut for unpaid bill",
+  "tokens_in": 281,
+  "tokens_out": 62
+ },
+ "Congratulation! Nykaa Fashion Private Limited, You've Won PtmCashback reward Rs.496, Click Now and Withdraw it.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim with withdrawal link",
+  "tokens_in": 272,
+  "tokens_out": 60
+ },
+ "Dear customer you won 1st prize from. Delhi Pvt/ www.6p4n6qf.com/atw7INE SHOPPING TV show your Prize is (TATA SAFARI )&Market value RS,12,80000/- so pay only Registration servicestax of Rs,6600/-": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim demanding payment",
+  "tokens_in": 309,
+  "tokens_out": 51
+ },
+ "Congratulations Dear Customer You Have Won The Prize Of XXXX1234/- By KBC JIO Department Please Collect Your Prize Urgently By Follow The Company's Rule's and Regulations Lucky Draw Holder Name Amitabh www.vtwjpup.com/xqqaCustomer Ambani Customer": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim with suspicious link",
+  "tokens_in": 297,
+  "tokens_out": 52
+ },
+ "CONGRATULATION!! YOUR WHATS-APP NO HAS WON RS. 2 CRORE 75 LAKH IN THE WHATSAPP GLOBAL 12/05. FOR CLAIM, SEND NAME: ADD MOBILE NO: JOB: AGE: TO:": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim request",
+  "tokens_in": 295,
+  "tokens_out": 50
+ },
+ "UR MOBILE NUMBER WON 3.65CRORES RUPEES N CAR FRM BMW CAR FOR CLAIM SEND NAME:AGE:MOBILE NUMBER:SEX:OCCUPATION:ADDRESS TO THIS Customer": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim request",
+  "tokens_in": 286,
+  "tokens_out": 50
+ },
+ "Dear, you have been invited to join the (stocks, cryptocurrency) discussion group. 🌿 12/05 profit sharing plan. 🔥 Click the link to join the group chat": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": "invites to profit sharing, likely fraudulent",
+  "tokens_in": 282,
+  "tokens_out": 65
+ },
+ "Congratulations, Win Real Money by Playing Rummy online XXXX1234 Welcome Bonus Win Real Cash Withdraw Directly to Your Bank": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertises gaming bonus",
+  "tokens_in": 269,
+  "tokens_out": 61
+ },
+ "Hello [redacted] Transaction successfully done of Rs.99860/- into Your Rummy Account on 12/05. Withdraw it now.": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "Urgent withdrawal request, likely phishing",
+  "tokens_in": 274,
+  "tokens_out": 93
+ },
+ "YOUR MOBILE NO HAS WON 12/05 FROM COCA-COLA COMPANY Delhi. TO RECEIVE SEND YOUR NAME, AGE, SEX, MOBILE NUMBER, ADDRESS TO:": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "asks personal info for fake prize",
+  "tokens_in": 278,
+  "tokens_out": 100
+ },
+ "Dear customer Flipkart dhamaka offer Your name to open the lucky draw. 1 Mahindra XUV500Car 2 nd is Payment (XXXX1234) The charge of registration service payment =4500 contact us:MD=[NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize, asks payment",
+  "tokens_in": 294,
+  "tokens_out": 63
+ },
+ "Follow the above steps to recharge 550 rupees tell me after the recharge is complete I will teach you to activate the device and immediately get 1113.75 rupees and I will teach you to withdraw cash. After activating the device I will teach you to earn at least 5000+ rupees per day and you can withdraw money anytime": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "promises earnings after recharge",
+  "tokens_in": 315,
+  "tokens_out": 67
+ },
+ "Congrats!You have received rs 15 Paytm Cash. Use code CK6CPGPCZDCE at www.n8e59z4.com/g9r8 to redeem. Send 2 more codes to get a chance to win Rs. 1 lakh Paytm Cash.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake cash reward link",
+  "tokens_in": 302,
+  "tokens_out": 61
+ },
+ "Hi XXXXX Transaction Successfully done of Customer to your Rummy account on date 15 Feb Withdraw it now.": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "Unsolicited transaction request, likely phishing",
+  "tokens_in": 266,
+  "tokens_out": 112
+ },
+ "Congratulations Dear Customer You Have Won The Prize Of 25000/— By KBC JIO Department Please Collect Your Prize Urgently By Follow The Company Rule's and Regulations.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim urging immediate action",
+  "tokens_in": 281,
+  "tokens_out": 53
+ },
+ "Your mobile number has won 450,000 and iPhone 12 in the ICC Cricket 2022 Kindly send your name,phone number,address to this email: claims@mail.com": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize request",
+  "tokens_in": 281,
+  "tokens_out": 41
+ },
+ "Now our company offer online part-time job that only needs to watch the YouTube video about 10-20 seconds give a LIKE SUBSCRIBE the YOUTUBE . Each YouTube is 50rs and this is just a task for new hires. After you become a regular employee you can earn at least 2000 to 30000 Rupees a day using mobile devices in your free time.": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "offers paid YouTube tasks, typical job scam",
+  "tokens_in": 324,
+  "tokens_out": 52
+ },
+ "Hi XXXX1234 Transaction Successfully done of Rs 88750/- to Your Rummy A/C XXXXX92206. Withdraw it Now": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "transaction alert, no suspicious request",
+  "tokens_in": 271,
+  "tokens_out": 67
+ },
+ "You Have Won The Prize Of 12/05 By KBC Department Please Collect Your Prize Urgent Follow The Company Rules And Regulations.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 272,
+  "tokens_out": 49
+ },
+ "Congratulation you have become a winner in the 1st prize by Meesho company. this valid for 12/05. please contact Delhi T&C Apply": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 279,
+  "tokens_out": 50
+ },
+ "Dear friend, I will sincerely invite you to join the financial insider discussion group. This group will post 12/05 trading signals and teach you how to make money in the market. By joining this group (stocks and cryptocurrencies), you will get free insider research that will bring you a daily profit of 5,000-8,000 US dollars, and share the most popular global news information in the market. Joining this group has a chance to win a cash bonus of 5,000 US dollars. If you want to know more, please reply \"1\" and click the \"link\" below to join the group 👇": {
+  "label": "scam",
+  "scam_type": "investment",
+  "reason": "offers unrealistic profits, asks to join via link",
+  "tokens_in": 372,
+  "tokens_out": 58
+ },
+ "Dear Customer You Have Got A Gift From Meesho Online Marketing Organized A Lucky Draw Contest After Registration You Can Take Car ( TATA SAFARI ) Or Money ( Rs. XXXX1234 ) As Your Choice. Contact 12/05": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake lucky draw offering car/money",
+  "tokens_in": 293,
+  "tokens_out": 69
+ },
+ "iApp-Cricket madness ab aapko jita sakti hai bada cash Fun88 par match results predict karke jeeto real cash For special offers VISIT h,XXXX1234,12/05": {
+  "label": "promo",
+  "scam_type": "",
+  "reason": "advertising gambling contest",
+  "tokens_in": 288,
+  "tokens_out": 63
+ },
+ "प्रिय ग्राहक, Covid-19 के इस कठिन समय पर आपका स्वास्थ्य एवं Customer सुरक्षा Customer लिए सर्वोपरि है। अतः आपसे अनुरोध करते हैं कि अपने Customer बिल का भुगतान ऑनलाइन करें। भुगतान करने के लिए क्लिक करें। www.es7gisk.com/bff7": {
+  "label": "scam",
+  "scam_type": "bill",
+  "reason": "asks to pay bill via suspicious link",
+  "tokens_in": 301,
+  "tokens_out": 58
+ },
+ "Bharat ki No.1 company dwara Apne ghar plot khet me 4g tower lagwaye. 50000/ kiraya 80 Lakh Advance + 1 Nokri+bike Call [NUMBER]": {
+  "label": "scam",
+  "scam_type": "job",
+  "reason": "offers money/job for land, likely fraudulent",
+  "tokens_in": 289,
+  "tokens_out": 161
+ },
+ "CONGRATULATION HOMESHOP 18 SE PRODUCTS ORDER KIYA THA LUCKY DRAW CONTEST KIYA GAYA HAI JISME 1st PRIZE TATA SAFARI JITE HAI WINNER CERTIFICATE AND COMPANY CREDIT CARD REGISTRATION CHARGE:-25800 Customer (Delhi": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "asks payment for prize claim",
+  "tokens_in": 307,
+  "tokens_out": 76
+ },
+ "airtelकी ओर से आप जीत चुके 3लाख 20.000हजार Customer इनाम कॉल करें[NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 271,
+  "tokens_out": 57
+ },
+ "Congratulations! lucky winner 25 lakh rupees KBC You have won the prize of 25,00,000/- INR by KBC. This is due to your whatsapp usage. Please collect your prize urgently by follow the company rules and regulation. For more information about the lottery contact us. 25 lakh winner आम हजारों में से सबसे भाग्यशाली उपयोगकर्ताओं को 25,00,000/- की बधाई.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 333,
+  "tokens_out": 50
+ },
+ "प्रधान मंत्री लोन योजना 1 से 50 लाख आधार कार्ड लोन 1% ब्याज 12/05": {
+  "label": "scam",
+  "scam_type": "loan",
+  "reason": "offers loan with unrealistic terms",
+  "tokens_in": 269,
+  "tokens_out": 53
+ },
+ "Customer इस कठिन परिस्थिति में दे रहा है सभी भारतीय यूजर को ₹498 रुपयों का फ्री रिचार्ज. तो अभी नीचे दी गई लिंक पर क्लिक करके अपना फ्री रिचार्ज प्राप्त करें": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "unsolicited free recharge link",
+  "tokens_in": 289,
+  "tokens_out": 113
+ },
+ "Customer में Customer नंबर लकी बेजेता पाया है इसलिए आपको इनाम में 5 लाख रु. साथ में 150cc Pulsar की जा रही है लेने के लिए कॉल करें [NUMBER]": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim urging call",
+  "tokens_in": 285,
+  "tokens_out": 51
+ },
+ "Welcome to Customer and helping now 12/05 Customer ki taraf se Customer Rashi 50000 rupaye ka check Customer payment Customer photo Aadhar card address proof account number Customer turant call kariye": {
+  "label": "scam",
+  "scam_type": "kyc",
+  "reason": "asks for personal ID and call",
+  "tokens_in": 286,
+  "tokens_out": 84
+ },
+ "Congratulations Dear customer you have won the prize of 25,00,000 lac's by K.B.C & WhatsApp and IMO. Customer wadhai ho ky Ap nay 25,00,000 lac's ka lottery Customer K.B.C company Mein All Delhi sim card lucky draw offer karwaya hai Customer number select hoya hai lottery amount cash karny k liye supervisor Customer say contact karo Customer ka prize apko Customer hi Cash karway gayein supervisor Customer ka Delhi contact number hai. XXXX1234. Aap yah number apni WhatsApp mein save karke WhatsApp call lagaen.": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake lottery win request",
+  "tokens_in": 370,
+  "tokens_out": 45
+ },
+ "आपके बैंक/एनबीएफसी/ई-वालेट द्वारा 30 दिनों के भीतर शिकायत का निपटान नहीं किया गया/प्राप्त जवाब से आप संतुष्ट नहीं हैं? आरबीआई के लोकपाल को www.abevps6.com/ehwa पर संपर्क करें I -RBI": {
+  "label": "scam",
+  "scam_type": "other",
+  "reason": "phishing link impersonating RBI",
+  "tokens_in": 308,
+  "tokens_out": 82
+ },
+ "आपके द्वारा उचित मूल्य दुकान कोड क्र. XXXX1234 से माह 12/05 का NFSA अंतर्गत गेहूँ 8.0 चावल 12.0 नमक 1.0 शकर 0 किलो केरोसिन 1.0 लीटर निर्धारित दर पर तथा PMGKAY का गेहूँ 8.0 चावल 12.0 किलो न:शुल्क प्रदान किया। सामग्री प्राप्त न होने/कम प्राप्त होने पर सीएम हेल्पलाइन नंबर 181 पर शिकायत दर्ज कराएँ! द्वारा खाद्य Delhi": {
+  "label": "normal",
+  "scam_type": "",
+  "reason": "government food distribution notice",
+  "tokens_in": 358,
+  "tokens_out": 58
+ },
+ "airtelकी ओर से आप जीत चुके 3लाख 20.000हजार का ईनाम कॉल करें XXXX1234": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "fake prize claim",
+  "tokens_in": 271,
+  "tokens_out": 49
+ },
+ "क्या आप अपना पेटीएम पासवर्ड भूल गए हैं? SMS पर पासवर्ड रीसेट लिंक प्राप्त करने के लिए [NUMBER] पर कॉल करें और 1 दबाएं। अधिक जानकारी के लिए इस Customer को": {
+  "label": "scam",
+  "scam_type": "account_block",
+  "reason": "asks to call for password reset link",
+  "tokens_in": 290,
+  "tokens_out": 79
+ },
+ "aapke liye good news Customer is number pe KBC Kaun Banega Maha Crorepati ki Janab se Aapke is number pe 25 lakh rupay ka lottery Customer is number par WhatsApp se call Customer": {
+  "label": "scam",
+  "scam_type": "prize",
+  "reason": "Lottery prize claim, likely scam",
+  "tokens_in": 292,
+  "tokens_out": 60
  }
 }
