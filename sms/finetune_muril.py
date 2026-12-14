@@ -10,7 +10,10 @@
 # One model predicts 11 classes at once: normal, promo, and scam_<type> for the 9 scam
 # types. From that we get both answers: scam / promo / normal, and which kind of scam.
 
-import os, json, random, time
+import os
+import json
+import random
+import time
 import numpy as np
 import pandas as pd
 import torch
