@@ -25,7 +25,7 @@ flowchart LR
 |---|---|---|
 | Transaction fraud (XGBoost) | PaySim PR-AUC 0.994 (after removing leakage that gave 1.000) | **IEEE-CIS card payments: PR-AUC 0.548** on later months (a random split would report 0.832) |
 | Scam SMS | 61 written messages: macro-F1 0.941 | **418 real SMS: v1 0.566 (35% of scams caught) → v2 + LLM confirm 0.772 (94% caught, false alarms halved)** |
-| Laundering detection | AMLworld: PR-AUC 0.051 → **0.468** with 26 graph features | **Elliptic Bitcoin: XGBoost F1 0.756 vs GraphSAGE 0.616 ± 0.014**; all models fall to ~0.02 after a dark-market shutdown |
+| Laundering detection | AMLworld: PR-AUC 0.051 → **0.468** with 26 graph features (an end-to-end GNN: 0.018) | **Elliptic Bitcoin (5 seeds): XGBoost F1 0.765 ± 0.009 vs GraphSAGE 0.616 ± 0.012**; all models fall to ~0.02–0.05 after a dark-market shutdown |
 | Case decisions (472 cases) | rule 83.1% | **decision model on the agent's findings: 89.4%** (McNemar p = 4e-5); innocent rings 7/9 vs 0/9 |
 
 **What the real data taught**
@@ -210,7 +210,7 @@ PaySim has almost no network: only 1,776 of 2.77M senders ever send twice, and n
 
 Graph features raise PR-AUC 9× (0.051 → 0.468). The second round added who the money goes to in the last 24h (distinct counterparties), time since the account last sent, and how unusual the amount and payment format are for that account. Of the top 500 alerts, 347 are real laundering.
 
-Recall by pattern, transaction-only → with graph: fan-out 0.31 → 0.85, scatter-gather 0.33 → 0.78, gather-scatter 0.20 → 0.73, fan-in 0.35 → 0.67, cycle 0.31 → 0.64, bipartite 0.23 → 0.55. Laundering transfers that the dataset doesn't assign to any pattern stay hard (0.04): they look like normal payments. For context, published graph neural networks reach F1 ≈ 0.6–0.7 on this dataset; a GNN is the natural next step.
+Recall by pattern, transaction-only → with graph: fan-out 0.31 → 0.85, scatter-gather 0.33 → 0.78, gather-scatter 0.20 → 0.73, fan-in 0.35 → 0.67, cycle 0.31 → 0.64, bipartite 0.23 → 0.55. Laundering transfers that the dataset doesn't assign to any pattern stay hard (0.04): they look like normal payments. For context, published graph neural networks reach F1 ≈ 0.6–0.7 on this dataset, but only with extra machinery (reverse message passing, ego IDs, port numbers). A plain end-to-end GNN did not get close: see *GNN vs hand-built graph features* below.
 
 ### From alerts to cases (`graph/find_rings.py`)
 An analyst can't work hundreds of separate alerts. The flagged transfers are joined into a graph and each connected group of accounts becomes one case.
@@ -299,7 +299,7 @@ currency, which may be a habit of the simulator. The live API shows each case's 
 
 **Larger agent evaluation (`eval_v3.py`, `compare_models.py`):** 72 stratified cases with Wilson 95% intervals, a
 paired McNemar test and a model comparison, through a provider layer for Groq and AWS Bedrock (OpenAI-compatible
-endpoint for gpt-oss, Converse API with tool-call translation for Claude). Pending: Bedrock access for the account.
+endpoint for gpt-oss, Converse API with tool-call translation for Claude). Bedrock access confirmed; the 72-case run is in progress.
 
 ### Run Phase 4
 ```bash
@@ -351,18 +351,50 @@ Every split is by time.
 | + card-holder history and time features (past only) | 0.546 | 0.904 | 0.655 | 0.450 |
 | same model, random split (optimistic) | 0.832 | 0.969 | 0.846 | 0.729 |
 
-**Elliptic** (203,769 real Bitcoin transactions; train steps 1–29, threshold 30–34, test 35–49)
+A random split overstates PR-AUC by 0.28. A threshold chosen only on cost ($3 to review an alert vs the fraud amount)
+flags 22% of all payments at 13% precision: no fraud team could staff that. So the threshold is set by **alert budget**,
+the share of payments the team can review (threshold picked on the validation months, measured on the test months):
+
+| Payments sent for review | Frauds caught | Fraud amount caught | Precision |
+|---|---|---|---|
+| 0.5% | 11.7% | 6.7% | 0.94 |
+| 1% | 22.3% | 13.4% | 0.92 |
+| **2%** | **39.8%** | **30.6%** | **0.75** |
+| 5% | 60.9% | 59.6% | 0.37 |
+
+At a 2% budget the model catches 40% of frauds and 3 of every 4 alerts are real.
+
+**Elliptic** (203,769 real Bitcoin transactions; train steps 1–29, threshold 30–34, test 35–49; every row 5 seeds, mean ± std)
 
 | | PR-AUC | Illicit F1 | F1 steps 35–42 | F1 after the dark-market shutdown (43–49) |
 |---|---|---|---|---|
-| **XGBoost, transaction features** (1 run; 5-seed rerun in the notebook) | **0.779** | **0.756** | 0.845 | 0.019 |
-| XGBoost, all features (1 run) | 0.775 | 0.556 | 0.701 | 0.014 |
-| GraphSAGE, all features (5 seeds) | 0.586 ± 0.025 | 0.616 ± 0.014 | 0.627 | 0.032 |
-| XGBoost + GraphSAGE embeddings | 0.611 ± 0.034 | 0.600 ± 0.019 | 0.608 | 0.034 |
+| **XGBoost, transaction features** | **0.780 ± 0.001** | **0.765 ± 0.009** | 0.849 | 0.025 |
+| XGBoost, all features | 0.782 ± 0.006 | 0.632 ± 0.049 | 0.759 | 0.016 |
+| GraphSAGE, transaction features | 0.489 ± 0.018 | 0.504 ± 0.030 | 0.502 | 0.037 |
+| GraphSAGE, all features | 0.582 ± 0.025 | 0.616 ± 0.012 | 0.629 | 0.049 |
+| XGBoost + GraphSAGE embeddings | 0.609 ± 0.018 | 0.611 ± 0.017 | 0.638 | 0.037 |
+
+The GNN loses to XGBoost here, as in the original Elliptic paper, and the gap holds across seeds. Every model collapses
+after a dark market shut down at step 43: the illicit behaviour changed, which is why the project monitors drift.
 
 ![Elliptic F1 by time step](reports/fraudshield_real_results/elliptic_f1_by_step.png)
 
-A GNN for AMLworld itself (GINE edge classifier, same split as the 0.468 XGBoost) is in `kaggle/fraudshield_aml_gnn.ipynb`.
+**GNN vs hand-built graph features on AMLworld** (`kaggle/fraudshield_aml_gnn.ipynb`; same split as the 0.468 XGBoost:
+test 9–10 Sep, 862,792 transfers, 956 laundering, i.e. 0.11%)
+
+| | PR-AUC | F1 | Precision in top 500 |
+|---|---|---|---|
+| XGBoost, transaction features only | 0.051 | 0.109 | 0.158 |
+| **XGBoost + 26 hand-built graph features (past only)** | **0.468** | **0.472** | **0.694** |
+| GNN (2 GINE layers, learns its own account features; 3 seeds) | 0.018 ± 0.000 | 0.046 ± 0.009 | 0.057 ± 0.012 |
+
+The GNN passes messages along 6.5 M transfer edges with amount, currency, format and time as edge features, scoring each
+transfer from its two accounts' embeddings; every split is scored on a 6-day window so train and test graphs look alike.
+It is about 16× better than random on PR-AUC but 26× worse than the hand-built features, and no laundering pattern gets
+above 12% recall. Published AMLworld GNNs close this gap with reverse message passing, ego IDs and port numbers; the
+features here already encode that structure (fan-in/out counts, pass-through ratios, cycle hints). Engineering note: the
+first run ran out of GPU memory on the 16 GB T4; gradient checkpointing and keeping graphs off the GPU until used fixed it.
+
 
 ## Production engineering
 - **CI** (`.github/workflows/ci.yml`): ruff, 22 tests on a 1.8 MB fixture database with a fake LLM, Docker build and smoke test.
@@ -388,7 +420,7 @@ python explain.py           # 5. SHAP -> reports/
 
 ## Roadmap
 1. ✅ Transaction fraud model with leakage check and SHAP; ✅ checked on real card data (IEEE-CIS)
-2. ✅ Scam SMS detector, MuRIL + LLM cascade; ✅ real-SMS test set; ✅ v2 with real scam reports. Next: real genuine Indian SMS in training (v3)
-3. ✅ Money-laundering rings with graph features and cases; ✅ GraphSAGE vs XGBoost on real Bitcoin data (Elliptic). Next: run the AMLworld GNN notebook
-4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%). Next: 72-case model comparison (waiting for Bedrock access)
+2. ✅ Scam SMS detector, MuRIL + LLM cascade; ✅ real-SMS test set; ✅ v2 with real scam reports, live on the demo. Next: real genuine Indian SMS in training (v3)
+3. ✅ Money-laundering rings with graph features and cases; ✅ GraphSAGE vs XGBoost on real Bitcoin data (Elliptic, 5 seeds); ✅ end-to-end GNN on AMLworld (hand-built features win). Next: reverse message passing and ego IDs for the GNN
+4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%). In progress: 72-case comparison on AWS Bedrock
 5. ✅ Live API and demo with fallbacks, interview mode, metrics; ✅ CI, Docker, drift and load tests
