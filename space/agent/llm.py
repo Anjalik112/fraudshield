@@ -248,12 +248,24 @@ def _wait_hint(text):
 
 
 def parse_json(text):
-    """JSON from a model answer, tolerating ```json fences or text around it."""
+    """The first JSON object in a model answer, tolerating ```json fences, text around it, and a stray extra "{"
+    before it (Bedrock's gpt-oss in JSON mode sometimes answers '{\n{ "case_id": ... }')."""
     text = (text or "").strip()
     if "```" in text:
         text = text.split("```")[1].removeprefix("json")
-    start, end = text.find("{"), text.rfind("}")
-    return json.loads(text[start:end + 1])
+    decoder = json.JSONDecoder()
+    first_error = None
+    for i, ch in enumerate(text):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = decoder.raw_decode(text, i)
+        except ValueError as e:
+            first_error = first_error or e
+            continue
+        if isinstance(obj, dict):
+            return obj
+    raise first_error or ValueError("no JSON object in the answer")
 
 
 if __name__ == "__main__":
