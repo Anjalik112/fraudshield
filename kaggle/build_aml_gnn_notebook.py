@@ -20,9 +20,13 @@ XGBoost with 26 hand-built graph features scored **PR-AUC 0.468, F1 0.472** on t
 the transfer's amount, currency, format and time as edge features), then a small network scores each transfer from
 [sender embedding, receiver embedding, transfer features]. No account has hand-made features: only what the graph shows.
 
-**One honest difference:** the hand-built XGBoost features use only *earlier* transfers. A GNN on day *d* sees the
-whole graph of the split it is scoring (labels hidden), as in the published AMLworld GNN baselines (Altman et al., 2023;
-Egressy et al., 2024). So on test days it sees other test-day transfers, never their labels.
+**One honest difference:** the hand-built XGBoost features use only *earlier* transfers. The GNN scores each split on
+a 6-day window of transfers ending on that split's last day (labels hidden), as in the published AMLworld GNN baselines
+(Altman et al., 2023; Egressy et al., 2024). So on test days it sees other test-day transfers, never their labels.
+
+**Why a fixed 6-day window:** the GNN adds up each account's transfers. If training used 6 days but testing used all 10,
+every account would look busier at test time than anything the model was trained on. Equal windows keep train,
+validation and test graphs alike (and the largest graph small enough for a 16 GB T4).
 """)
 
 code("""
@@ -117,29 +121,40 @@ class EdgeGNN(nn.Module):
     def score(self, x, s, t, ea_raw):
         return self.head(torch.cat([x[s], x[t], ea_raw], 1)).squeeze(-1)
 
-def graph_upto(split_names):
-    # the transfers visible when scoring a split: everything up to and including it, as directed edges plus reversed copies
-    m = np.isin(d.split.values, split_names)
+WINDOW = 6   # days of transfers in every graph (train = days 1-6, so valid and test graphs get the same length)
+
+def graph_window(last_day, n_days=WINDOW):
+    # the transfers visible when scoring a split: the n_days up to and including its last day, as directed edges plus
+    # reversed copies. Kept in CPU memory; moved to the GPU only while that split is used.
+    m = (d.day.values <= last_day) & (d.day.values > last_day - n_days)
     s, t, e = s_idx[m], d_idx[m], E[m]
-    ei = torch.tensor(np.vstack([np.r_[s, t], np.r_[t, s]]), dtype=torch.long, device=DEV)
+    ei = torch.tensor(np.vstack([np.r_[s, t], np.r_[t, s]]), dtype=torch.long)
     rev = np.r_[np.zeros(len(s)), np.ones(len(s))][:, None]
-    ea = torch.tensor(np.hstack([np.vstack([e, e]), rev]), dtype=torch.float32, device=DEV)
+    ea = torch.tensor(np.hstack([np.vstack([e, e]), rev]), dtype=torch.float32)
     return ei, ea
 
-G = {'train': graph_upto(['train']), 'valid': graph_upto(['train', 'valid']), 'test': graph_upto(['train', 'valid', 'test'])}
+last_day = {k: int(d.day[d.split == k].max()) for k in ('train', 'valid', 'test')}
+G = {k: graph_window(v) for k, v in last_day.items()}
 idx = {k: np.where(d.split.values == k)[0] for k in ('train', 'valid', 'test')}
 Et = torch.tensor(E, device=DEV)
-print({k: int(v[0].shape[1]) for k, v in G.items()}, 'message edges')
+print({k: int(v[0].shape[1]) for k, v in G.items()}, f'message edges ({WINDOW}-day windows ending on days', last_day, ')')
 """)
 
 code("""
-def predict(model, split):
+def on_gpu(split):
+    return tuple(t.to(DEV, non_blocking=True) for t in G[split])
+
+def predict(model, split, g=None):
     model.eval()
     with torch.no_grad():
-        x = model.embed(len(nodes), *G[split])
+        g = g or on_gpu(split)
+        x = model.embed(len(nodes), *g)
+        del g
         out = []
         for c in np.array_split(idx[split], max(1, len(idx[split]) // 500_000)):
             out.append(torch.sigmoid(model.score(x, torch.tensor(s_idx[c], device=DEV), torch.tensor(d_idx[c], device=DEV), Et[c])).cpu().numpy())
+        del x
+    torch.cuda.empty_cache()
     return np.concatenate(out)
 
 HIDDEN = 64   # halves automatically (64 -> 32 -> 16) if the T4 runs out of memory
@@ -164,9 +179,10 @@ def _train_one(seed, epochs, neg_per_step):
     opt = torch.optim.Adam(model.parameters(), lr=3e-3, weight_decay=1e-5)
     tr = idx['train']; pos = tr[y[tr] == 1]; neg = tr[y[tr] == 0]
     best, best_state, wait = -1, None, 0
+    g_tr = on_gpu('train')                                       # the training graph stays on the GPU while training
     for ep in range(epochs):
         model.train(); opt.zero_grad()
-        x = model.embed(len(nodes), *G['train'])
+        x = model.embed(len(nodes), *g_tr)
         k = min(neg_per_step, len(neg))
         b = np.r_[pos, np.random.choice(neg, k, replace=False)]   # all laundering + a fresh sample of normal transfers
         logits = model.score(x, torch.tensor(s_idx[b], device=DEV), torch.tensor(d_idx[b], device=DEV), Et[b])
