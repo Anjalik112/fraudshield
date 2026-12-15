@@ -24,9 +24,11 @@ The first model scored PR-AUC 1.000 by reading simulator balance columns (leakag
 "hours since the receiver's last payment" shifts hard (PSI 2.9: median gap 18 h → 233 h) because the simulator's
 normal traffic thins out at the end. The last day (272 rows) is 100% fraud, a simulator artefact.
 **Real data:** the same approach on IEEE-CIS (real card payments, later months) gives PR-AUC 0.548, and a random
-split would have reported 0.832. **Not for:** real UPI or card traffic without retraining on it.
+split would have reported 0.832. **Operating point:** set by alert budget, not cost alone (a cost-only threshold flags
+22% of payments). Reviewing 2% of payments catches 40% of frauds (31% of the fraud amount) at precision 0.75; 1% catches
+22% at 0.92. **Not for:** real UPI or card traffic without retraining on it.
 
-## 2. Scam SMS: MuRIL fine-tuned + LLM confirmation (`askulkarni/muril-scam-sms`, v2 in `models/muril-scam-sms-v2`)
+## 2. Scam SMS: MuRIL fine-tuned + LLM confirmation (v1 `askulkarni/muril-scam-sms`; v2 `askulkarni/muril-scam-sms-v2`, live on the demo)
 
 | | |
 |---|---|
@@ -60,6 +62,9 @@ messages in its training are scams; real genuine Indian SMS are the next trainin
 | Features | 21 transaction + 26 graph features, each computed only from earlier transfers |
 | Result | PR-AUC 0.468 (0.051 without graph features), F1 0.472, 347 of the top 500 alerts real |
 
+**Compared with a GNN:** a 2-layer GINE edge classifier that learns its own account features from the transfer graph
+(same split, 3 seeds) reached PR-AUC 0.018 ± 0.000, F1 0.046: the hand-built graph features win by a wide margin.
+On real Bitcoin data (Elliptic, 5 seeds) XGBoost also beats GraphSAGE (F1 0.765 vs 0.616).
 **Known limits.** Synthetic data. Laundering that belongs to no pattern stays nearly invisible (recall 0.04).
 **Not for:** standalone filing decisions; it produces alerts for cases (`graph/find_rings.py`).
 
