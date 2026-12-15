@@ -5,7 +5,7 @@
 | PaySim | Synthetic (simulated from real mobile-money logs) | 6.36M transactions, 2.77M TRANSFER + CASH_OUT | fraud flag | Transaction model | Kaggle `ealaxi/paysim1` |
 | IEEE-CIS (Vesta) | **Real** card-not-present e-commerce | 590,540 transactions | chargebacks | Transaction model on real data | Kaggle competition `ieee-fraud-detection` (rules must be accepted) |
 | IBM AMLworld HI-Small | Synthetic | 5.08M transfers, 515k accounts | laundering + pattern | Graph model, cases, agent | Kaggle (IBM) |
-| Elliptic | **Real** Bitcoin transactions | 203,769 nodes, 234,355 edges | illicit / licit / unknown (77% unknown) | GNN vs XGBoost on real data | Kaggle `ellipticco/elliptic-data-set` |
+| Elliptic | **Real** Bitcoin transactions | 203,769 nodes, 234,355 edges | illicit / licit / unknown (77% unknown) | GNN vs XGBoost on real data (5 seeds) | Kaggle `ellipticco/elliptic-data-set` |
 | UCI SMS Spam Collection | **Real** English SMS | 1,460 normal messages | ham / spam | SMS training (normal class) | UCI ML Repository |
 | LLM-generated SMS | Synthetic (gpt-oss-120b) | ~1,450 messages | scam type / promo / normal | SMS training | made here (`sms/make_training_data.py`) |
 | SMS test set v1 | Placeholder, written in Indian SMS style | 61 messages | hand-labelled | SMS evaluation | made here |
