@@ -1,0 +1,68 @@
+{
+  "source": "kaggle/fraudshield_aml_gnn.ipynb (commit 03668c1), Kaggle T4 x2, run 2026-12-15, version 3 ('AML GNN 6-day windows')",
+  "protocol": "drop after 10 Sep; train 1-6 Sep, threshold 7-8 Sep, test 9-10 Sep; 6-day graph windows",
+  "test_transfers": 862792,
+  "test_laundering": 956,
+  "message_edges": {
+    "train": 6497842,
+    "valid": 4690150,
+    "test": 5586110
+  },
+  "accounts": 515078,
+  "edge_features": 30,
+  "hidden": 64,
+  "gnn_3_seeds": {
+    "PR_AUC": "0.018 ± 0.000",
+    "F1": "0.046 ± 0.009",
+    "precision": "0.046 ± 0.020",
+    "recall": "0.051 ± 0.003",
+    "precision_at_500": "0.057 ± 0.012",
+    "recall_by_pattern": {
+      "bipartite": 0.1,
+      "cycle": 0.12,
+      "fan-in": 0.03,
+      "fan-out": 0.12,
+      "gather-scatter": 0.06,
+      "no pattern listed": 0.01,
+      "random": 0.09,
+      "scatter-gather": 0.08,
+      "stack": 0.06
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "PR_AUC": 0.018,
+      "F1": 0.035,
+      "P_at_500": 0.05
+    },
+    {
+      "seed": 1,
+      "PR_AUC": 0.018,
+      "F1": 0.058,
+      "P_at_500": 0.074
+    },
+    {
+      "seed": 2,
+      "PR_AUC": 0.018,
+      "F1": 0.045,
+      "P_at_500": 0.048
+    }
+  ],
+  "xgboost_reference": {
+    "transaction_only": {
+      "PR_AUC": 0.051,
+      "F1": 0.109,
+      "P_at_500": 0.158
+    },
+    "with_26_graph_features": {
+      "PR_AUC": 0.468,
+      "F1": 0.472,
+      "P_at_500": 0.694
+    }
+  },
+  "earlier_failed_runs": [
+    "v1: CUDA out of memory in training (hidden 64; retry did not free memory)",
+    "v2: out of memory scoring the 10-day test graph (10.2 M edges)"
+  ]
+}

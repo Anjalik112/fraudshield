@@ -1,0 +1,124 @@
+{
+  "source": "kaggle/fraudshield_real_data.ipynb, Kaggle T4 x2, run 2026-12-14 ('Real data 5 seeds')",
+  "elliptic_5_seeds": {
+    "xgboost_local": {
+      "PR_AUC": "0.780 ± 0.001",
+      "F1": "0.765 ± 0.009",
+      "precision": "0.839 ± 0.031",
+      "recall": "0.703 ± 0.009",
+      "F1_steps_35_42": 0.849,
+      "F1_steps_43_49": 0.025
+    },
+    "xgboost_all": {
+      "PR_AUC": "0.782 ± 0.006",
+      "F1": "0.632 ± 0.049",
+      "precision": "0.555 ± 0.075",
+      "recall": "0.742 ± 0.004",
+      "F1_steps_35_42": 0.759,
+      "F1_steps_43_49": 0.016
+    },
+    "graphsage_local": {
+      "PR_AUC": "0.489 ± 0.018",
+      "F1": "0.504 ± 0.030",
+      "precision": "0.629 ± 0.030",
+      "recall": "0.422 ± 0.037",
+      "F1_steps_35_42": 0.502,
+      "F1_steps_43_49": 0.037
+    },
+    "graphsage_all": {
+      "PR_AUC": "0.582 ± 0.025",
+      "F1": "0.616 ± 0.012",
+      "precision": "0.656 ± 0.037",
+      "recall": "0.583 ± 0.022",
+      "F1_steps_35_42": 0.629,
+      "F1_steps_43_49": 0.049
+    },
+    "xgboost_plus_graphsage_embeddings": {
+      "PR_AUC": "0.609 ± 0.018",
+      "F1": "0.611 ± 0.017",
+      "precision": "0.666 ± 0.016",
+      "recall": "0.566 ± 0.028",
+      "F1_steps_35_42": 0.638,
+      "F1_steps_43_49": 0.037
+    }
+  },
+  "ieee_cis": {
+    "rows": 590540,
+    "fraud_rate": 0.035,
+    "days": {
+      "train": [
+        1,
+        121
+      ],
+      "val": [
+        121,
+        141
+      ],
+      "test": [
+        141,
+        183
+      ]
+    },
+    "xgboost_raw": {
+      "PR_AUC": 0.5483,
+      "ROC_AUC": 0.9059,
+      "F1": 0.5211,
+      "precision": 0.5584,
+      "recall": 0.4884,
+      "threshold": 0.14
+    },
+    "xgboost_engineered": {
+      "PR_AUC": 0.5462,
+      "ROC_AUC": 0.9036,
+      "F1": 0.5338,
+      "precision": 0.6552,
+      "recall": 0.4503,
+      "threshold": 0.19
+    },
+    "random_split_optimistic": {
+      "PR_AUC": 0.8319,
+      "ROC_AUC": 0.9687,
+      "F1": 0.783,
+      "precision": 0.8458,
+      "recall": 0.7289
+    },
+    "cost_threshold": {
+      "threshold": 0.01,
+      "alerts_per_1000_tx": 221.1,
+      "precision": 0.1306,
+      "recall": 0.8393,
+      "fraud_amount_caught_pct": 85.6,
+      "review_cost_usd_per_alert": 3.0
+    },
+    "alert_budget": [
+      {
+        "budget_pct": 0.5,
+        "actual_alert_pct": 0.43,
+        "fraud_caught_pct": 11.7,
+        "fraud_amount_caught_pct": 6.7,
+        "precision": 0.939
+      },
+      {
+        "budget_pct": 1.0,
+        "actual_alert_pct": 0.84,
+        "fraud_caught_pct": 22.3,
+        "fraud_amount_caught_pct": 13.4,
+        "precision": 0.915
+      },
+      {
+        "budget_pct": 2.0,
+        "actual_alert_pct": 1.83,
+        "fraud_caught_pct": 39.8,
+        "fraud_amount_caught_pct": 30.6,
+        "precision": 0.75
+      },
+      {
+        "budget_pct": 5.0,
+        "actual_alert_pct": 5.65,
+        "fraud_caught_pct": 60.9,
+        "fraud_amount_caught_pct": 59.6,
+        "precision": 0.371
+      }
+    ]
+  }
+}
