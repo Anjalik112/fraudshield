@@ -4,8 +4,8 @@
 
 An end-to-end fraud system for Indian payments: a transaction fraud model, a scam-SMS detector for English, Hinglish
 and Hindi, a graph model that finds money-laundering rings, and an LLM investigator agent whose cited reports feed a
-calibrated decision model. Every model is tested on **real data**, not only simulations, and every number below comes
-from a run in this repo.
+calibrated decision model. Models are tested on **real data where it exists** (IEEE-CIS card payments, Elliptic Bitcoin,
+418 real SMS) and on simulated data where it doesn't (PaySim, IBM AMLworld). Every number below comes from a run in this repo.
 
 **Live demo:** [anjalik112.github.io/#lab-fraud](https://anjalik112.github.io/#lab-fraud) · API: [askulkarni/fraudshield-api](https://huggingface.co/spaces/askulkarni/fraudshield-api) · model: [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms) · [model card](docs/MODEL_CARD.md) · [data card](docs/DATA_CARD.md)
 
@@ -26,7 +26,8 @@ flowchart LR
 | Transaction fraud (XGBoost) | PaySim PR-AUC 0.994 (after removing leakage that gave 1.000) | **IEEE-CIS card payments: PR-AUC 0.548** on later months (a random split would report 0.832) |
 | Scam SMS | 61 written messages: macro-F1 0.941 | **418 real SMS: v1 0.566 (35% of scams caught) → v2 + LLM confirm 0.772 (94% caught, false alarms halved)** |
 | Laundering detection | AMLworld: PR-AUC 0.051 → **0.468** with 26 graph features (an end-to-end GNN: 0.018) | **Elliptic Bitcoin (5 seeds): XGBoost F1 0.765 ± 0.009 vs GraphSAGE 0.616 ± 0.012**; all models fall to ~0.02–0.05 after a dark-market shutdown |
-| Case decisions (472 cases) | rule 83.1% | **decision model on the agent's findings: 89.4%** (McNemar p = 4e-5); innocent rings 7/9 vs 0/9 |
+| Case decisions (AMLworld, 472 cases) | rule 83.1% vs **decision model on the agent's findings: 89.4%** (McNemar p = 4e-5); innocent rings 7/9 vs 0/9 | – (no public labelled AML cases) |
+| LLM agent (AMLworld, 72 cases, AWS Bedrock) | rule 65% vs agent 57% on decisions (p = 0.11); citation verifier: invented citations 7 → 2 | – |
 
 **What the real data taught**
 - Simulations flatter: PaySim 0.994 vs IEEE-CIS 0.548, and a random split hides a 0.28 PR-AUC gap.
