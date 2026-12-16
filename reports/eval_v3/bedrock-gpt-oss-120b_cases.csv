@@ -1,0 +1,217 @@
+case_id,group,laundering,method,decision,risk,typology,correct,missed_laundering_closed,citations,draft_problems,final_problems,tools,seconds,usd,tokens_in,tokens_out,llm_calls,llm_seconds
+C042,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C042,"ring, laundering",True,baseline,file_SAR,high,none,True,False,7,0,0,7,9.0,0.00126,2353,1504,1.0,8.3
+C042,"ring, laundering",True,agent,file_SAR,high,hub,True,False,8,2,0,5,59.2,0.00405,11909,3772,7.0,58.6
+C020,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C020,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,14,0,0,7,17.8,0.00133,2218,1666,1.0,17.6
+C020,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,18,0,0,5,23.3,0.00256,8531,2130,6.0,23.0
+C052,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C052,"ring, laundering",True,baseline,file_SAR,high,none,True,False,5,0,0,7,23.9,0.00156,2275,2036,1.0,23.5
+C052,"ring, laundering",True,agent,file_SAR,high,fan-in,True,False,15,2,0,5,31.2,0.00351,12136,2820,7.0,30.9
+C007,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C007,"ring, laundering",True,baseline,file_SAR,high,pass-through,True,False,12,0,0,7,18.6,0.00157,2706,1935,1.0,18.4
+C007,"ring, laundering",True,agent,file_SAR,high,scatter-gather,True,False,12,0,0,5,33.7,0.00322,9726,2941,6.0,33.5
+C010,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C010,"ring, laundering",True,baseline,file_SAR,high,pass-through,True,False,9,0,0,6,14.7,0.00132,2396,1597,1.0,14.6
+C010,"ring, laundering",True,agent,file_SAR,high,pass-through,True,False,10,0,0,5,22.4,0.00277,10561,1979,6.0,22.2
+C076,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C076,"ring, laundering",True,baseline,file_SAR,high,none,True,False,5,0,0,7,9.1,0.00126,2364,1504,1.0,8.9
+C076,"ring, laundering",True,agent,file_SAR,high,fan-in,True,False,9,0,0,5,29.8,0.00297,10111,2419,6.0,29.6
+C013,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C013,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,16,0,0,7,19.1,0.00152,2632,1875,1.0,18.9
+C013,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,19,1,0,5,51.5,0.00571,12963,6270,7.0,51.3
+C048,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C048,"ring, laundering",True,baseline,file_SAR,high,fan-in,True,False,9,1,1,7,14.6,0.00129,2464,1537,1.0,14.3
+C048,"ring, laundering",True,agent,file_SAR,high,fan-in,True,False,7,1,1,4,43.7,0.00385,11034,3662,7.0,43.6
+C008,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C008,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,17,0,0,7,17.1,0.00143,2862,1671,1.0,16.9
+C008,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,19,0,0,5,32.0,0.00299,9087,2713,6.0,31.8
+C070,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C070,"ring, laundering",True,baseline,file_SAR,high,pass-through,True,False,5,0,0,7,11.1,0.00096,2401,997,1.0,10.8
+C070,"ring, laundering",True,agent,file_SAR,high,pass-through,True,False,5,0,0,5,25.8,0.00237,8042,1943,6.0,25.5
+C028,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C028,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,9,0,0,7,11.7,0.00141,2528,1715,1.0,11.4
+C028,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,9,0,0,5,21.7,0.0026,8785,2129,6.0,21.5
+C005,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C005,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,12,0,0,7,9.8,0.00132,2549,1567,1.0,9.5
+C005,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,22,0,0,5,28.8,0.00264,9443,2038,6.0,28.6
+C012,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C012,"ring, laundering",True,baseline,file_SAR,high,fan-in,True,False,13,0,0,7,18.5,0.00162,2508,2065,1.0,18.2
+C012,"ring, laundering",True,agent,file_SAR,high,fan-in,True,False,14,0,0,5,21.9,0.00279,8609,2504,6.0,21.8
+C060,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C060,"ring, laundering",True,baseline,file_SAR,high,none,True,False,6,0,0,7,18.0,0.00126,2233,1546,1.0,17.8
+C060,"ring, laundering",True,agent,file_SAR,high,none,True,False,6,0,0,5,19.2,0.00209,7223,1683,6.0,19.0
+C057,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C057,"ring, laundering",True,baseline,file_SAR,high,none,True,False,5,0,0,7,17.4,0.0013,2374,1569,1.0,17.2
+C057,"ring, laundering",True,agent,file_SAR,high,none,True,False,6,0,0,5,24.1,0.00189,6689,1474,6.0,23.8
+C009,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C009,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,15,0,0,7,11.8,0.00146,2670,1765,1.0,11.5
+C009,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,15,0,0,5,29.4,0.00261,8698,2180,6.0,29.3
+C031,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C031,"ring, laundering",True,baseline,file_SAR,high,fan-out,True,False,10,0,0,7,15.4,0.0013,2624,1519,1.0,15.1
+C031,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,13,0,0,5,22.6,0.00258,8487,2171,6.0,22.3
+C084,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C084,"ring, laundering",True,baseline,file_SAR,high,none,True,False,7,0,0,7,8.1,0.00131,2459,1575,1.0,7.8
+C084,"ring, laundering",True,agent,file_SAR,high,scatter-gather,True,False,11,0,0,5,28.8,0.0028,9274,2341,6.0,28.4
+C036,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C036,"ring, laundering",True,baseline,file_SAR,high,fan-in,True,False,9,1,1,7,21.4,0.00152,2431,1933,1.0,21.2
+C036,"ring, laundering",True,agent,file_SAR,high,fan-in,True,False,14,0,0,5,28.8,0.00261,8019,2352,6.0,28.6
+C078,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C078,"ring, laundering",True,baseline,file_SAR,high,none,True,False,6,0,0,7,8.4,0.00129,2159,1602,1.0,8.2
+C078,"ring, laundering",True,agent,file_SAR,high,fan-out,True,False,10,0,0,5,22.7,0.0027,8663,2339,6.0,22.5
+C004,"ring, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C004,"ring, laundering",True,baseline,file_SAR,high,fan-in,True,False,11,0,0,7,8.3,0.00126,2932,1367,1.0,8.1
+C004,"ring, laundering",True,agent,file_SAR,high,pass-through,True,False,19,0,0,5,23.1,0.00284,9993,2228,6.0,22.9
+C053,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C053,"ring, not laundering",False,baseline,file_SAR,high,pass-through,False,False,4,0,0,6,6.2,0.00098,2055,1123,1.0,6.0
+C053,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,4,0,0,5,27.5,0.00231,8073,1827,6.0,27.2
+C059,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C073,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.1,0.0,0,0,,
+C074,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C074,"ring, not laundering",False,baseline,file_SAR,high,none,False,False,13,0,0,7,32.5,0.00128,2463,1515,1.0,14.3
+C074,"ring, not laundering",False,agent,file_SAR,high,none,False,False,7,0,0,5,29.7,0.00281,9075,2422,6.0,29.5
+C061,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C061,"ring, not laundering",False,baseline,file_SAR,high,pass-through,False,False,4,0,0,6,11.4,0.00092,1987,1044,1.0,11.1
+C061,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,4,0,0,5,21.9,0.00246,9072,1830,6.0,21.6
+C047,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C047,"ring, not laundering",False,baseline,file_SAR,high,pass-through,False,False,7,0,0,7,9.3,0.00147,2493,1819,1.0,8.9
+C047,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,8,2,0,5,39.5,0.00357,10881,3228,7.0,39.1
+C056,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C056,"ring, not laundering",False,baseline,file_SAR,high,none,False,False,5,0,0,7,10.0,0.0011,2435,1219,1.0,9.6
+C056,"ring, not laundering",False,agent,file_SAR,high,fan-in,False,False,13,0,0,5,34.5,0.00266,8450,2316,6.0,34.1
+C087,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C087,"ring, not laundering",False,baseline,file_SAR,high,none,False,False,5,0,0,7,20.4,0.00139,2454,1698,1.0,20.0
+C087,"ring, not laundering",False,agent,file_SAR,high,none,False,False,17,0,0,5,35.3,0.00256,7665,2345,6.0,35.0
+C082,"ring, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C082,"ring, not laundering",False,baseline,monitor,medium,none,True,False,9,0,0,6,13.7,0.00129,2060,1631,1.0,13.4
+C082,"ring, not laundering",False,agent,file_SAR,high,none,False,False,5,0,0,5,28.7,0.0025,6748,2481,6.0,28.4
+C189,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C189,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,6,0,0,6,19.6,0.00123,1714,1624,1.0,19.3
+C189,"lone alert, laundering",True,agent,close,low,none,False,True,11,0,0,5,30.5,0.00225,7026,1987,6.0,30.2
+C100,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C100,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,3,0,0,6,7.8,0.00115,1907,1447,1.0,7.6
+C100,"lone alert, laundering",True,agent,monitor,medium,pass-through,False,False,8,2,0,5,40.7,0.00411,10901,4127,7.0,40.5
+C421,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C421,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,9.8,0.00085,1806,963,1.0,9.6
+C421,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,20.1,0.00253,9076,1956,6.0,19.9
+C144,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C144,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,15.6,0.00106,1872,1299,1.0,15.5
+C144,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,21.8,0.00236,8164,1890,6.0,21.5
+C232,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C232,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,7.6,0.00092,2007,1031,1.0,7.4
+C232,"lone alert, laundering",True,agent,close,low,none,False,True,5,0,0,5,30.5,0.00264,9473,2040,6.0,30.3
+C332,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C332,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,3,0,0,6,12.8,0.00125,1959,1595,1.0,12.7
+C332,"lone alert, laundering",True,agent,file_SAR,high,fan-in,True,False,18,0,0,5,21.7,0.00287,9305,2456,6.0,21.4
+C155,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C155,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,12.5,0.00092,1999,1029,1.0,12.2
+C155,"lone alert, laundering",True,agent,monitor,medium,none,False,False,3,0,0,5,28.4,0.00241,8280,1951,6.0,28.0
+C407,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C407,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,13.1,0.00104,1843,1266,1.0,12.8
+C407,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,30.4,0.0024,9080,1732,6.0,30.0
+C135,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C135,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,11.9,0.00089,1916,1004,1.0,11.5
+C135,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,26.2,0.00211,7877,1550,6.0,25.8
+C239,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C239,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,3,0,0,6,17.3,0.00131,1938,1703,1.0,17.0
+C239,"lone alert, laundering",True,agent,monitor,medium,pass-through,False,False,3,0,0,5,37.3,0.00257,7661,2372,6.0,36.9
+C168,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C168,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,3,0,0,6,7.6,0.00103,2003,1219,1.0,7.3
+C168,"lone alert, laundering",True,agent,monitor,medium,none,False,False,3,0,0,5,39.7,0.00249,8254,2094,6.0,39.3
+C130,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C130,"lone alert, laundering",True,baseline,close,medium,none,False,True,3,0,0,6,11.7,0.00094,1913,1094,1.0,11.5
+C130,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,24.1,0.00234,7858,1937,6.0,23.8
+C170,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C170,"lone alert, laundering",True,baseline,close,low,none,False,True,7,0,0,6,11.9,0.00116,1938,1445,1.0,11.6
+C170,"lone alert, laundering",True,agent,monitor,medium,pass-through,False,False,15,0,0,5,38.5,0.00254,7472,2371,6.0,38.1
+C301,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C301,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,11.3,0.00082,1732,927,1.0,11.1
+C301,"lone alert, laundering",True,agent,monitor,medium,pass-through,False,False,7,0,0,5,29.6,0.00259,7644,2398,6.0,29.2
+C129,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C129,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,15.9,0.00105,1985,1261,1.0,15.6
+C129,"lone alert, laundering",True,agent,close,low,none,False,True,5,0,0,5,28.4,0.00246,8318,2027,6.0,28.1
+C105,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C105,"lone alert, laundering",True,baseline,close,low,none,False,True,10,0,0,6,15.3,0.00114,1981,1412,1.0,15.0
+C105,"lone alert, laundering",True,agent,close,low,none,False,True,4,0,0,5,50.6,0.00261,8222,2300,6.0,50.2
+C230,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C230,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,9.2,0.00085,1718,980,1.0,8.9
+C230,"lone alert, laundering",True,agent,monitor,medium,pass-through,False,False,13,0,0,5,24.0,0.00258,8409,2204,6.0,23.7
+C097,"lone alert, laundering",True,rule,file_SAR,high,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C097,"lone alert, laundering",True,baseline,monitor,medium,none,False,False,3,0,0,6,18.7,0.00102,1958,1206,1.0,18.4
+C097,"lone alert, laundering",True,agent,monitor,medium,none,False,False,3,0,0,5,21.7,0.00219,7754,1712,6.0,21.6
+C454,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C454,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,15.4,0.00098,1950,1154,1.0,15.3
+C454,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,20.3,0.00212,8108,1500,6.0,20.1
+C391,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C391,"lone alert, laundering",True,baseline,close,low,none,False,True,4,0,0,6,14.9,0.00099,1808,1200,1.0,14.8
+C391,"lone alert, laundering",True,agent,close,low,none,False,True,3,0,0,5,28.9,0.002,6567,1686,6.0,28.7
+C202,"lone alert, laundering",True,rule,close,low,,False,True,0,0,0,1,0.0,0.0,0,0,,
+C202,"lone alert, laundering",True,baseline,close,low,none,False,True,3,0,0,6,9.1,0.00096,1779,1151,1.0,8.9
+C202,"lone alert, laundering",True,agent,close,low,pass-through,False,True,15,0,0,5,23.8,0.00215,7161,1799,6.0,23.6
+C437,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C437,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,13.3,0.00111,1957,1355,1.0,13.1
+C437,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,41.4,0.00259,8101,2299,6.0,41.2
+C372,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C372,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,13.9,0.00096,1644,1183,1.0,13.7
+C372,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,21.7,0.00202,6601,1716,6.0,21.5
+C297,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C297,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,10.0,0.00099,1882,1181,1.0,9.8
+C297,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,32.7,0.00284,9279,2421,6.0,32.5
+C398,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C398,"lone alert, not laundering",False,baseline,close,low,none,True,False,6,0,0,6,10.7,0.00099,1958,1159,1.0,10.6
+C398,"lone alert, not laundering",False,agent,,,,False,False,0,2,2,5,26.7,0.00284,9904,2256,7.0,26.5
+C469,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C469,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,7.0,0.00107,1983,1290,1.0,6.8
+C469,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,20.0,0.00211,8063,1497,6.0,19.8
+C390,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C390,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,13.2,0.00102,1973,1208,1.0,13.0
+C390,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,20.7,0.00258,9468,1928,6.0,20.4
+C329,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C329,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,7.7,0.00093,1756,1109,1.0,7.5
+C329,"lone alert, not laundering",False,agent,close,low,none,True,False,5,0,0,5,21.4,0.00245,8229,2027,6.0,21.2
+C290,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C290,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,15.5,0.00105,1968,1254,1.0,15.3
+C290,"lone alert, not laundering",False,agent,close,low,none,True,False,17,0,0,5,19.6,0.00217,8442,1511,6.0,19.4
+C261,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C261,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,13.0,0.00096,1887,1127,1.0,12.8
+C261,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,21.7,0.00214,7817,1619,6.0,21.5
+C217,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C217,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,6.1,0.0009,1744,1071,1.0,6.0
+C217,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,21.9,0.00239,7727,2052,6.0,21.6
+C258,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C150,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C462,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C432,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C414,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C314,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C387,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C283,"lone alert, not laundering",False,rule,file_SAR,high,,False,False,0,0,0,1,0.0,0.0,0,0,,
+C146,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C177,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C425,"lone alert, not laundering",False,rule,close,low,,True,False,0,0,0,1,0.0,0.0,0,0,,
+C059,"ring, not laundering",False,baseline,file_SAR,high,pass-through,False,False,4,0,0,6,8.0,0.00109,2117,1291,1.0,7.7
+C059,"ring, not laundering",False,agent,file_SAR,high,pass-through,False,False,4,0,0,5,31.0,0.00237,8251,1887,6.0,30.5
+C073,"ring, not laundering",False,baseline,file_SAR,high,none,False,False,11,0,0,7,13.2,0.00127,2346,1527,1.0,12.7
+C073,"ring, not laundering",False,agent,monitor,medium,none,True,False,14,0,0,5,41.9,0.00243,7204,2250,6.0,41.5
+C258,"lone alert, not laundering",False,baseline,monitor,medium,none,True,False,3,0,0,6,15.0,0.0011,1717,1408,1.0,14.7
+C258,"lone alert, not laundering",False,agent,close,low,none,True,False,4,0,0,5,37.9,0.00213,7013,1804,6.0,37.6
+C150,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,13.5,0.00093,1849,1084,1.0,13.3
+C150,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,24.0,0.00246,8375,2010,6.0,23.6
+C462,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,11.4,0.00081,1749,914,1.0,11.2
+C462,"lone alert, not laundering",False,agent,close,low,none,True,False,5,0,0,5,36.3,0.00237,7583,2054,6.0,35.8
+C432,"lone alert, not laundering",False,baseline,monitor,medium,none,True,False,3,1,1,6,19.2,0.00131,1913,1711,1.0,19.0
+C432,"lone alert, not laundering",False,agent,close,medium,none,True,False,3,0,0,5,39.1,0.00253,8060,2208,6.0,38.7
+C414,"lone alert, not laundering",False,baseline,close,low,none,True,False,4,0,0,6,14.3,0.00106,2019,1255,1.0,13.9
+C414,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,26.7,0.00219,7693,1734,6.0,26.3
+C314,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,10.1,0.00074,1906,757,1.0,9.7
+C314,"lone alert, not laundering",False,agent,file_SAR,high,fan-out,False,False,8,0,0,5,38.9,0.00287,9508,2402,6.0,38.5
+C387,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,12.3,0.00088,1950,977,1.0,11.9
+C387,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,28.9,0.00248,8050,2117,6.0,28.4
+C283,"lone alert, not laundering",False,baseline,monitor,medium,none,True,False,3,0,0,6,16.7,0.0012,2002,1493,1.0,16.3
+C283,"lone alert, not laundering",False,agent,close,low,none,True,False,3,0,0,5,22.5,0.00261,9459,1981,6.0,22.2
+C146,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,10.7,0.00091,1949,1028,1.0,10.5
+C146,"lone alert, not laundering",False,agent,close,medium,none,True,False,3,0,0,5,17.5,0.00221,6681,2006,6.0,17.4
+C177,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,17.3,0.00101,1896,1210,1.0,17.1
+C177,"lone alert, not laundering",False,agent,close,low,none,True,False,4,0,0,5,27.7,0.00249,9179,1861,6.0,27.6
+C425,"lone alert, not laundering",False,baseline,close,low,none,True,False,3,0,0,6,5.8,0.0009,1999,1007,1.0,5.6
+C425,"lone alert, not laundering",False,agent,file_SAR,high,scatter-gather,False,False,8,0,0,5,32.3,0.00283,8300,2643,6.0,32.1
