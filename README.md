@@ -13,8 +13,13 @@ escalate-or-close call, and an analyst approves.
 | Citation verifier on the agent's reports | invented citations **7 → 2** | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
 | Calibrated decision model on the tools' outputs (no LLM) | **89.4% vs 83.1%** for the rule, 472 cases, McNemar p = 4e-5 | [Decision model](#decision-model-the-agent-finds-a-calibrated-model-decides-decision_modelpy) |
 
+**Also worth reading: the scam-SMS detector.** A MuRIL model fine-tuned on LLM-written scams caught only **35%** of the
+scams in 418 real SMS (an earlier version had learned the training data's link format instead of the scam). Retraining on
+real scam reports reached 95%, and an LLM confirmation step kept **94%** while halving false alarms
+([Phase 2](#phase-2-scam-sms-detector-english-hinglish-hindi)).
+
 The rest of this repo is **supporting work** that came first: a transaction-fraud model (PaySim, checked on real IEEE-CIS
-card data), a scam-SMS detector for English, Hinglish and Hindi, and a GNN comparison on real Elliptic Bitcoin data. Models
+card data), the scam-SMS detector above, and a GNN comparison on real Elliptic Bitcoin data. Models
 are tested on **real data where it exists** (IEEE-CIS, Elliptic, 418 real SMS) and on simulated data where it doesn't
 (PaySim, IBM AMLworld). Every number below comes from a run in this repo.
 
