@@ -1,11 +1,22 @@
-# FraudShield
+# AML Alert Triage Agent (FraudShield)
 
 ![CI](https://github.com/Anjalik112/fraudshield/actions/workflows/ci.yml/badge.svg)
 
-An end-to-end fraud system for Indian payments: a transaction fraud model, a scam-SMS detector for English, Hinglish
-and Hindi, a graph model that finds money-laundering rings, and an LLM investigator agent whose cited reports feed a
-calibrated decision model. Models are tested on **real data where it exists** (IEEE-CIS card payments, Elliptic Bitcoin,
-418 real SMS) and on simulated data where it doesn't (PaySim, IBM AMLworld). Every number below comes from a run in this repo.
+**The main thread: alert → agent → decision → analyst.** A graph model flags suspicious transfers and groups them into
+cases. An LLM agent investigates each case with tools and writes a cited report. A calibrated model, not the LLM, makes the
+escalate-or-close call, and an analyst approves.
+
+| Step | Result | Read |
+|---|---|---|
+| Alerts (XGBoost + graph features, simulated AMLworld) | PR-AUC 0.051 → **0.468** | [Phase 3](#phase-3-money-laundering-rings-graph-features--ring-finding) |
+| LLM agent deciding on its own (72 cases, AWS Bedrock) | **57% vs the rule's 65%** (p = 0.11): it did not beat a one-line rule | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
+| Citation verifier on the agent's reports | invented citations **7 → 2** | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
+| Calibrated decision model on the tools' outputs (no LLM) | **89.4% vs 83.1%** for the rule, 472 cases, McNemar p = 4e-5 | [Decision model](#decision-model-the-agent-finds-a-calibrated-model-decides-decision_modelpy) |
+
+The rest of this repo is **supporting work** that came first: a transaction-fraud model (PaySim, checked on real IEEE-CIS
+card data), a scam-SMS detector for English, Hinglish and Hindi, and a GNN comparison on real Elliptic Bitcoin data. Models
+are tested on **real data where it exists** (IEEE-CIS, Elliptic, 418 real SMS) and on simulated data where it doesn't
+(PaySim, IBM AMLworld). Every number below comes from a run in this repo.
 
 **Live demo:** [anjalik112.github.io/#lab-fraud](https://anjalik112.github.io/#lab-fraud) · API: [askulkarni/fraudshield-api](https://huggingface.co/spaces/askulkarni/fraudshield-api) · model: [askulkarni/muril-scam-sms](https://huggingface.co/askulkarni/muril-scam-sms) · [model card](docs/MODEL_CARD.md) · [data card](docs/DATA_CARD.md)
 
