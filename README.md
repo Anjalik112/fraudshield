@@ -297,9 +297,34 @@ McNemar test on the same cases: model right where the rule is wrong 51 times, th
 Only 9 innocent rings exist, so that row is a small sample. The strongest signal is accounts using more than one
 currency, which may be a habit of the simulator. The live API shows each case's held-out probability.
 
-**Larger agent evaluation (`eval_v3.py`, `compare_models.py`):** 72 stratified cases with Wilson 95% intervals, a
-paired McNemar test and a model comparison, through a provider layer for Groq and AWS Bedrock (OpenAI-compatible
-endpoint for gpt-oss, Converse API with tool-call translation for Claude). Bedrock access confirmed; the 72-case run is in progress.
+### Larger agent evaluation on AWS Bedrock (`eval_v3.py`)
+The 8-case result above was too small to trust, so I re-ran the three investigators on **72 cases** with gpt-oss-120b
+on AWS Bedrock. The cases are stratified: 21 laundering rings, 9 innocent rings (all of them), 21 laundering lone alerts
+and 21 innocent lone alerts. This oversamples the hard groups, so the rule scores lower here than on all 472 cases. 95%
+Wilson intervals; McNemar on the same cases; results in [`reports/eval_v3/`](reports/eval_v3); total cost $0.27.
+
+| | Rule (no LLM) | One-prompt baseline | Agent (tools + verifier) |
+|---|---|---|---|
+| Correct decisions | **47 / 72 (65%, 54–75%)** | 43 / 72 (60%, 48–70%) | 41 / 72 (57%, 45–68%) |
+| Laundering rings caught | 21 / 21 | 21 / 21 | 21 / 21 |
+| Innocent rings closed | 0 / 9 | 1 / 9 | 1 / 9 |
+| Laundering lone alerts caught | 6 / 21 | 0 / 21 | 1 / 21 |
+| Innocent lone alerts closed | 20 / 21 | 21 / 21 | 18 / 21 |
+| Reports citing something never seen (first draft → final) | – | 3 → 3 | **7 → 2** |
+| Citations per report | – | 5.7 | 7.8 |
+| Cost and time per case | 0 | $0.0011, 13 s | $0.0026, 29 s |
+
+**What this shows**
+- **The LLM investigators did not beat the one-line rule on decisions.** The rule was right on 8 cases where the
+  agent was wrong, and the agent on 2 where the rule was wrong (McNemar p = 0.11). The difference is not significant,
+  but there is no sign of the agent doing better. Baseline vs agent: 4 vs 2, p = 0.69.
+- **Both LLMs fail in the same places as before:** they catch every ring, call almost every ring laundering (1 of 9
+  innocent rings closed), and miss nearly every laundering lone alert (0 and 1 of 21, against the rule's 6).
+- **The verifier does its job:** 7 of the agent's first drafts cited a transaction or amount the agent never saw; after
+  one round of feedback, 2 still did. That is 71% fewer. The one-prompt baseline has no verifier loop and kept its 3.
+- **So the design stands:** the LLM writes the investigation (cited evidence, pattern, counter-arguments), and the
+  calibrated decision model above makes the call (89.4% vs the rule's 83.1% on all 472 cases).
+- **Limits:** 72 cases and synthetic data (no KYC); one model (gpt-oss-120b); 9 innocent rings is all the dataset has.
 
 ### Run Phase 4
 ```bash
@@ -422,5 +447,5 @@ python explain.py           # 5. SHAP -> reports/
 1. ✅ Transaction fraud model with leakage check and SHAP; ✅ checked on real card data (IEEE-CIS)
 2. ✅ Scam SMS detector, MuRIL + LLM cascade; ✅ real-SMS test set; ✅ v2 with real scam reports, live on the demo. Next: real genuine Indian SMS in training (v3)
 3. ✅ Money-laundering rings with graph features and cases; ✅ GraphSAGE vs XGBoost on real Bitcoin data (Elliptic, 5 seeds); ✅ end-to-end GNN on AMLworld (hand-built features win). Next: reverse message passing and ego IDs for the GNN
-4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%). In progress: 72-case comparison on AWS Bedrock
+4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%); ✅ 72-case comparison on AWS Bedrock (the agent did not beat the rule on decisions; its verifier cut invented citations 7 → 2)
 5. ✅ Live API and demo with fallbacks, interview mode, metrics; ✅ CI, Docker, drift and load tests
