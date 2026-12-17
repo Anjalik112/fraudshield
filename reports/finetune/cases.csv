@@ -1,0 +1,721 @@
+case_id,group,method,decision,correct,parse_error,invented,new_tokens,replaced
+C004,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,451.0,0.0
+C005,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,475.0,0.0
+C007,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,301.0,0.0
+C008,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,456.0,0.0
+C009,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,451.0,0.0
+C010,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,433.0,0.0
+C012,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,447.0,0.0
+C013,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,343.0,0.0
+C020,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,481.0,0.0
+C028,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,494.0,0.0
+C031,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,478.0,0.0
+C036,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,399.0,0.0
+C042,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,True,366.0,0.0
+C047,"ring, not laundering",Qwen2.5-3B base,monitor,True,False,True,392.0,0.0
+C048,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,335.0,0.0
+C052,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,True,253.0,0.0
+C053,"ring, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,323.0,0.0
+C056,"ring, not laundering",Qwen2.5-3B base,monitor,True,False,False,331.0,0.0
+C057,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,True,233.0,0.0
+C059,"ring, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,276.0,0.0
+C060,"ring, laundering",Qwen2.5-3B base,monitor,False,False,False,304.0,0.0
+C061,"ring, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,433.0,0.0
+C070,"ring, laundering",Qwen2.5-3B base,monitor,False,False,False,364.0,0.0
+C073,"ring, not laundering",Qwen2.5-3B base,monitor,True,False,True,450.0,0.0
+C074,"ring, not laundering",Qwen2.5-3B base,monitor,True,False,True,341.0,0.0
+C076,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,True,378.0,0.0
+C078,"ring, laundering",Qwen2.5-3B base,file_SAR,True,False,False,395.0,0.0
+C082,"ring, not laundering",Qwen2.5-3B base,file_SAR,False,False,True,331.0,0.0
+C084,"ring, laundering",Qwen2.5-3B base,monitor,False,False,True,324.0,0.0
+C087,"ring, not laundering",Qwen2.5-3B base,file_SAR,False,False,True,227.0,0.0
+C097,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,255.0,0.0
+C100,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,385.0,0.0
+C105,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,274.0,0.0
+C129,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,303.0,0.0
+C130,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,203.0,0.0
+C135,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,200.0,0.0
+C144,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,274.0,0.0
+C146,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,185.0,0.0
+C150,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,327.0,0.0
+C155,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,264.0,0.0
+C168,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,286.0,0.0
+C170,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,318.0,0.0
+C177,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,189.0,0.0
+C189,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,228.0,0.0
+C202,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,466.0,0.0
+C217,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,337.0,0.0
+C230,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,324.0,0.0
+C232,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,302.0,0.0
+C239,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,259.0,0.0
+C258,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,257.0,0.0
+C261,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,212.0,0.0
+C283,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,300.0,0.0
+C290,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,302.0,0.0
+C297,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,315.0,0.0
+C301,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,284.0,0.0
+C314,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,362.0,0.0
+C329,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,308.0,0.0
+C332,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,442.0,0.0
+C372,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,210.0,0.0
+C387,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,296.0,0.0
+C390,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,358.0,0.0
+C391,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,288.0,0.0
+C398,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,339.0,0.0
+C407,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,283.0,0.0
+C414,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,327.0,0.0
+C421,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,371.0,0.0
+C425,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,292.0,0.0
+C432,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,306.0,0.0
+C437,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,218.0,0.0
+C454,"lone alert, laundering",Qwen2.5-3B base,file_SAR,True,False,False,197.0,0.0
+C462,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,201.0,0.0
+C469,"lone alert, not laundering",Qwen2.5-3B base,file_SAR,False,False,False,260.0,0.0
+C004,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),none,False,True,False,1000.0,0.0
+C005,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,962.0,0.0
+C007,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),none,False,True,False,1000.0,0.0
+C008,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,998.0,0.0
+C009,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,866.0,0.0
+C010,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,969.0,0.0
+C012,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,984.0,0.0
+C013,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,769.0,0.0
+C020,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,874.0,0.0
+C028,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),none,False,True,False,1000.0,0.0
+C031,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,858.0,0.0
+C036,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,987.0,0.0
+C042,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,756.0,0.0
+C047,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,820.0,0.0
+C048,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,901.0,0.0
+C052,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,981.0,0.0
+C053,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,955.0,0.0
+C056,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,923.0,0.0
+C057,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,822.0,0.0
+C059,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,894.0,0.0
+C060,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,958.0,0.0
+C061,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,True,975.0,0.0
+C070,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),none,False,True,False,1000.0,0.0
+C073,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,True,590.0,0.0
+C074,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,813.0,0.0
+C076,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,924.0,0.0
+C078,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,True,782.0,0.0
+C082,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,885.0,0.0
+C084,"ring, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,885.0,0.0
+C087,"ring, not laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,False,False,False,752.0,0.0
+C097,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),file_SAR,True,False,False,777.0,0.0
+C100,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,728.0,0.0
+C105,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,754.0,0.0
+C129,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,744.0,0.0
+C130,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,699.0,0.0
+C135,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,581.0,0.0
+C144,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,757.0,0.0
+C146,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,708.0,0.0
+C150,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,717.0,0.0
+C155,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,756.0,0.0
+C168,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,700.0,0.0
+C170,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,710.0,0.0
+C177,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,673.0,0.0
+C189,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,688.0,0.0
+C202,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,704.0,0.0
+C217,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,668.0,0.0
+C230,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,697.0,0.0
+C232,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,718.0,0.0
+C239,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,760.0,0.0
+C258,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,721.0,0.0
+C261,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,735.0,0.0
+C283,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,705.0,0.0
+C290,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,624.0,0.0
+C297,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,760.0,0.0
+C301,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,590.0,0.0
+C314,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,712.0,0.0
+C329,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,676.0,0.0
+C332,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,755.0,0.0
+C372,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,683.0,0.0
+C387,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,704.0,0.0
+C390,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,718.0,0.0
+C391,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,711.0,0.0
+C398,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,765.0,0.0
+C407,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,694.0,0.0
+C414,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,756.0,0.0
+C421,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,True,709.0,0.0
+C425,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,748.0,0.0
+C432,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,True,696.0,0.0
+C437,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,754.0,0.0
+C454,"lone alert, laundering",Qwen2.5-3B fine-tuned (QLoRA),close,False,False,False,781.0,0.0
+C462,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,680.0,0.0
+C469,"lone alert, not laundering",Qwen2.5-3B fine-tuned (QLoRA),close,True,False,False,764.0,0.0
+C004,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,1165.0,0.0
+C005,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,962.0,0.0
+C007,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,1146.0,0.0
+C008,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,998.0,0.0
+C009,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,866.0,0.0
+C010,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,969.0,0.0
+C012,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,984.0,0.0
+C013,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,769.0,0.0
+C020,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,874.0,0.0
+C028,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,1107.0,0.0
+C031,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,858.0,0.0
+C036,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,987.0,0.0
+C042,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,756.0,0.0
+C047,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,820.0,0.0
+C048,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,901.0,0.0
+C052,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,981.0,0.0
+C053,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,955.0,0.0
+C056,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,923.0,0.0
+C057,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,822.0,0.0
+C059,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,894.0,0.0
+C060,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,958.0,0.0
+C061,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,True,975.0,0.0
+C070,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,1006.0,0.0
+C073,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,True,590.0,0.0
+C074,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,813.0,0.0
+C076,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,924.0,0.0
+C078,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,True,782.0,0.0
+C082,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,885.0,0.0
+C084,"ring, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,885.0,0.0
+C087,"ring, not laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,False,False,False,752.0,0.0
+C097,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",file_SAR,True,False,False,777.0,0.0
+C100,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,728.0,0.0
+C105,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,754.0,0.0
+C129,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,744.0,0.0
+C130,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,699.0,0.0
+C135,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,581.0,0.0
+C144,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,757.0,0.0
+C146,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,708.0,0.0
+C150,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,717.0,0.0
+C155,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,756.0,0.0
+C168,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,700.0,0.0
+C170,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,710.0,0.0
+C177,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,673.0,0.0
+C189,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,688.0,0.0
+C202,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,704.0,0.0
+C217,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,668.0,0.0
+C230,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,697.0,0.0
+C232,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,718.0,0.0
+C239,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,760.0,0.0
+C258,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,721.0,0.0
+C261,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,735.0,0.0
+C283,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,705.0,0.0
+C290,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,624.0,0.0
+C297,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,760.0,0.0
+C301,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,590.0,0.0
+C314,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,712.0,0.0
+C329,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,676.0,0.0
+C332,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,755.0,0.0
+C372,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,683.0,0.0
+C387,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,704.0,0.0
+C390,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,718.0,0.0
+C391,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,711.0,0.0
+C398,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,765.0,0.0
+C407,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,694.0,0.0
+C414,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,756.0,0.0
+C421,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,True,709.0,0.0
+C425,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,748.0,0.0
+C432,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,True,696.0,0.0
+C437,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,754.0,0.0
+C454,"lone alert, laundering","Fine-tuned, 1,500-token limit (draft)",close,False,False,False,781.0,0.0
+C462,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,680.0,0.0
+C469,"lone alert, not laundering","Fine-tuned, 1,500-token limit (draft)",close,True,False,False,764.0,0.0
+C004,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,1251.0,0.0
+C005,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,1006.0,0.0
+C007,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,1244.0,0.0
+C008,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,1019.0,0.0
+C009,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,1135.0,0.0
+C010,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,969.0,0.0
+C012,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,1177.0,0.0
+C013,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,769.0,0.0
+C020,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,874.0,0.0
+C028,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,1023.0,0.0
+C031,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,884.0,0.0
+C036,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,763.0,0.0
+C042,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,756.0,0.0
+C047,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,820.0,0.0
+C048,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,901.0,0.0
+C052,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,981.0,0.0
+C053,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,955.0,0.0
+C056,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,923.0,0.0
+C057,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,822.0,0.0
+C059,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,894.0,0.0
+C060,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,958.0,0.0
+C061,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,True,881.0,0.0
+C070,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,1006.0,0.0
+C073,"ring, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,True,662.0,0.0
+C074,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,813.0,0.0
+C076,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,912.0,0.0
+C078,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,770.0,0.0
+C082,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,885.0,0.0
+C084,"ring, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,885.0,0.0
+C087,"ring, not laundering",Fine-tuned + citation check and one rewrite,file_SAR,False,False,False,752.0,0.0
+C097,"lone alert, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,False,777.0,0.0
+C100,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,728.0,0.0
+C105,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,754.0,0.0
+C129,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,744.0,0.0
+C130,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,699.0,0.0
+C135,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,581.0,0.0
+C144,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,757.0,0.0
+C146,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,708.0,0.0
+C150,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,717.0,0.0
+C155,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,756.0,0.0
+C168,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,700.0,0.0
+C170,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,710.0,0.0
+C177,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,673.0,0.0
+C189,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,688.0,0.0
+C202,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,704.0,0.0
+C217,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,668.0,0.0
+C230,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,697.0,0.0
+C232,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,718.0,0.0
+C239,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,760.0,0.0
+C258,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,721.0,0.0
+C261,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,735.0,0.0
+C283,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,705.0,0.0
+C290,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,624.0,0.0
+C297,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,760.0,0.0
+C301,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,590.0,0.0
+C314,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,712.0,0.0
+C329,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,676.0,0.0
+C332,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,755.0,0.0
+C372,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,683.0,0.0
+C387,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,704.0,0.0
+C390,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,718.0,0.0
+C391,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,711.0,0.0
+C398,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,765.0,0.0
+C407,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,694.0,0.0
+C414,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,756.0,0.0
+C421,"lone alert, laundering",Fine-tuned + citation check and one rewrite,file_SAR,True,False,True,777.0,0.0
+C425,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,748.0,0.0
+C432,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,True,665.0,0.0
+C437,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,754.0,0.0
+C454,"lone alert, laundering",Fine-tuned + citation check and one rewrite,close,False,False,False,781.0,0.0
+C462,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,680.0,0.0
+C469,"lone alert, not laundering",Fine-tuned + citation check and one rewrite,close,True,False,False,764.0,0.0
+C004,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1251.0,1.0
+C005,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1006.0,1.0
+C007,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1244.0,0.0
+C008,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1019.0,0.0
+C009,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1135.0,3.0
+C010,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,969.0,0.0
+C012,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1177.0,3.0
+C013,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,769.0,0.0
+C020,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,874.0,0.0
+C028,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1023.0,0.0
+C031,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,884.0,2.0
+C036,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,763.0,1.0
+C042,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,756.0,0.0
+C047,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,820.0,0.0
+C048,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,901.0,0.0
+C052,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,981.0,0.0
+C053,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,955.0,0.0
+C056,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,923.0,0.0
+C057,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,822.0,0.0
+C059,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,894.0,0.0
+C060,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,958.0,0.0
+C061,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,881.0,2.0
+C070,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,1006.0,0.0
+C073,"ring, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,662.0,2.0
+C074,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,813.0,0.0
+C076,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,912.0,1.0
+C078,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,770.0,2.0
+C082,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,885.0,0.0
+C084,"ring, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,885.0,0.0
+C087,"ring, not laundering",... + unverified amounts and IDs replaced,file_SAR,False,False,False,752.0,0.0
+C097,"lone alert, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,777.0,0.0
+C100,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,728.0,0.0
+C105,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,754.0,0.0
+C129,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,744.0,0.0
+C130,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,699.0,0.0
+C135,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,581.0,0.0
+C144,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,757.0,0.0
+C146,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,708.0,0.0
+C150,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,717.0,0.0
+C155,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,756.0,0.0
+C168,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,700.0,0.0
+C170,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,710.0,0.0
+C177,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,673.0,0.0
+C189,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,688.0,0.0
+C202,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,704.0,0.0
+C217,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,668.0,0.0
+C230,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,697.0,0.0
+C232,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,718.0,0.0
+C239,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,760.0,0.0
+C258,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,721.0,0.0
+C261,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,735.0,0.0
+C283,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,705.0,0.0
+C290,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,624.0,0.0
+C297,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,760.0,0.0
+C301,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,590.0,0.0
+C314,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,712.0,0.0
+C329,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,676.0,0.0
+C332,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,755.0,0.0
+C372,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,683.0,0.0
+C387,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,704.0,0.0
+C390,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,718.0,0.0
+C391,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,711.0,0.0
+C398,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,765.0,0.0
+C407,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,694.0,0.0
+C414,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,756.0,0.0
+C421,"lone alert, laundering",... + unverified amounts and IDs replaced,file_SAR,True,False,False,777.0,1.0
+C425,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,748.0,0.0
+C432,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,665.0,2.0
+C437,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,754.0,0.0
+C454,"lone alert, laundering",... + unverified amounts and IDs replaced,close,False,False,False,781.0,0.0
+C462,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,680.0,0.0
+C469,"lone alert, not laundering",... + unverified amounts and IDs replaced,close,True,False,False,764.0,0.0
+C004,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,941.0,0.0
+C005,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1211.0,0.0
+C007,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1038.0,0.0
+C008,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,True,1017.0,0.0
+C009,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1492.0,0.0
+C010,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1054.0,0.0
+C012,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,True,1092.0,0.0
+C013,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1388.0,0.0
+C020,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,780.0,0.0
+C028,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1117.0,0.0
+C031,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,980.0,0.0
+C036,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,True,1001.0,0.0
+C042,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,928.0,0.0
+C047,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,1100.0,0.0
+C048,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1123.0,0.0
+C052,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,826.0,0.0
+C053,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,838.0,0.0
+C056,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,963.0,0.0
+C057,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,932.0,0.0
+C059,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,810.0,0.0
+C060,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1051.0,0.0
+C061,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,True,880.0,0.0
+C070,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,987.0,0.0
+C073,"ring, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,827.0,0.0
+C074,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,877.0,0.0
+C076,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,1031.0,0.0
+C078,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,True,953.0,0.0
+C082,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,822.0,0.0
+C084,"ring, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,True,943.0,0.0
+C087,"ring, not laundering",vLLM fp16: check + one rewrite,file_SAR,False,False,False,1027.0,0.0
+C097,"lone alert, laundering",vLLM fp16: check + one rewrite,file_SAR,True,False,False,817.0,0.0
+C100,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,886.0,0.0
+C105,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,815.0,0.0
+C129,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,808.0,0.0
+C130,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,782.0,0.0
+C135,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,856.0,0.0
+C144,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,756.0,0.0
+C146,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,806.0,0.0
+C150,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,806.0,0.0
+C155,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,747.0,0.0
+C168,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,719.0,0.0
+C170,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,646.0,0.0
+C177,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,802.0,0.0
+C189,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,809.0,0.0
+C202,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,735.0,0.0
+C217,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,797.0,0.0
+C230,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,768.0,0.0
+C232,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,770.0,0.0
+C239,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,788.0,0.0
+C258,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,786.0,0.0
+C261,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,858.0,0.0
+C283,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,799.0,0.0
+C290,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,807.0,0.0
+C297,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,871.0,0.0
+C301,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,724.0,0.0
+C314,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,731.0,0.0
+C329,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,710.0,0.0
+C332,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,792.0,0.0
+C372,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,748.0,0.0
+C387,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,711.0,0.0
+C390,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,854.0,0.0
+C391,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,775.0,0.0
+C398,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,708.0,0.0
+C407,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,741.0,0.0
+C414,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,824.0,0.0
+C421,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,691.0,0.0
+C425,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,796.0,0.0
+C432,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,True,756.0,0.0
+C437,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,728.0,0.0
+C454,"lone alert, laundering",vLLM fp16: check + one rewrite,close,False,False,False,687.0,0.0
+C462,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,761.0,0.0
+C469,"lone alert, not laundering",vLLM fp16: check + one rewrite,close,True,False,False,812.0,0.0
+C004,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,True,1054.0,0.0
+C005,"ring, laundering",vLLM fp8: check + one rewrite,none,False,True,False,1500.0,0.0
+C007,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1462.0,0.0
+C008,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,True,974.0,0.0
+C009,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,True,1223.0,0.0
+C010,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1047.0,0.0
+C012,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,932.0,0.0
+C013,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1293.0,0.0
+C020,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,True,968.0,0.0
+C028,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,821.0,0.0
+C031,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,933.0,0.0
+C036,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1013.0,0.0
+C042,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,886.0,0.0
+C047,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,False,1004.0,0.0
+C048,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1310.0,0.0
+C052,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,943.0,0.0
+C053,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,True,847.0,0.0
+C056,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,False,1021.0,0.0
+C057,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,905.0,0.0
+C059,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,False,907.0,0.0
+C060,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1045.0,0.0
+C061,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,True,904.0,0.0
+C070,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1000.0,0.0
+C073,"ring, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,842.0,0.0
+C074,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,False,893.0,0.0
+C076,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,1019.0,0.0
+C078,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,917.0,0.0
+C082,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,False,895.0,0.0
+C084,"ring, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,872.0,0.0
+C087,"ring, not laundering",vLLM fp8: check + one rewrite,file_SAR,False,False,False,1019.0,0.0
+C097,"lone alert, laundering",vLLM fp8: check + one rewrite,file_SAR,True,False,False,898.0,0.0
+C100,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,787.0,0.0
+C105,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,810.0,0.0
+C129,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,748.0,0.0
+C130,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,704.0,0.0
+C135,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,856.0,0.0
+C144,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,809.0,0.0
+C146,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,712.0,0.0
+C150,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,828.0,0.0
+C155,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,811.0,0.0
+C168,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,834.0,0.0
+C170,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,694.0,0.0
+C177,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,758.0,0.0
+C189,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,775.0,0.0
+C202,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,727.0,0.0
+C217,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,813.0,0.0
+C230,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,748.0,0.0
+C232,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,844.0,0.0
+C239,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,793.0,0.0
+C258,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,780.0,0.0
+C261,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,854.0,0.0
+C283,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,755.0,0.0
+C290,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,830.0,0.0
+C297,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,825.0,0.0
+C301,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,793.0,0.0
+C314,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,742.0,0.0
+C329,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,738.0,0.0
+C332,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,825.0,0.0
+C372,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,750.0,0.0
+C387,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,792.0,0.0
+C390,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,804.0,0.0
+C391,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,802.0,0.0
+C398,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,783.0,0.0
+C407,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,697.0,0.0
+C414,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,733.0,0.0
+C421,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,778.0,0.0
+C425,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,769.0,0.0
+C432,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,True,761.0,0.0
+C437,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,714.0,0.0
+C454,"lone alert, laundering",vLLM fp8: check + one rewrite,close,False,False,False,709.0,0.0
+C462,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,765.0,0.0
+C469,"lone alert, not laundering",vLLM fp8: check + one rewrite,close,True,False,False,738.0,0.0
+C042,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C020,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C052,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C007,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C010,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C076,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C013,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C048,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C008,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C070,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C028,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C005,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C012,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C060,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C057,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C009,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C031,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C084,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C036,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C078,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C004,"ring, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C053,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C059,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C073,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C074,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C061,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C047,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C056,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C087,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C082,"ring, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C189,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C100,"lone alert, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C421,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C144,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C232,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C332,"lone alert, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C155,"lone alert, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C407,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C135,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C239,"lone alert, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C168,"lone alert, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C130,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C170,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C301,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C129,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C105,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C230,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C097,"lone alert, laundering",Rule (no LLM),file_SAR,True,False,False,,
+C454,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C391,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C202,"lone alert, laundering",Rule (no LLM),close,False,False,False,,
+C437,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C372,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C297,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C398,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C469,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C390,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C329,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C290,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C261,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C217,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C258,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C150,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C462,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C432,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C414,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C314,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C387,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C283,"lone alert, not laundering",Rule (no LLM),file_SAR,False,False,False,,
+C146,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C177,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C425,"lone alert, not laundering",Rule (no LLM),close,True,False,False,,
+C042,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C020,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C052,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C007,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C010,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C076,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C013,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C048,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,True,,
+C008,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C070,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C028,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C005,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C012,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C060,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C057,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C009,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C031,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C084,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C036,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,True,,
+C078,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C004,"ring, laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,True,False,False,,
+C053,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C074,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C061,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C047,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C056,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C087,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C082,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",monitor,True,False,False,,
+C189,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",monitor,False,False,False,,
+C100,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",monitor,False,False,False,,
+C421,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C144,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C232,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C332,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",monitor,False,False,False,,
+C155,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C407,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C135,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C239,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",monitor,False,False,False,,
+C168,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",monitor,False,False,False,,
+C130,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C170,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C301,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C129,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C105,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C230,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C097,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",monitor,False,False,False,,
+C454,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C391,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C202,"lone alert, laundering","gpt-oss-120b, same prompt (the teacher)",close,False,False,False,,
+C437,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C372,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C297,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C398,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C469,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C390,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C329,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C290,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C261,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C217,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C059,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C073,"ring, not laundering","gpt-oss-120b, same prompt (the teacher)",file_SAR,False,False,False,,
+C258,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",monitor,True,False,False,,
+C150,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C462,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C432,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",monitor,True,False,True,,
+C414,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C314,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C387,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C283,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",monitor,True,False,False,,
+C146,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C177,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C425,"lone alert, not laundering","gpt-oss-120b, same prompt (the teacher)",close,True,False,False,,
+C042,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C020,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C052,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C007,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C010,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C076,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C013,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C048,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,True,,
+C008,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C070,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C028,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C005,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C012,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C060,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C057,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C009,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C031,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C084,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C036,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C078,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C004,"ring, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C053,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C074,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C061,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C047,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C056,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C087,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C082,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C189,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C100,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C421,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C144,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C232,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C332,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),file_SAR,True,False,False,,
+C155,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C407,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C135,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C239,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C168,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C130,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C170,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C301,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C129,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C105,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C230,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C097,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),monitor,False,False,False,,
+C454,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C391,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C202,"lone alert, laundering",gpt-oss-120b agent (tools + verifier),close,False,False,False,,
+C437,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C372,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C297,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C398,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),,False,False,True,,
+C469,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C390,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C329,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C290,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C261,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C217,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C059,"ring, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C073,"ring, not laundering",gpt-oss-120b agent (tools + verifier),monitor,True,False,False,,
+C258,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C150,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C462,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C432,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C414,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C314,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
+C387,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C283,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C146,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C177,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),close,True,False,False,,
+C425,"lone alert, not laundering",gpt-oss-120b agent (tools + verifier),file_SAR,False,False,False,,
