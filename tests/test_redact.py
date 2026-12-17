@@ -1,5 +1,12 @@
 """redact_unverified must remove exactly what check_report flags, and nothing else."""
-from agent import NOT_VERIFIED_AMOUNT, NOT_VERIFIED_ID, check_report, redact_unverified
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "training"))
+from score_preds import AGENT  # noqa: E402  (agent/agent.py by path, not the Space's copy)
+
+NOT_VERIFIED_AMOUNT, NOT_VERIFIED_ID = AGENT.NOT_VERIFIED_AMOUNT, AGENT.NOT_VERIFIED_ID
+check_report, redact_unverified = AGENT.check_report, AGENT.redact_unverified
 
 SEEN = [{"seen": '{"case_id":"C010","txns":["T12345|09-09 12:36|0110_80CE474D0>011_800924840|561,856.66 EUR|ACH"]}'}]
 
