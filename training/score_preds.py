@@ -14,6 +14,7 @@ Scores every answer the same way eval_v3.py does: the decision must match the la
 close or monitor for not laundering), and agent.check_report looks for cited transactions, accounts or amounts
 that never appeared in the tool results. Writes reports/finetune/summary.md.
 """
+import importlib.util
 import json
 import re
 import sys
@@ -22,8 +23,21 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agent"))
-from agent import check_report, redact_unverified  # noqa: E402
+AGENT_DIR = Path(__file__).resolve().parent.parent / "agent"
+sys.path.insert(0, str(AGENT_DIR))
+
+
+def load_agent():
+    """agent/agent.py by its path. In CI, tests/test_api.py puts space/ (the Space's older copy of the agent) on the
+    path first, so a plain `import agent` can pick up the wrong file."""
+    spec = importlib.util.spec_from_file_location("fraudshield_agent", AGENT_DIR / "agent.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+AGENT = load_agent()
+check_report, redact_unverified = AGENT.check_report, AGENT.redact_unverified
 
 DATA = Path("training/data")
 OUT = Path("reports/finetune")

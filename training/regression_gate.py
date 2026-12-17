@@ -19,9 +19,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "agent"), str(ROOT / "training")]
-from agent import check_report, redact_unverified  # noqa: E402
-from score_preds import correct, parse  # noqa: E402
+sys.path.insert(0, str(ROOT / "training"))
+from score_preds import check_report, correct, parse, redact_unverified  # noqa: E402  (agent/agent.py by path)
 
 FIX = ROOT / "tests" / "fixtures" / "llm_eval"
 LIMITS = {"min_correct": 41, "max_invalid_json": 2, "max_unseen_after_replacement": 0, "min_same_as_reference": 0.90}
