@@ -265,6 +265,72 @@ def check_report(report, tool_log, case_id):
     return problems
 
 
+NOT_VERIFIED_AMOUNT, NOT_VERIFIED_ID = "[amount not verified]", "[ID not verified]"
+
+
+def redact_unverified(report, tool_log, case_id):
+    """A copy of the report where every ID or amount that check_report would flag is replaced by a marker.
+
+    The last line of defence after the rewrite: nothing the model never saw reaches the analyst, and the
+    decision is left as it is. Returns (report, number of replacements).
+    """
+    blob, nums = _seen(tool_log)
+    count = 0
+
+    def fix(s):
+        nonlocal count
+        before, original = count, s
+        s = re.sub(r"[\u2010-\u2015\u2212]", "-", s)
+        keep = []                                   # dates and verified IDs, hidden while amounts are checked
+
+        def hide(m):
+            keep.append(m.group(0))
+            return chr(0xE000 + len(keep) - 1)
+
+        def ids(rx, ok):
+            def sub(m):
+                nonlocal count
+                if ok(m.group(0)):
+                    return hide(m)
+                count += 1
+                return NOT_VERIFIED_ID
+            return lambda text: rx.sub(sub, text)
+
+        s = DATE.sub(hide, s)
+        s = ids(ID_TXN, lambda x: x in blob)(s)
+        s = ids(ID_ACC, lambda x: x in blob)(s)
+        s = ids(ID_CASE, lambda x: x == case_id or x in blob)(s)
+
+        def amount(m):
+            nonlocal count
+            x = m.group(0)
+            v = float(x.replace(",", ""))
+            if _rough(x) or v < 1000 or 2000 <= v <= 2100 or any(abs(v - n) <= max(0.01, 0.005 * n) for n in nums):
+                return x
+            count += 1
+            return NOT_VERIFIED_AMOUNT
+
+        s = NUM.sub(amount, s)
+        if count == before:
+            return original                         # nothing to replace: leave the text exactly as written
+        return re.sub("[\ue000-\uf8ff]", lambda m: keep[ord(m.group(0)) - 0xE000], s)
+
+    def walk(x):
+        if isinstance(x, str):
+            return fix(x)
+        if isinstance(x, list):
+            return [walk(i) for i in x]
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        return x
+
+    out = dict(report)
+    for k in ("summary", "evidence", "red_flags_against"):
+        if k in out:
+            out[k] = walk(out[k])
+    return out, count
+
+
 def citations(report):
     text = json.dumps(report, default=str)
     return len(set(ID_TXN.findall(text)) | set(ID_ACC.findall(text)))
