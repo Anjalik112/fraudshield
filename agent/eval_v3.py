@@ -9,6 +9,7 @@ Run from the project folder, one model per command (each writes its own files, s
   python agent/eval_v3.py --model openai.gpt-oss-120b-1:0
   python agent/eval_v3.py --model <Claude model ID from the Bedrock console> --price 1.0,5.0
   python agent/eval_v3.py --n 4 --model ...        (quick check first)
+  python agent/eval_v3.py --provider local --methods distilled   (the distilled 3B model served by vLLM, Phase 6)
 Finished cases are saved as it goes; run the same command again to continue after a stop.
 Then:  python agent/compare_models.py   -> reports/eval_v3/comparison.md
 
@@ -16,6 +17,8 @@ Methods (same as v2):
   rule      no LLM: file_SAR when the past hit rate of similar alerts is 50%+, else close
   baseline  one LLM call with a fixed bundle of tool outputs pasted in; no tool choice, no verifier
   agent     the LangGraph investigator with the citation verifier
+  distilled the self-hosted 3B model: the baseline's one prompt, then check, one rewrite and replacement
+            (agent.distilled_report)
 Truth comes from the dataset labels (ground_truth), read only here. A case is laundering when most
 of its flagged transfers are laundering.
 """
@@ -44,7 +47,9 @@ if args.price:
     os.environ["LLM_PRICE"] = args.price
 
 sys.path.insert(0, str(Path(__file__).parent))
-from agent import REPORT_PROMPT, SYSTEM, check_report, citations, investigate_case, view  # noqa: E402
+from agent import (  # noqa: E402
+    REPORT_PROMPT, SYSTEM, check_report, citations, distilled_report, investigate_case, view,
+)
 from llm import LLM, DailyLimit, parse_json  # noqa: E402
 from tools import Investigator  # noqa: E402
 
@@ -137,6 +142,8 @@ def main():
                     r["n_tools"] = len(r["tool_calls"])
                 elif m == "baseline":
                     r = baseline(cid)
+                elif m == "distilled":
+                    r = distilled_report(cid, inv=inv)
                 else:
                     r = rule(cid)
             except DailyLimit as e:
