@@ -12,7 +12,7 @@ escalate-or-close call, and an analyst approves.
 | LLM agent deciding on its own (72 cases, AWS Bedrock) | **57% vs the rule's 65%** (p = 0.11): it did not beat a one-line rule | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
 | Citation verifier on the agent's reports | invented citations **7 → 2** | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
 | Calibrated decision model on the tools' outputs (no LLM) | **89.4% vs 83.1%** for the rule, 472 cases, McNemar p = 4e-5 | [Decision model](#decision-model-the-agent-finds-a-calibrated-model-decides-decision_modelpy) |
-| The same reports from a self-hosted 3B model (QLoRA distillation, vLLM) | teacher's decision on **83%** of cases, 0 API cost, **6×** throughput with vLLM fp8 | [Phase 6](#phase-6-distilling-the-investigator-into-a-small-open-model-training) |
+| The same reports from a self-hosted 3B model (QLoRA distillation, vLLM) | served model (vLLM fp8) right on **60%**, the same as the 120B teacher and below the rule's 65%, with no per-call API cost; vLLM **6×** plain-transformers throughput | [Phase 6](#phase-6-distilling-the-investigator-into-a-small-open-model-training) |
 
 **Also worth reading: the scam-SMS detector.** A MuRIL model fine-tuned on LLM-written scams caught only **35%** of the
 scams in 418 real SMS (an earlier version had learned the training data's link format instead of the scam). Retraining on
@@ -45,7 +45,7 @@ flowchart LR
 | Laundering detection | AMLworld: PR-AUC 0.051 → **0.468** with 26 graph features (an end-to-end GNN: 0.018) | **Elliptic Bitcoin (5 seeds): XGBoost F1 0.765 ± 0.009 vs GraphSAGE 0.616 ± 0.012**; all models fall to ~0.02–0.05 after a dark-market shutdown |
 | Case decisions (AMLworld, 472 cases) | rule 83.1% vs **decision model on the agent's findings: 89.4%** (McNemar p = 4e-5); innocent rings 7/9 vs 0/9 | – (no public labelled AML cases) |
 | LLM agent (AMLworld, 72 cases, AWS Bedrock) | rule 65% vs agent 57% on decisions (p = 0.11); citation verifier: invented citations 7 → 2 | – |
-| Distilled 3B model (QLoRA, same 72 cases) | 62% vs the 120B teacher's 60%; same decision as the teacher 83%; 0 unseen citations shipped; vLLM fp8 6× throughput | – |
+| Distilled 3B model (QLoRA, same 72 cases) | served model (vLLM fp8) 60% correct, teacher 60%, rule 65%; 0 unseen citations shipped; vLLM 6× plain transformers; fp8 weights 3.2 vs 5.8 GB | – |
 
 **What the real data taught**
 - Simulations flatter: PaySim 0.994 vs IEEE-CIS 0.548, and a random split hides a 0.28 PR-AUC gap.
@@ -398,12 +398,15 @@ in 150 minutes. Scored on the same **72 held-out cases** as the Bedrock evaluati
 | Fine-tuned, 1,000-token limit | 40/72 (56%) | 79% | 12 (+4 cut off mid-JSON) |
 | Fine-tuned, 1,500 tokens + citation check + one rewrite | **45/72 (62%)** | 83% | 12 |
 | ... + unverified amounts and IDs replaced | 45/72 (62%) | 83% | **0** |
+| **Served: vLLM fp8, same check, rewrite and replacement** | **43/72 (60%)** | 83% | **0** |
 | Teacher, gpt-oss-120b, same prompt | 43/72 (60%) | – | 3 |
-| Rule (no LLM) | 47/72 (65%) | – | – |
+| Rule (no LLM) | 47/72 (65%) | 85% | – |
 
 **What this shows**
-- **Distillation worked for decisions:** the base model escalated 65 of 72 cases; after fine-tuning it makes the
-  teacher's call on 83% of cases, at no API cost. It did not beat the teacher or the rule (differences not significant).
+- **The served model is as accurate as the teacher, at no per-call API cost** (43/72 each; the teacher's training
+  reports cost $0.47 once), and neither beats the rule. The base model escalated 65 of 72 cases; fine-tuning taught it
+  the teacher's decisions (same call on 83% of cases). That is agreement, not accuracy: the one-line rule agrees with
+  the teacher on 85% too.
 - **It copied the teacher's habit of citing exact amounts, but not its accuracy.** About half of the wrong amounts are
   sums of 2–3 real amounts: the model adds figures up instead of quoting them. One rewrite with the list of problems
   fixed only 3 of 15 reports, so at 3B **self-correction is not enough**.
@@ -417,8 +420,10 @@ in 150 minutes. Scored on the same **72 held-out cases** as the Bedrock evaluati
 | vLLM, fp16 | 44/72 | 6.8 min | 35 s | 5.8 GB |
 | **vLLM, fp8 weights** | 43/72 | **6.2 min** | **25 s** | **3.2 GB** |
 
-- **About 6× the throughput** of plain transformers; fp8 (quantized while loading, weight-only on the T4) cuts weight
-  memory 44% and speeds up a single report 1.7× with no measurable accuracy loss. One report still takes 25–35 s because
+- **About 6× the throughput** of plain transformers in batches of 4 (40 min → 6.2 min for 72 reports): that is vLLM's
+  gain, not fp8's. fp8 (quantized while loading, weight-only on the T4) against fp16 mainly saves memory: weights 44%
+  smaller, about 10% more throughput for the batch (171 vs 155 tokens/s), a single report 1.7× faster, accuracy within
+  one case (43 vs 44). One report still takes 25–35 s because
   reports are ~1,000 tokens.
 - **The first merge silently broke the model.** Merging the adapter into the original fp16 weights gave a model that
   wrote in the fine-tuned style but matched the trained model's decisions on only **46%** of cases, escalating nearly
