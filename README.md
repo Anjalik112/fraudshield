@@ -56,7 +56,7 @@ flowchart LR
   market closed: concept drift is why the project monitors drift.
 
 ### Production engineering
-CI (ruff + 35 tests incl. an LLM regression gate + Docker build and smoke test) · Docker + docker-compose with Prometheus · `/metrics` and JSON
+CI (ruff + 39 tests incl. an LLM regression gate + Docker build and smoke test) · Docker + docker-compose with Prometheus · `/metrics` and JSON
 request logs with request IDs · PSI drift check · Locust load test (found `/cases` p50 130 ms → 3 ms) · LLM fallback
 chain Groq 20b → 120b → saved report, so the demo never shows a rate-limit error · interview mode on AWS Bedrock
 behind a secret code and a daily cap · model and data cards.
@@ -432,6 +432,22 @@ trained model on fewer than 90% of cases. The last check exists because of the b
 let it ship**. `tests/test_llm_regression.py` checks that the gate passes the deployed model and fails a broken merge and
 cut-off reports. A new model or prompt is tried with `python training/regression_gate.py --freeze <answers file>`.
 
+### Using the distilled model in the agent
+The agent can use the self-hosted model instead of an API. `LLM_PROVIDER=local` sends requests to any
+OpenAI-compatible server (vLLM's by default, `LOCAL_LLM_URL`, no key, $0), and `agent.distilled_report` runs the path that
+was evaluated: the one-prompt bundle the model was trained on (checked identical to `training/build_dataset.py`), the
+citation check, one rewrite, then replacement of anything still unverified. The 3B model writes reports from that bundle;
+it was not trained for the tool-calling agent, so the LangGraph investigator stays on the larger hosted models.
+```bash
+# on a GPU machine (e.g. a Kaggle T4), with the model merged as in training/serve_vllm.ipynb:
+vllm serve /tmp/merged --served-model-name fraudshield-3b --dtype half --quantization fp8 --max-model-len 6144
+# then, with LOCAL_LLM_URL pointing at that server (default http://localhost:8000/v1):
+LLM_PROVIDER=local python agent/agent.py C003 --distilled
+python agent/eval_v3.py --provider local --methods distilled      # the 72-case evaluation against the server
+```
+The public demo stays on free hosted models: keeping a GPU running for it would cost money every hour.
+`agent/test_distilled.py` covers the path with a scripted model (clean draft, invented values, cut-off JSON).
+
 **Limits:** 72 cases of simulated data; one teacher and one student; the teacher saw the correct decision while
 writing training reports (reports that named it were thrown away); no innocent rings in the training set.
 
@@ -501,7 +517,7 @@ first run ran out of GPU memory on the 16 GB T4; gradient checkpointing and keep
 
 
 ## Production engineering
-- **CI** (`.github/workflows/ci.yml`): ruff, 35 tests on a 1.8 MB fixture database with a fake LLM, the LLM regression
+- **CI** (`.github/workflows/ci.yml`): ruff, 39 tests on a 1.8 MB fixture database with a fake LLM, the LLM regression
   gate on the distilled model's saved answers ([Phase 6](#llm-regression-gate-in-ci-trainingregression_gatepy)), Docker build and smoke test.
 - **Docker** (`Dockerfile`, `docker-compose.yml`): the API plus Prometheus scraping `/metrics`.
 - **Drift** (`monitoring/drift.py`): PSI per feature and on the model score. PaySim test week: score PSI 0.09 (stable), but
@@ -529,4 +545,4 @@ python explain.py           # 5. SHAP -> reports/
 3. ✅ Money-laundering rings with graph features and cases; ✅ GraphSAGE vs XGBoost on real Bitcoin data (Elliptic, 5 seeds); ✅ end-to-end GNN on AMLworld (hand-built features win). Next: reverse message passing and ego IDs for the GNN
 4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%); ✅ 72-case comparison on AWS Bedrock (the agent did not beat the rule on decisions; its verifier cut invented citations 7 → 2)
 5. ✅ Live API and demo with fallbacks, interview mode, metrics; ✅ CI, Docker, drift and load tests
-6. ✅ QLoRA distillation of the investigator into Qwen2.5-3B; ✅ citation check, rewrite and replacement; ✅ vLLM serving, fp16 vs fp8; ✅ LLM regression gate in CI
+6. ✅ QLoRA distillation of the investigator into Qwen2.5-3B; ✅ citation check, rewrite and replacement; ✅ vLLM serving, fp16 vs fp8; ✅ LLM regression gate in CI; ✅ `LLM_PROVIDER=local` + `--distilled` to use it in the agent
