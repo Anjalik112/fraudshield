@@ -2,6 +2,7 @@
 
 Run (from the project folder):   python agent/agent.py C003
                                  python agent/agent.py C003 --approve      (analyst signs off a SAR)
+                                 python agent/agent.py C003 --distilled    (the self-hosted 3B model, Phase 6)
 
     investigate --(tool calls)--> tools --> investigate ...   (at most MAX_TOOL_CALLS)
          |
@@ -336,6 +337,58 @@ def citations(report):
     return len(set(ID_TXN.findall(text)) | set(ID_ACC.findall(text)))
 
 
+# ---------------------------------------------------------------------- distilled small model (Phase 6)
+def bundle_prompt(inv, case_id):
+    """A fixed bundle of tool results pasted into one prompt. Must stay identical to bundle_prompt in
+    training/build_dataset.py and baseline() in agent/eval_v3.py: it is the prompt the 3B model was trained on."""
+    import pandas as pd
+    case = inv.get_case(case_id)
+    bundle = {"get_case": case, "alert_statistics": inv.alert_statistics(case_id),
+              "match_typology": inv.match_typology(case_id)}
+    busiest = pd.Series([t["src"] for t in case["transfers"]] + [t["dst"] for t in case["transfers"]]).value_counts()
+    for a in busiest.index[:3]:
+        bundle[f"account_history {a}"] = inv.account_history(a)
+    bundle["explain_transfer"] = inv.explain_transfer(case["transfers"][0]["txn_id"])
+    log = [{"tool": k, "args": {}, "result": v, "seen": view(v, 1100)} for k, v in bundle.items()]
+    pasted = "\n".join(f"{t['tool']}: {t['seen']}" for t in log)
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"Case {case_id}. Tool results:\n{pasted}\n\n{REPORT_PROMPT}"}]
+    return messages, log
+
+
+def distilled_report(case_id, inv=None, llm=None, max_tokens=1500):
+    """The report from the distilled 3B model, as evaluated in training/verify_loop.ipynb and serve_vllm.ipynb:
+    one prompt -> draft -> citation check -> one rewrite with the problem list -> anything still unverified is
+    replaced by a marker. No tool calling: the small model was trained on the one-prompt bundle.
+    Serve the model with vLLM and set LLM_PROVIDER=local (see agent/llm.py)."""
+    inv = inv or Investigator()
+    llm = llm or LLM()
+    messages, log = bundle_prompt(inv, case_id)
+
+    def draft(msgs):
+        content = llm.chat(msgs, max_tokens=max_tokens).get("content") or ""
+        try:
+            return parse_json(content)
+        except ValueError:
+            return {"decision": "monitor", "parse_error": True}
+
+    report = draft(messages)
+    first = problems = check_report(report, log, case_id)
+    revisions = 0
+    if problems:
+        retry = [dict(m) for m in messages]
+        retry[1]["content"] += "\n\nYour previous report had these problems; fix them:\n- " + "\n- ".join(problems)
+        report, revisions = draft(retry), 1
+        problems = check_report(report, log, case_id)
+    replaced = 0
+    if not report.get("parse_error"):
+        report, replaced = redact_unverified(report, log, case_id)
+        problems = check_report(report, log, case_id)
+    return {"case_id": case_id, "report": report, "first_draft_problems": first, "problems_left": problems,
+            "revisions": revisions, "replaced": replaced, "tool_calls": [t["tool"] for t in log],
+            "usage": llm.usage.as_dict()}
+
+
 def investigate_case(case_id, inv=None, llm=None, approve=None):
     inv = inv or Investigator()
     llm = llm or LLM()
@@ -354,6 +407,14 @@ def investigate_case(case_id, inv=None, llm=None, approve=None):
 
 if __name__ == "__main__":
     case = sys.argv[1] if len(sys.argv) > 1 else "C003"
+    if "--distilled" in sys.argv:   # the self-hosted 3B model: LLM_PROVIDER=local, vLLM running (see agent/llm.py)
+        res = distilled_report(case)
+        r = res["report"] or {}
+        print(json.dumps(r, indent=2, ensure_ascii=False))
+        print(f"\ncheck: {len(res['first_draft_problems'])} problems in the draft, {res['revisions']} rewrite, "
+              f"{res['replaced']} unverified values replaced, left: {res['problems_left'] or 'none'}")
+        print("usage:", res["usage"])
+        sys.exit(0)
     print(f"Investigating {case} (each step prints below; Groq's free tier may pause it for a few seconds)")
     res = investigate_case(case, approve=True if "--approve" in sys.argv else None)
     r = res["report"] or {}
