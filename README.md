@@ -12,6 +12,7 @@ escalate-or-close call, and an analyst approves.
 | LLM agent deciding on its own (72 cases, AWS Bedrock) | **57% vs the rule's 65%** (p = 0.11): it did not beat a one-line rule | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
 | Citation verifier on the agent's reports | invented citations **7 → 2** | [Larger evaluation](#larger-agent-evaluation-on-aws-bedrock-eval_v3py) |
 | Calibrated decision model on the tools' outputs (no LLM) | **89.4% vs 83.1%** for the rule, 472 cases, McNemar p = 4e-5 | [Decision model](#decision-model-the-agent-finds-a-calibrated-model-decides-decision_modelpy) |
+| The same reports from a self-hosted 3B model (QLoRA distillation, vLLM) | teacher's decision on **83%** of cases, 0 API cost, **6×** throughput with vLLM fp8 | [Phase 6](#phase-6-distilling-the-investigator-into-a-small-open-model-training) |
 
 **Also worth reading: the scam-SMS detector.** A MuRIL model fine-tuned on LLM-written scams caught only **35%** of the
 scams in 418 real SMS (an earlier version had learned the training data's link format instead of the scam). Retraining on
@@ -44,6 +45,7 @@ flowchart LR
 | Laundering detection | AMLworld: PR-AUC 0.051 → **0.468** with 26 graph features (an end-to-end GNN: 0.018) | **Elliptic Bitcoin (5 seeds): XGBoost F1 0.765 ± 0.009 vs GraphSAGE 0.616 ± 0.012**; all models fall to ~0.02–0.05 after a dark-market shutdown |
 | Case decisions (AMLworld, 472 cases) | rule 83.1% vs **decision model on the agent's findings: 89.4%** (McNemar p = 4e-5); innocent rings 7/9 vs 0/9 | – (no public labelled AML cases) |
 | LLM agent (AMLworld, 72 cases, AWS Bedrock) | rule 65% vs agent 57% on decisions (p = 0.11); citation verifier: invented citations 7 → 2 | – |
+| Distilled 3B model (QLoRA, same 72 cases) | 62% vs the 120B teacher's 60%; same decision as the teacher 83%; 0 unseen citations shipped; vLLM fp8 6× throughput | – |
 
 **What the real data taught**
 - Simulations flatter: PaySim 0.994 vs IEEE-CIS 0.548, and a random split hides a 0.28 PR-AUC gap.
@@ -54,7 +56,7 @@ flowchart LR
   market closed: concept drift is why the project monitors drift.
 
 ### Production engineering
-CI (ruff + 22 tests + Docker build and smoke test) · Docker + docker-compose with Prometheus · `/metrics` and JSON
+CI (ruff + 35 tests incl. an LLM regression gate + Docker build and smoke test) · Docker + docker-compose with Prometheus · `/metrics` and JSON
 request logs with request IDs · PSI drift check · Locust load test (found `/cases` p50 130 ms → 3 ms) · LLM fallback
 chain Groq 20b → 120b → saved report, so the demo never shows a rate-limit error · interview mode on AWS Bedrock
 behind a secret code and a daily cap · model and data cards.
@@ -382,6 +384,66 @@ pip install -r requirements.txt fastapi uvicorn
 uvicorn fraud_api:app --port 7860      # docs at http://localhost:7860/docs
 ```
 
+## Phase 6: distilling the investigator into a small open model (`training/`)
+Can a 3B model I host myself write the reports instead of a 120B model behind an API? The teacher (gpt-oss-120b on
+AWS Bedrock) wrote 400 reports on training cases; a report was kept only if it was valid JSON, reached the right
+decision and cited nothing the tools never returned ($0.47 in total). **Qwen2.5-3B-Instruct** was fine-tuned on them
+with **QLoRA** (4-bit NF4 base, LoRA r = 16 on every linear layer, loss on the report only) on one free Kaggle T4
+in 150 minutes. Scored on the same **72 held-out cases** as the Bedrock evaluation; full table in
+[`reports/finetune/summary.md`](reports/finetune/summary.md).
+
+| | Correct decisions | Same decision as the teacher | Reports citing something never seen |
+|---|---|---|---|
+| Qwen2.5-3B, not fine-tuned | 43/72 (60%) | 31% | 10 |
+| Fine-tuned, 1,000-token limit | 40/72 (56%) | 79% | 12 (+4 cut off mid-JSON) |
+| Fine-tuned, 1,500 tokens + citation check + one rewrite | **45/72 (62%)** | 83% | 12 |
+| ... + unverified amounts and IDs replaced | 45/72 (62%) | 83% | **0** |
+| Teacher, gpt-oss-120b, same prompt | 43/72 (60%) | – | 3 |
+| Rule (no LLM) | 47/72 (65%) | – | – |
+
+**What this shows**
+- **Distillation worked for decisions:** the base model escalated 65 of 72 cases; after fine-tuning it makes the
+  teacher's call on 83% of cases, at no API cost. It did not beat the teacher or the rule (differences not significant).
+- **It copied the teacher's habit of citing exact amounts, but not its accuracy.** About half of the wrong amounts are
+  sums of 2–3 real amounts: the model adds figures up instead of quoting them. One rewrite with the list of problems
+  fixed only 3 of 15 reports, so at 3B **self-correction is not enough**.
+- **The last line of defence is code:** `agent.redact_unverified` replaces every amount or ID the checker cannot find
+  in the case data with "[amount not verified]". 21 replacements in 12 reports, no decision changed, 0 unseen citations shipped.
+
+### Serving with vLLM (`training/serve_vllm.ipynb`)
+| One free T4, vLLM 0.35 | Correct | All 72 reports | One report | Weights in memory |
+|---|---|---|---|---|
+| transformers, 4-bit, batches of 4 | 45/72 | 40 min | – | – |
+| vLLM, fp16 | 44/72 | 6.8 min | 35 s | 5.8 GB |
+| **vLLM, fp8 weights** | 43/72 | **6.2 min** | **25 s** | **3.2 GB** |
+
+- **About 6× the throughput** of plain transformers; fp8 (quantized while loading, weight-only on the T4) cuts weight
+  memory 44% and speeds up a single report 1.7× with no measurable accuracy loss. One report still takes 25–35 s because
+  reports are ~1,000 tokens.
+- **The first merge silently broke the model.** Merging the adapter into the original fp16 weights gave a model that
+  wrote in the fine-tuned style but matched the trained model's decisions on only **46%** of cases, escalating nearly
+  every lone alert, while its accuracy (61%) looked fine. A QLoRA adapter is trained on the 4-bit base, so it only fits
+  those weights. Merging into the dequantized 4-bit base fixed it: **99%** the same decisions (fp8: 97%).
+
+### LLM regression gate in CI (`training/regression_gate.py`)
+CI has no GPU, so it scores the deployed setup's saved answers (vLLM fp8) on the 72 cases and fails the build if correct
+decisions drop below 41, invalid JSON rises above 2, any shipped report cites something unseen, or decisions match the
+trained model on fewer than 90% of cases. The last check exists because of the broken merge: **accuracy alone would have
+let it ship**. `tests/test_llm_regression.py` checks that the gate passes the deployed model and fails a broken merge and
+cut-off reports. A new model or prompt is tried with `python training/regression_gate.py --freeze <answers file>`.
+
+**Limits:** 72 cases of simulated data; one teacher and one student; the teacher saw the correct decision while
+writing training reports (reports that named it were thrown away); no innocent rings in the training set.
+
+### Run Phase 6
+```bash
+python training/build_dataset.py          # training and held-out cases (no overlap)
+python training/make_reports.py           # teacher reports on AWS Bedrock (.env with AWS_BEARER_TOKEN_BEDROCK)
+# Kaggle T4, in order: training/finetune_qlora.ipynb, training/verify_loop.ipynb, training/serve_vllm.ipynb
+python training/score_preds.py            # -> reports/finetune/summary.md
+python training/regression_gate.py        # the CI gate
+```
+
 ## Real-data checks (`kaggle/fraudshield_real_data.ipynb`, Kaggle T4)
 Every split is by time.
 
@@ -439,7 +501,8 @@ first run ran out of GPU memory on the 16 GB T4; gradient checkpointing and keep
 
 
 ## Production engineering
-- **CI** (`.github/workflows/ci.yml`): ruff, 22 tests on a 1.8 MB fixture database with a fake LLM, Docker build and smoke test.
+- **CI** (`.github/workflows/ci.yml`): ruff, 35 tests on a 1.8 MB fixture database with a fake LLM, the LLM regression
+  gate on the distilled model's saved answers ([Phase 6](#llm-regression-gate-in-ci-trainingregression_gatepy)), Docker build and smoke test.
 - **Docker** (`Dockerfile`, `docker-compose.yml`): the API plus Prometheus scraping `/metrics`.
 - **Drift** (`monitoring/drift.py`): PSI per feature and on the model score. PaySim test week: score PSI 0.09 (stable), but
   "hours since the receiver's last payment" PSI 2.9 (median 18 h → 233 h as simulated traffic thins); the last day is 100% fraud.
@@ -466,3 +529,4 @@ python explain.py           # 5. SHAP -> reports/
 3. ✅ Money-laundering rings with graph features and cases; ✅ GraphSAGE vs XGBoost on real Bitcoin data (Elliptic, 5 seeds); ✅ end-to-end GNN on AMLworld (hand-built features win). Next: reverse message passing and ego IDs for the GNN
 4. ✅ LangGraph investigator with citation verifier and analyst approval; ✅ calibrated decision model (89.4% vs 83.1%); ✅ 72-case comparison on AWS Bedrock (the agent did not beat the rule on decisions; its verifier cut invented citations 7 → 2)
 5. ✅ Live API and demo with fallbacks, interview mode, metrics; ✅ CI, Docker, drift and load tests
+6. ✅ QLoRA distillation of the investigator into Qwen2.5-3B; ✅ citation check, rewrite and replacement; ✅ vLLM serving, fp16 vs fp8; ✅ LLM regression gate in CI
