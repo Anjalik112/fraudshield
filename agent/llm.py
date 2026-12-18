@@ -1,15 +1,18 @@
-"""Small LLM client for the investigator, with usage tracking. Three backends behind one .chat():
+"""Small LLM client for the investigator, with usage tracking. Four backends behind one .chat():
 
   groq     Groq's OpenAI-compatible API (free tier; used by the public demo).   needs GROQ_API_KEY
   bedrock  AWS Bedrock. gpt-oss models go through Bedrock's OpenAI-compatible endpoint,
            Claude models through the Converse API. Both use a Bedrock API key.   needs AWS_BEARER_TOKEN_BEDROCK
+  local    any OpenAI-compatible server you run yourself, e.g. vLLM serving the distilled 3B model
+           (training/, README Phase 6). No key, no cost.                          needs LOCAL_LLM_URL
   fake     scripted answers for tests (LLM_BACKEND=fake, or LLM(script=[...]))
 
 Settings (.env or environment):
-  LLM_PROVIDER    groq (default) | bedrock
+  LLM_PROVIDER    groq (default) | bedrock | local
   LLM_MODEL       e.g. openai/gpt-oss-120b (Groq), openai.gpt-oss-120b-1:0 or a Claude model ID (Bedrock)
   BEDROCK_REGION  default us-west-2
   LLM_PRICE       optional "in,out" USD per 1M tokens for a model not in PRICES (e.g. a Claude model)
+  LOCAL_LLM_URL   default http://localhost:8000/v1 (vLLM's OpenAI-compatible server); LOCAL_LLM_KEY if it needs one
 Keys are read from .env and never printed.
 """
 import json
@@ -28,7 +31,7 @@ PRICES = {
     "openai.gpt-oss-120b-1:0": (0.15, 0.60), "openai.gpt-oss-20b-1:0": (0.07, 0.30),   # Bedrock: check page
 }
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-DEFAULT_MODEL = {"groq": "openai/gpt-oss-120b", "bedrock": "openai.gpt-oss-120b-1:0"}
+DEFAULT_MODEL = {"groq": "openai/gpt-oss-120b", "bedrock": "openai.gpt-oss-120b-1:0", "local": "fraudshield-3b"}
 
 
 def _load_env():
@@ -115,6 +118,11 @@ class LLM:
             url = f"https://bedrock-runtime.{self.region}.amazonaws.com/openai/v1/chat/completions"
             key, who = os.environ["AWS_BEARER_TOKEN_BEDROCK"].strip(), "Bedrock"
             body = {"model": self.model, "messages": messages, "temperature": 0.2, "max_tokens": max_tokens}
+        elif self.provider == "local":
+            # a self-hosted model: greedy, as in the Kaggle evaluation (training/serve_vllm.ipynb)
+            url = os.getenv("LOCAL_LLM_URL", "http://localhost:8000/v1").rstrip("/") + "/chat/completions"
+            key, who = os.getenv("LOCAL_LLM_KEY", "none").strip(), "local model"
+            body = {"model": self.model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
         else:
             url, key, who = GROQ_URL, os.environ["GROQ_API_KEY"].strip(), "Groq"
             body = {"model": self.model, "messages": messages, "temperature": 0.2, "max_completion_tokens": max_tokens}
