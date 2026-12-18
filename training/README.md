@@ -17,6 +17,8 @@ Data (`data/`, not on GitHub, rebuilt by steps 1-2): `train_cases.jsonl`, `eval_
 the answers `preds_*.jsonl` with timings `bench_*.json`. `data/naive_merge/` keeps the answers from the first vLLM
 merge, which silently broke the model (see the main README).
 
+To use the served model in the agent: `LLM_PROVIDER=local python agent/agent.py C003 --distilled` (main README, Phase 6).
+
 The trained LoRA adapter (`adapter_model.safetensors`, 120 MB) is not on GitHub; step 3 recreates it.
 
 Settings used: Qwen2.5-3B-Instruct, 4-bit NF4 with double quantization, fp16 compute, LoRA r = 16, alpha = 32,
